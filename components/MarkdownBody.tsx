@@ -1,4 +1,5 @@
 import React from "react";
+import { renderVisualFencedBlock } from "./MarkdownVisualBlocks";
 
 function parseMathToCleanUnicode(raw: string): string {
   return raw
@@ -992,9 +993,9 @@ function ArchitecturePipelineVisualChart() {
                 <span
                   className="mono"
                   style={{
-                    fontSize: 8.5,
+                    fontSize: 10,
                     fontWeight: 700,
-                    padding: "1px 5px",
+                    padding: "2px 6px",
                     borderRadius: 2,
                     background: st.isProblem ? "rgba(255, 77, 28, 0.12)" : "var(--panel)",
                     color: st.isProblem ? "var(--accent)" : "var(--dim)",
@@ -1089,7 +1090,7 @@ function ArchitecturePipelineVisualChart() {
                 key={p.stage}
                 style={{
                   borderBottom: pIdx === PIPELINE_PARAMS.length - 1 ? "none" : "1px solid var(--line)",
-                  backgroundColor: pIdx % 2 === 0 ? "rgba(255, 255, 255, 0.015)" : "transparent",
+                  backgroundColor: pIdx % 2 === 0 ? "var(--surface-hover)" : "transparent",
                 }}
               >
                 <td style={{ padding: "12px 16px", fontWeight: 600, color: "var(--ink-heading)", fontSize: 12.5 }}>
@@ -1215,129 +1216,10 @@ export function MarkdownBody({ source }: { source: string }) {
         continue;
       }
 
-      const isPipelineDiagram = !isCodeLang && (codeType === "pipeline" || codeType === "flowchart" || codeType === "diagram" || (!codeType && codeLines.some(l => l.includes("➔"))));
-
-      if (isPipelineDiagram) {
-        // Parse Pipeline Lanes
-        const lanes: Array<{ title: string; subtitle?: string; type: "danger" | "success" | "neutral"; steps: Array<{ title: string; desc?: string }> }> = [];
-        let currentTitle = "Architecture Flow";
-        let currentSubtitle = "";
-        let currentType: "danger" | "success" | "neutral" = "neutral";
-
-        for (const cl of codeLines) {
-          const trimmed = cl.trim();
-          if (!trimmed) continue;
-
-          if (trimmed.includes("➔") || trimmed.includes("->")) {
-            const rawSteps = trimmed.split(/➔|->/).map(s => s.trim().replace(/^\[|\]$/g, ""));
-            const parsedSteps = rawSteps.map(st => {
-              if (st.includes("|")) {
-                const [stTitle, stDesc] = st.split("|").map(p => p.trim());
-                return { title: stTitle, desc: stDesc };
-              }
-              return { title: st, desc: "" };
-            });
-
-            lanes.push({
-              title: currentTitle,
-              subtitle: currentSubtitle,
-              type: currentType,
-              steps: parsedSteps
-            });
-
-            // Reset defaults for next lane
-            currentTitle = "System Architecture Phase";
-            currentSubtitle = "";
-            currentType = "neutral";
-            continue;
-          }
-
-          if (trimmed.toLowerCase().includes("reactive") || trimmed.toLowerCase().includes("conventional") || trimmed.toLowerCase().includes("legacy")) {
-            currentTitle = trimmed.replace(/:$/, "").replace(/^Lane:\s*/i, "");
-            currentType = "danger";
-            if (currentTitle.includes("|")) {
-              const parts = currentTitle.split("|").map(p => p.trim());
-              currentTitle = parts[0];
-              currentSubtitle = parts[1] || "";
-            } else {
-              currentSubtitle = "Legacy Post-Settlement Backlog (30–90 Days Lag)";
-            }
-            continue;
-          }
-
-          if (trimmed.toLowerCase().includes("proactive") || trimmed.toLowerCase().includes("surveillance") || trimmed.toLowerCase().includes("sql")) {
-            currentTitle = trimmed.replace(/:$/, "").replace(/^Lane:\s*/i, "");
-            currentType = "success";
-            if (currentTitle.includes("|")) {
-              const parts = currentTitle.split("|").map(p => p.trim());
-              currentTitle = parts[0];
-              currentSubtitle = parts[1] || "";
-            } else {
-              currentSubtitle = "Real-Time Pre-Settlement Stream Defense (0ms Latency)";
-            }
-            continue;
-          }
-
-          if (trimmed.includes("|")) {
-            const parts = trimmed.split("|").map(p => p.trim());
-            currentTitle = parts[0].replace(/^Lane:\s*/i, "").replace(/:$/, "");
-            currentSubtitle = parts[1] || "";
-            currentType = "neutral";
-            continue;
-          }
-        }
-
-        if (lanes.length > 0) {
-          const isComparison = lanes.some(l => l.type === "danger" || l.type === "success");
-          const topBadgeText = isComparison
-            ? "ARCHITECTURE COMPARISON"
-            : "SYSTEM ARCHITECTURE • EXECUTION PIPELINE FLOW";
-
-          nodes.push(
-            <div key={`pipeline-diagram-${i}`} className="pipeline-diagram-wrapper mono" role="img" aria-label="Visual Architecture Pipeline Comparison Diagram">
-              <div className="diagram-top-badge">
-                <span>{topBadgeText}</span>
-              </div>
-              <div className="pipeline-lanes-list">
-                {lanes.map((lane, lIdx) => (
-                  <div key={lIdx} className={`pipeline-lane-card ${lane.type}`}>
-                    <div className="lane-header">
-                      <div className="lane-title-group">
-                        <span className={`lane-type-badge ${lane.type}`}>
-                          {lane.type === "danger"
-                            ? "LEGACY APPROACH"
-                            : lane.type === "success"
-                            ? "PROACTIVE APPROACH"
-                            : "PIPELINE ARCHITECTURE"}
-                        </span>
-                        <strong className="lane-title">{lane.title}</strong>
-                      </div>
-                      {lane.subtitle && <span className={`lane-subtitle ${lane.type}`}>{lane.subtitle}</span>}
-                    </div>
-
-                    <div className="pipeline-steps-flex">
-                      {lane.steps.map((st, stIdx) => (
-                        <React.Fragment key={stIdx}>
-                          <div className={`pipeline-step-node ${lane.type} ${stIdx === lane.steps.length - 1 ? "final-node" : ""}`}>
-                            <span className="step-num">0{stIdx + 1}</span>
-                            <strong className="step-title">{st.title}</strong>
-                            {st.desc && <p className="step-desc">{st.desc}</p>}
-                          </div>
-                          {stIdx < lane.steps.length - 1 && (
-                            <div className={`pipeline-flow-arrow ${lane.type}`} aria-hidden="true">
-                              <span>➔</span>
-                            </div>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          );
-          continue;
-        }
+      const visualBlock = renderVisualFencedBlock(codeType, codeLines, `visual-block-${i}`);
+      if (visualBlock) {
+        nodes.push(visualBlock);
+        continue;
       }
 
       const langLabel = codeType ? codeType.toUpperCase() : "CODE";
@@ -1345,9 +1227,9 @@ export function MarkdownBody({ source }: { source: string }) {
         <div
           key={`code-frame-${i}`}
           style={{
-            margin: "24px 0",
+            margin: "28px 0",
             border: "1px solid var(--line)",
-            borderRadius: 4,
+            borderRadius: 6,
             backgroundColor: "var(--surface-secondary)",
             overflow: "hidden",
           }}
@@ -1357,7 +1239,7 @@ export function MarkdownBody({ source }: { source: string }) {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              padding: "8px 14px",
+              padding: "10px 16px",
               backgroundColor: "var(--panel)",
               borderBottom: "1px solid var(--line)",
               fontFamily: "var(--font-mono), monospace",
@@ -1366,13 +1248,8 @@ export function MarkdownBody({ source }: { source: string }) {
               color: "var(--dim)",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "rgba(255, 255, 255, 0.2)", display: "inline-block" }} />
-              <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "rgba(255, 255, 255, 0.2)", display: "inline-block" }} />
-              <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "rgba(255, 255, 255, 0.2)", display: "inline-block" }} />
-              <span style={{ marginLeft: 8, color: "var(--ink-heading)", fontWeight: 700 }}>{langLabel}</span>
-            </div>
-            <span style={{ fontSize: 10, color: "var(--muted)" }}>{codeLines.length} LINES</span>
+            <span style={{ color: "var(--ink-heading)", fontWeight: 700 }}>{langLabel}</span>
+            <span style={{ fontSize: 11, color: "var(--muted)" }}>{codeLines.length} LINES</span>
           </div>
           <pre
             style={{

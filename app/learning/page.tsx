@@ -29,10 +29,10 @@ export default function LearningIndexPage() {
       <SiteHeader />
       <div className="page-width cert-catalog-shell">
         <header className="cert-catalog-header">
-          <Link className="back-link mono" href="/#work">
+          <Link className="back-link mono" href="/">
             ← Back to Home
           </Link>
-          <p className="section-label mono">02 / Credentials &amp; Academies</p>
+          <p className="section-label mono">Credentials &amp; Academies</p>
           <h1 className="section-title">Certifications &amp; Continuous Learning.</h1>
           <p className="body-copy">
             Catalog of formal industry certifications, enterprise cloud scholarships, and structured continuous education programs.

@@ -89,7 +89,7 @@ export default function BrentOil3DProjectPage() {
               letterSpacing: "0.04em",
             }}
           >
-            <span>EXPLORE 2D ECONOMETRICS CASE STUDY (#6)</span>
+            <span>EXPLORE 2D ECONOMETRICS CASE STUDY (#13)</span>
             <span>→</span>
           </Link>
         </div>

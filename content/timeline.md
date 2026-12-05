@@ -1,6 +1,6 @@
 ---
-eyebrow: "06 / Where I've been"
-heading: "A career in motion."
+eyebrow: "05 / Experience"
+heading: "Track record."
 entries:
   - role: "Data Analyst"
     period: "Now"

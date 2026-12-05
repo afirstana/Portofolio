@@ -240,7 +240,7 @@ export default function BankingFraud3DProjectPage() {
                 marginTop: 4,
               }}
             >
-              <span>EXPLORE 3D ANOMALY MANIFOLD (#12)</span>
+              <span>EXPLORE 3D ANOMALY MANIFOLD (#09)</span>
               <span>→</span>
             </Link>
           </div>

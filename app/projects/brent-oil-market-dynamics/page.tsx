@@ -91,7 +91,7 @@ export default function BrentOilProjectPage() {
               letterSpacing: "0.04em",
             }}
           >
-            <span>LAUNCH 3D VOLATILITY MANIFOLD STUDIO (#2)</span>
+            <span>LAUNCH 3D VOLATILITY MANIFOLD STUDIO (#05)</span>
             <span>→</span>
           </Link>
         </div>

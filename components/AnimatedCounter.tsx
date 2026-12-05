@@ -13,13 +13,13 @@ type AnimatedCounterProps = {
 
 export function AnimatedCounter({
   target,
-  duration = 1400,
+  duration = 900,
   prefix = "",
   suffix = "",
   decimals = 0,
   className = "",
 }: AnimatedCounterProps) {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(target);
   const ref = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
 
@@ -27,8 +27,11 @@ export function AnimatedCounter({
     const node = ref.current;
     if (!node) return;
 
-    // Check prefers-reduced-motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       setValue(target);
       return;
     }
@@ -40,13 +43,13 @@ export function AnimatedCounter({
           observer.unobserve(node);
 
           const startTime = performance.now();
+          const startValue = target * 0.88;
 
           const update = (now: number) => {
             const elapsed = now - startTime;
             const progress = Math.min(1, elapsed / duration);
-            // Ease out cubic: 1 - (1 - t)^3
             const eased = 1 - Math.pow(1 - progress, 3);
-            const currentVal = eased * target;
+            const currentVal = startValue + (target - startValue) * eased;
 
             setValue(currentVal);
 

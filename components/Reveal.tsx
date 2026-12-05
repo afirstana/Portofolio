@@ -15,7 +15,7 @@ export function Reveal({
   children,
   delay = 0,
   className = "",
-  threshold = 0.08,
+  threshold = 0.05,
   direction = "up",
   stagger = false,
 }: RevealProps) {
@@ -25,24 +25,46 @@ export function Reveal({
     const node = reference.current;
     if (!node) return;
 
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      node.classList.add("is-visible");
+      return;
+    }
+
+    let timeoutId: number | undefined;
+
+    const reveal = () => {
+      if (delay > 0) {
+        timeoutId = window.setTimeout(() => {
+          node.classList.add("is-visible");
+        }, delay);
+      } else {
+        node.classList.add("is-visible");
+      }
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      reveal();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          if (delay > 0) {
-            setTimeout(() => {
-              node.classList.add("is-visible");
-            }, delay);
-          } else {
-            node.classList.add("is-visible");
-          }
+          reveal();
           observer.unobserve(node);
         }
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "0px" }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      observer.disconnect();
+    };
   }, [delay, threshold]);
 
   const classes = [

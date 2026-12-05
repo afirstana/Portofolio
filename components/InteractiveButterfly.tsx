@@ -143,7 +143,15 @@ export function InteractiveButterfly({ className = '', config }: InteractiveButt
     window.addEventListener('pointerleave', handlePointerLeave, { passive: true });
     window.addEventListener('mouseleave', handlePointerLeave, { passive: true });
 
-    // 5. Window Resize Handler
+    // 5. Window Resize & Throttled Scroll Handler
+    let lastScrollScan = 0;
+    const handleScroll = () => {
+      const now = Date.now();
+      if (now - lastScrollScan < 250) return;
+      lastScrollScan = now;
+      scanPerchTargets();
+    };
+
     const handleResize = () => {
       const newW = window.innerWidth > 0 ? window.innerWidth : 1024;
       const newH = window.innerHeight > 0 ? window.innerHeight : 768;
@@ -151,7 +159,7 @@ export function InteractiveButterfly({ className = '', config }: InteractiveButt
       scanPerchTargets();
     };
     window.addEventListener('resize', handleResize, { passive: true });
-    window.addEventListener('scroll', scanPerchTargets, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     // 6. Tab Visibility Handler
     const handleVisibilityChange = () => {
@@ -249,7 +257,7 @@ export function InteractiveButterfly({ className = '', config }: InteractiveButt
       window.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('mouseleave', handlePointerLeave);
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('scroll', scanPerchTargets);
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
 
       if (motionQuery) {

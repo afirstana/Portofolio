@@ -1,6 +1,6 @@
 ---
-eyebrow: "04 / Skills & tools"
-heading: "Capability, connected to evidence."
+eyebrow: "04 / Capabilities"
+heading: "Tools applied in production."
 groups:
   - name: "Automation"
     skills:

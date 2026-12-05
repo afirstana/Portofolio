@@ -17,7 +17,7 @@ export function SkillMatrix({ content }: { content: SkillsContent; projects?: Pr
                   {group.skills.map((skill) => (
                     <div className="skill-item" key={skill.name}>
                       <span>{skill.name}</span>
-                      <i>{String(skill.evidence.length).padStart(2, "0")}</i>
+                      <i>{skill.evidence.length} systems</i>
                     </div>
                   ))}
                 </div>

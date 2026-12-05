@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const commands = [
-  ["Go to work", "#work"],
-  ["Read approach", "#method"],
-  ["Open skills", "#skills"],
-  ["Explore career path", "#path"],
-  ["Inspect playground", "#playground"],
-  ["Certifications & learning tracks", "/learning/"],
-  ["Read opinions & essays", "/opinion/"],
-  ["Contact Abimael", "#contact"],
+  ["Selected solutions", "/#work"],
+  ["Focus & problem areas", "/#about"],
+  ["How I work", "/#method"],
+  ["Capabilities & tools", "/#skills"],
+  ["Experience", "/#path"],
+  ["Credentials & learning", "/learning/"],
+  ["Essays & perspectives", "/opinion/"],
+  ["Contact Abimael", "/#contact"],
 ] as const;
 
 export function ScrollProgress() {
@@ -46,6 +46,7 @@ export function CommandPalette() {
     setQuery("");
     setRestoreFocus(true);
   }, []);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -57,22 +58,26 @@ export function CommandPalette() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [closePalette]);
+
   useEffect(() => {
     if (!open && restoreFocus) {
       triggerRef.current?.focus();
       setRestoreFocus(false);
     }
   }, [open, restoreFocus]);
+
   const visible = commands.filter(([label]) => label.toLowerCase().includes(query.toLowerCase()));
+
   const go = (target: string) => {
-    if (target.startsWith("#")) {
-      window.location.hash = target;
+    if (target.startsWith("/#") && window.location.pathname === "/") {
+      window.location.hash = target.slice(1);
     } else {
       window.location.href = target;
     }
     setOpen(false);
     setQuery("");
   };
+
   return (
     <>
       <button
@@ -87,11 +92,23 @@ export function CommandPalette() {
       </button>
       {open && (
         <div className="command-backdrop" role="presentation" onMouseDown={closePalette}>
-          <div className="command-dialog" role="dialog" aria-modal="true" aria-label="Navigation command palette" onMouseDown={(event) => event.stopPropagation()}>
+          <div
+            className="command-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation command palette"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
             <label className="mono" htmlFor="command-search">
               Navigate
             </label>
-            <input autoFocus id="command-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a section" />{" "}
+            <input
+              autoFocus
+              id="command-search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Find a section"
+            />{" "}
             <div aria-live="polite">
               {visible.length ? (
                 visible.map(([label, target]) => (
@@ -125,7 +142,7 @@ export function FloatingBackToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(window.scrollY > 320);
+      setVisible(window.scrollY > 360);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);

@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // All 9 Project Case Studies
+  // All 17 Project Case Studies
   const projectRoutes: MetadataRoute.Sitemap = getProjects().map((project) => ({
     url: `${baseUrl}/projects/${project.slug}/`,
     lastModified: now,

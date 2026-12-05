@@ -100,7 +100,7 @@ export default function BankingAntiFraudProjectPage() {
               letterSpacing: "0.04em",
             }}
           >
-            <span>EXPLORE 3D CRIME GRAPH STUDIO (#11)</span>
+            <span>EXPLORE 3D CRIME GRAPH STUDIO (#07)</span>
             <span>→</span>
           </Link>
         </div>

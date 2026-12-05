@@ -29,10 +29,10 @@ export default function OpinionIndexPage() {
       <SiteHeader />
       <div className="page-width opinion-page-shell">
         <header className="opinion-index-header">
-          <Link className="back-link mono" href="/#work">
+          <Link className="back-link mono" href="/">
             ← Back to Home
           </Link>
-          <p className="section-label mono">08 / Perspectives & Essays</p>
+          <p className="section-label mono">Perspectives &amp; Essays</p>
           <h1 className="section-title">Opinions on Systems, Data & Software.</h1>
           <p className="body-copy">
             Essays on the intersection of data analysis, operational decision engines, and pragmatic toolmaking. 

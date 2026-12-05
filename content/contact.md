@@ -1,6 +1,6 @@
 ---
-eyebrow: "07 / Contact"
-heading: "Let's build clearer systems together."
+eyebrow: "06 / Contact"
+heading: "Have a data bottleneck worth solving?"
 email: "abimael.firstana2000@gmail.com"
 cta_text: "Start a conversation"
 copy_label: "Copy email"

@@ -1,7 +1,7 @@
 ---
 title: "Enterprise Data Mesh Architecture & Federated Governance Engine"
 slug: "enterprise-data-mesh-governance-engine"
-one_liner: "Panduan belajar dan handbook implementasi arsitektur terdesentralisasi Enterprise Data Mesh untuk PT NusaFinance: memecah data warehouse monolitik menjadi 5 domain data product otonom, menegakkan kontrak data CI/CD (ODCS), dan memangkas waktu tunggu analisis Risk 360 dari 3-6 minggu menjadi <15 menit dengan kepatuhan penuh UU PDP No. 27/2022."
+one_liner: "Decentralized Enterprise Data Mesh blueprint for PT NusaFinance—splitting a central monolith into 5 autonomous domain data products with CI-enforced ODCS contracts, sub-15m Risk 360 queries, and 100% UU PDP No. 27/2022 masking compliance."
 problem: "Tim data engineering terpusat di PT NusaFinance mengalami bottleneck parah: backlog laporan risiko pembiayaan alat berat memakan waktu 3–6 minggu, terjadi 14 insiden silent schema breakage per bulan, serta risiko pelanggaran regulasi UU PDP No. 27/2022 dan OJK akibat bocornya NIK dan data sensitif debitur tanpa masking."
 approach: "Menerapkan paradigma Data Mesh dengan 4 pilar Zhamak Dehghani: membagi ekosistem ke 5 domain bisnis otonom (Leasing, Heavy Equipment, Risk, CRM, Finance) menggunakan Domain-Driven Design (DDD), Open Data Contract Standard (ODCS) sebagai CI build-gate di GitHub Actions, isolasi schema PostgreSQL, dan federasi kueri analitik in-memory Trino."
 impact: "Memangkas lead time analisis risiko lintas domain dari 3–6 minggu menjadi <15 menit (-99.8%), meniadakan insiden schema drift (14/bulan menjadi 0), mencapai 100% kepatuhan masking NIK sesuai UU PDP, menurunkan TCO infrastruktur analitik sebesar 35.9% (hemat $66,000/tahun), dan meningkatkan skor kegunaan DATSIS dari 2.15 menjadi 4.67 / 5.00."
@@ -36,16 +36,15 @@ lessons:
   - "Kontrak data (Data Contracts) wajib ditegakkan secara komputasional di pipeline CI/CD (Shift-Left Testing); mendeteksi perubahan skema saat Pull Request jauh lebih murah daripada memperbaiki dashboard eksekutif yang rusak di produksi."
   - "Tata kelola terfederasi (Federated Governance) hanya berhasil jika platform mandiri (Self-Serve Data Platform) membuat kepatuhan regulasi menjadi otomatis dan mudah bagi tim pengembang domain, bukan berupa birokrasi manual."
 preview:
-  eyebrow: "Masterclass Data Architecture & Mesh"
+  eyebrow: "Data Architecture & Mesh Blueprint"
   metrics:
     - label: "Lead Time"
       value: "3-6 Wks -> < 15 Min"
     - label: "Contract SLA"
       value: "99.8%"
-      PII Leaks: "0% (UU PDP)"
     - label: "PII Leaks"
       value: "0% (UU PDP)"
-  takeaway: "Panduan belajar interaktif arsitektur Data Mesh: memecah data monolith menjadi 5 data product otonom dengan kontrak ODCS dan kepatuhan UU PDP."
+  takeaway: "Decentralized a monolithic warehouse into 5 contract-enforced data products with sub-15m Risk 360 queries and full UU PDP compliance."
 ---
 
 > [!NOTE]

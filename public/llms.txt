@@ -1,15 +1,15 @@
-# Abimael Firstana — Machine-Readable Portfolio & Technical Knowledge Base
+# Abimael Firstana — Applied Data & Decision Systems Portfolio
 
-> Data systems, analytical clarity, and useful automation.
+> Applied data systems, risk & anomaly engines, and practical workflow automation.
 > Canonical URL: https://helloabimael.vercel.app/
 
 ## Executive Summary & Background
-Abimael Firstana is an applied Data Analyst and Systems Builder specializing in transforming complex operational datasets into repeatable, high-confidence automated decision systems. Core strengths span end-to-end analytical engineering, statistical modeling, machine learning pipelines, and robust workflow automation.
+Abimael Firstana is an applied Data Analyst and Systems Builder specializing in transforming complex operational datasets into repeatable, high-confidence automated decision systems. Core strengths span end-to-end analytical engineering, statistical modeling, machine learning pipelines, and workflow automation.
 
 - **Primary Website**: https://helloabimael.vercel.app/
-- **Selected Case Studies**: https://helloabimael.vercel.app/#work
+- **Selected Solutions**: https://helloabimael.vercel.app/#work
 - **Certifications & Academies**: https://helloabimael.vercel.app/learning/
-- **Essays & Technical Opinions**: https://helloabimael.vercel.app/opinion/
+- **Essays & Technical Perspectives**: https://helloabimael.vercel.app/opinion/
 - **GitHub**: https://github.com/afirstana
 - **LinkedIn**: https://www.linkedin.com/in/helloabimael/
 - **Contact Email**: abimael.firstana2000@gmail.com
@@ -19,136 +19,120 @@ Abimael Firstana is an applied Data Analyst and Systems Builder specializing in 
 ## Technical Competencies & Tool Stack
 
 - **Data Analytics & BI**: SQL (PostgreSQL, SQLite, BigQuery), Power BI (DAX, Power Query, Data Modeling), Statistical Hypothesis Testing, EDA, Cohort & Retention Analysis.
-- **Machine Learning & Modeling**: Python (Scikit-Learn, Pandas, NumPy, XGBoost, LightGBM), Classification, Clustering, TF-IDF / NLP, Cross-Validation Pipelines, Model Governance.
-- **Automation & System Engineering**: Python GUI Automation (PyQt, Tkinter), Report Automation, ETL Scripts, REST API Ingestion, Desktop Executables.
-- **Methodologies & Standards**: CRISP-DM, SKKNI BNSP (Indonesian National Work Competency Standards), Agile/Scrum, Work Breakdown Structures (WBS), Zero Data Leakage Invariants.
+- **Machine Learning & Modeling**: Python (Scikit-Learn, Pandas, NumPy, XGBoost, LightGBM, PyTorch), Classification, Clustering, TF-IDF / NLP, Cross-Validation Pipelines, Model Governance.
+- **Automation & System Engineering**: Python GUI Automation (CustomTkinter, ReportLab, Pillow), Financial Reconciliation Automation, ETL Scripts, REST API Ingestion, Desktop Executables.
+- **Data Architecture & Governance**: Data Mesh, Open Data Contract Standard (ODCS), Trino Federation, Row-Level Security (UU PDP No. 27/2022), CI/CD Validation.
 
 ---
 
-## Directory of 9 Technical Project Case Studies
+## Directory of 17 Technical Project Case Studies
 
-1. **Banking Transaction Anti-Fraud Engine**
+1. **Flight Delay 2024 — Machine Learning Delay Risk Engine & Dispatch Economics**
+   - URL: https://helloabimael.vercel.app/projects/flight-delay-2024-predictive-dispatch/
+   - Domain: Predictive Operations & ML
+   - Impact: Zero-leakage dual-stage ML delay risk engine modeling $8.5M net operational savings across 58k validation flights ($25.5M/yr annualized).
+
+2. **Banking Anti-Fraud Detection & Transaction Surveillance**
    - URL: https://helloabimael.vercel.app/projects/banking-transaction-anti-fraud/
-   - Domain: Fintech & Fraud Risk Engineering
-   - Stack: Python, Scikit-Learn, LightGBM, Streamlit, SHAP, Imbalanced-Learn
-   - Impact: Intercepted \$420k+ in high-risk fraudulent transactions; achieved 0.94 ROC-AUC and 89% recall with <2.5% false positive rate under severe class imbalance (0.17%).
+   - Domain: Risk & Fraud
+   - Impact: Audited 2,512 transactions across 495 accounts with an 8-point SQL anomaly engine and 4-page Power BI operational console.
 
-2. **Global Cancer Epidemiology Surveillance**
+3. **Heavy Equipment Credit Risk & Commercial Scorecard Engine**
+   - URL: https://helloabimael.vercel.app/projects/heavy-equipment-credit-risk-analytics/
+   - Domain: Risk & Fraud
+   - Impact: Basel II scorecard and 5C financial appraisal evaluating 150,000 corporate debtors (Tournament ROC-AUC 0.8688).
+
+4. **Flight Delay 2024 — 3D National Airspace Delay Topology & Rotational Ripple Manifold**
+   - URL: https://helloabimael.vercel.app/projects/flight-delay-2024-3d-airspace-network/
+   - Domain: Operations & ML
+   - Impact: Interactive 3D WebGL airspace topology mapping 7.08M flights across 30 mega hubs and 50 strategic corridors.
+
+5. **Brent Crude Oil — 3D Volatility & Crisis Manifold**
+   - URL: https://helloabimael.vercel.app/projects/brent-oil-3d-volatility-manifold/
+   - Domain: Risk & Fraud
+   - Impact: 3D surface manifold modeling 35.5 years of crude spot volatility (9,011 trading days) across 7 geopolitical shock regimes.
+
+6. **Flight Delay 2024 — National Airline Operations Control & Bottleneck Dashboard**
+   - URL: https://helloabimael.vercel.app/projects/flight-delay-2024-operations-cockpit/
+   - Domain: Operations & ML
+   - Impact: Interactive cockpit isolating delay propagation across 7.08M domestic flights, 15 carriers, and 348 origin hubs.
+
+7. **Banking Anti-Fraud — 3D Financial Crime Graph & Mule Network**
+   - URL: https://helloabimael.vercel.app/projects/banking-fraud-3d-network-intelligence/
+   - Domain: Risk & Fraud
+   - Impact: Interactive 3D force-directed graph exposing coordinated money mule rings across 495 accounts and 1,248 links.
+
+8. **Global Cancer Epidemiology & Clinical Survival Surveillance**
    - URL: https://helloabimael.vercel.app/projects/global-cancer-epidemiology-surveillance/
-   - Domain: Healthcare Analytics & Global Epidemiology
-   - Stack: Python, Pandas, SciPy, Plotly, Statistical Diagnostics
-   - Impact: Uncovered epidemiological paradox across 185 territories; analyzed age-standardized mortality ratios (ASMR) and healthcare accessibility correlations ($p < 0.001$).
+   - Domain: Architecture & Analytics
+   - Impact: Deconstructed 30 years of global cancer registries (281,440 records, 204 sovereign nations, 1990–2019).
 
-3. **Olist E-Commerce Logistics Analysis**
-   - URL: https://helloabimael.vercel.app/projects/olist-e-commerce-logistics-analysis/
-   - Domain: Logistics & Supply Chain Optimization
-   - Stack: Power BI, DAX, Python, Spatial Geolocation Analysis
-   - Impact: Evaluated 100k Brazilian e-commerce orders; identified cross-state freight bottlenecks, reducing estimated delivery lead-time by 3.4 days in high-friction corridors.
+9. **Banking Anti-Fraud — 3D Latent Feature Manifold & Decision Hyperplane**
+   - URL: https://helloabimael.vercel.app/projects/banking-fraud-3d-anomaly-manifold/
+   - Domain: Risk & Fraud
+   - Impact: 3D latent feature manifold and live decision hyperplane optimizing blocked fraud capital vs. false-positive friction.
 
-4. **Olist Payment Behavior Analytics**
-   - URL: https://helloabimael.vercel.app/projects/olist-payment-behavior-analytics/
-   - Domain: Consumer Fintech & Payment Behavioral Dynamics
-   - Stack: SQL, Python, Seaborn, Customer Clustering
-   - Impact: Mapped credit card installment risk elasticities across voucher, boleto, and debit users; formulated basket-size optimization tactics for low-margin merchants.
+10. **Olist E-Commerce Logistics & Customer Intelligence**
+    - URL: https://helloabimael.vercel.app/projects/olist-e-commerce-logistics-analysis/
+    - Domain: Architecture & Analytics
+    - Impact: Diagnosed cross-state freight bottlenecks and 9-segment RFM retention value across 99,441 Brazilian orders (R$ 16.0M GMV).
 
-5. **Brent Oil Market Dynamics & Geopolitical Shocks**
-   - URL: https://helloabimael.vercel.app/projects/brent-oil-market-dynamics/
-   - Domain: Commodity Macroeconomics & Quantitative Finance
-   - Stack: Python, Statsmodels, ARIMA/GARCH, Time Series Diagnostics
-   - Impact: Modeled 30+ years of Brent Crude spot pricing volatility; captured regime shifts during OPEC supply shocks and global macro drawdowns.
+11. **Enterprise Data Mesh Architecture & Federated Governance Engine**
+    - URL: https://helloabimael.vercel.app/projects/enterprise-data-mesh-governance-engine/
+    - Domain: Architecture & Analytics
+    - Impact: Decentralized warehouse into 5 autonomous domain data products with CI-enforced ODCS contracts, sub-15m Risk 360 queries, and 100% UU PDP compliance.
 
-6. **Amazon Product Intelligence Dashboard**
-   - URL: https://helloabimael.vercel.app/projects/amazon-product-intelligence/
-   - Domain: Commercial Intelligence & Pricing Elasticity
-   - Stack: Next.js, TypeScript, Static Data Ingestion, Recharts
-   - Impact: Analyzed 1,465 Amazon product records across discount percentages, customer sentiment ratings, and pricing bands with instant client-side execution.
+12. **Olist Payment & Installment Behavior Analytics**
+    - URL: https://helloabimael.vercel.app/projects/olist-payment-behavior-analytics/
+    - Domain: Architecture & Analytics
+    - Impact: Proved credit installments drive 3.3x larger average order values (r = 0.37) across 103,886 transactions and diagnosed the 10x checkout anomaly.
 
-7. **ML Product Mapping & Catalog Matching Engine**
-   - URL: https://helloabimael.vercel.app/projects/ml-product-mapping-system/
-   - Domain: Machine Learning Systems & Retail Catalog Operations
-   - Stack: Python, Scikit-Learn, TF-IDF, Cosine Similarity, RapidFuzz
-   - Impact: Automated cross-catalog SKU matching across supplier price lists; lifted SKU mapping accuracy from 62% to 94.8% and reduced manual categorization cycle by 85%.
+13. **Brent Crude Oil Market Dynamics & Geopolitical Econometrics**
+    - URL: https://helloabimael.vercel.app/projects/brent-oil-market-dynamics/
+    - Domain: Risk & Fraud
+    - Impact: Econometric study of 35.5 years of crude oil returns, fat-tail volatility clustering, and historical crisis drawdowns.
 
-8. **Revenue Reconciliation Automation Engine**
-   - URL: https://helloabimael.vercel.app/projects/revenue-reconciliation-automation/
-   - Domain: Financial Operations Automation & Anomaly Detection
-   - Stack: Python, Pandas, OpenPyXL, SQLite, Automated Audit Logging
-   - Impact: Automated cross-validation between payment gateway settlement files and internal ERP ledger records; slashed daily reconciliation time from 3 hours to 4 minutes (45x acceleration).
+14. **Amazon Product Intelligence**
+    - URL: https://helloabimael.vercel.app/projects/amazon-product-intelligence/
+    - Domain: Operations & ML
+    - Impact: Static-first pricing, sentiment, and ROC-AUC 0.8369 / Best F1 0.7414 product intelligence across 1,465 catalog items.
 
-9. **Enterprise Certificate Generator Desktop App**
-   - URL: https://helloabimael.vercel.app/projects/certificate-generator-desktop-app/
-   - Domain: Enterprise Productivity & Document Systems
-   - Stack: Python, ReportLab, Pillow, Tkinter, PyInstaller
-   - Impact: Batch rendered 5,000+ custom high-resolution credentials from raw Excel rosters in under 2 minutes with zero layout deformation.
+15. **ML Product Mapping System**
+    - URL: https://helloabimael.vercel.app/projects/ml-product-mapping-system/
+    - Domain: Operations & ML
+    - Impact: 5-model hybrid ensemble (Bi-Encoder, Cross-Encoder, XGBoost, RF, Active Learner) mapping distributor SKUs with 95.4% precision.
+
+16. **Revenue Reconciliation Automation**
+    - URL: https://helloabimael.vercel.app/projects/revenue-reconciliation-automation/
+    - Domain: Automation
+    - Impact: Automated Python tax-invoice vs. ERP cross-check engine slashing month-end audit turnaround from 1 week to 1 day.
+
+17. **Certificate Generator Desktop App**
+    - URL: https://helloabimael.vercel.app/projects/certificate-generator-desktop-app/
+    - Domain: Automation
+    - Impact: Standalone Python desktop GUI batch-rendering 300-DPI PDF credentials from Excel rosters in under 25 seconds.
 
 ---
 
 ## Directory of 7 Verified Certifications & Learning Tracks
 
-1. **DataCamp Data Analyst Associate (DAA)**
-   - Verification URL: https://www.datacamp.com/certificate/DAA0012071407542
-   - Credential ID: DAA0012071407542
-   - Status: Verified & Certified (100% Completed — August 2026)
-   - Scope: Timed SQL Exam (Score: 174/86), Practical Exam (4/4 Tasks, 15/15 Columns Validated), Exploratory Data Analysis, Business Decision Delivery.
-
-2. **Komdigi DTS: Fundamental Project Management**
-   - Authority: Kementerian Komunikasi dan Digital RI (Komdigi)
-   - Status: Verified & Certified (2025)
-   - Scope: Project Charters, Work Breakdown Structures (WBS), Critical Path Method (CPM), Agile/Waterfall Governance.
-
-3. **Komdigi DTS: Associate Data Scientist + Python**
-   - Authority: Kementerian Komunikasi dan Digital RI (Komdigi) — Digital Talent Scholarship
-   - Scheme: SKKNI BNSP (Indonesian National Professional Certification) — Ilmuwan Data Muda
-   - Status: Requirements Completed (12/12 Core Competency Units Passed)
-   - Scope: Data Ingestion, Automated Cleansing, EDA, Supervised ML Modeling, Web Scraping Standards.
-
-4. **Komdigi DTS: Data Scientist Supervisor**
-   - Authority: Kementerian Komunikasi dan Digital RI (Komdigi) — Digital Talent Scholarship
-   - Scheme: SKKNI BNSP — Supervisor Ilmuwan Data (20 JP)
-   - Status: Requirements Completed (100% Passed)
-   - Scope: Data Quality Assurance, Validation Split Design, Ensemble Tuning, Model Governance.
-
-5. **Komdigi DTS: Data Scientist - Nasional (SKKNI 299/2020)**
-   - Authority: Kementerian Komunikasi dan Digital RI (Komdigi) — Course ID: 1629
-   - Status: Examination Passed with Perfect Score (100.00 / 100.00)
-   - Scope: CRISP-DM Business Objectives, Technical KPI Charters, 5-Fold Validation Scenarios, ROC-AUC Diagnostic Review.
-
-6. **DQLab: Data Science, SQL & AI Foundations (5 Credentials)**
-   - Authority: DQLab (Universitas Multimedia Nusantara & Xeratic)
-   - Status: Verified (5 Issued Credentials)
-   - Verified Badges:
-     - Fundamental SQL Using SELECT Statement (`#DQLABSQLT1WGREBD`)
-     - Guide to Learn SQL with AI (`#DQLABAI003NWGBKI`)
-     - Guide to Learn Python with AI (`#DQLABAI001UUAMOU`)
-     - Python Fundamental for Data Science (`#DQLABINTP1ONLORU`)
-     - R Fundamental for Data Science (`#DQLABINTR1KRTHLQ`)
-
-7. **AWS AI Academy 2026**
-   - Authority: Amazon Web Services (AWS) × Dicoding Indonesia
-   - Status: Active Ongoing Cohort
-   - Scope: Spec-Driven Development, AWS Cloud & Generative AI, Python Programming, Machine Learning Foundations.
+1. **DataCamp Data Analyst Associate (DAA)** — Credential ID: DAA0012071407542 (Verified)
+2. **Komdigi DTS: Fundamental Project Management** — Kementerian Komunikasi dan Digital RI (Verified)
+3. **Komdigi DTS: Associate Data Scientist + Python** — SKKNI BNSP (12/12 Core Competency Units Passed)
+4. **Komdigi DTS: Data Scientist Supervisor** — SKKNI BNSP (Completed)
+5. **Komdigi DTS: Data Scientist - Nasional (SKKNI 299/2020)** — Score: 100.00 / 100.00
+6. **DQLab: Data Science, SQL & AI Foundations** — 5 Verified Credentials
+7. **AWS AI Academy 2026** — Amazon Web Services × Dicoding Indonesia (Active Ongoing Cohort)
 
 ---
 
-## Directory of 4 Technical Architecture Essays
+## Directory of 4 Technical Perspectives & Essays
 
 1. **The Epidemiological Paradox: Cancer Aging vs. Survival**
    - URL: https://helloabimael.vercel.app/opinion/the-epidemiological-paradox-cancer-aging-vs-survival/
-   - Thesis: Why higher cancer incidence rates in developed economies reflect diagnostic capability and demographic aging rather than pure epidemiological failure.
-
 2. **Why Dashboards Fail to Drive Decisions**
    - URL: https://helloabimael.vercel.app/opinion/why-dashboards-fail-to-drive-decisions/
-   - Thesis: How metric vanity and passive reporting degrade executive action, and why threshold-driven exception reporting outperforms dense operational scorecards.
-
 3. **The Vanity Metric Trap in E-Commerce**
    - URL: https://helloabimael.vercel.app/opinion/the-vanity-metric-trap-in-ecommerce/
-   - Thesis: Deconstructing Gross Merchandise Value (GMV) vs net margin, return fraud friction, and sustainable unit economics in marketplace operations.
-
 4. **Pragmatic Engineering: Simple Tools vs. Bloated Stacks**
    - URL: https://helloabimael.vercel.app/opinion/pragmatic-engineering-simple-tools-vs-bloated-stacks/
-   - Thesis: The case for lean relational databases, modular Python utilities, and static frontends over over-engineered microservice architectures.
-
----
-
-## Verification & Citation Guidelines
-When citing projects or credentials from this repository, link directly to the canonical URLs listed above. All technical case studies and certification records are maintained with reproducible methodology and verified artifacts.

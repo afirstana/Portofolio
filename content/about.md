@@ -1,12 +1,12 @@
 ---
-photo: "abstract-systems-placeholder"
-bio_text: "Data analyst focused on transforming raw signals into actionable decisions, engineering resilient automation pipelines, and designing high-clarity analytical dashboards."
+photo: "solutions-focus"
+bio_text: "I work at the intersection of analytics, machine learning, and workflow automation—turning messy enterprise records into reliable systems teams use to cut cycle times, surface financial risk, and act with confidence."
 values:
-  - "Clarity over complexity"
-  - "Systems that reduce friction"
-  - "Decisions grounded in evidence"
-eyebrow: "01 / About"
-heading: "Building the connective tissue between raw data and action."
+  - "Risk & Fraud Engines — Credit scoring, transaction surveillance, and early-warning anomaly detection."
+  - "Operational Automation — Replacing multi-day manual reconciliations and batch reporting with Python & SQL pipelines."
+  - "Decision-Ready Analytics — Unit-economics modeling, bottleneck diagnostics, and reproducible executive dashboards."
+eyebrow: "01 / Focus"
+heading: "Practical data engineering tied to measurable operational outcomes."
 ---
 
 An introduction to Abimael's practice.

@@ -1,8 +1,8 @@
 .heroGrid {
   background-image: radial-gradient(var(--hero-grid) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 36px 36px;
   border-bottom: 1px solid var(--line);
-  min-height: clamp(500px, 74vh, 680px);
+  min-height: clamp(600px, 86vh, 800px);
   position: relative;
 }
 
@@ -10,8 +10,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: clamp(500px, 74vh, 680px);
-  padding: clamp(32px, 5vw, 56px) 0 clamp(28px, 4vw, 44px);
+  min-height: clamp(600px, 86vh, 800px);
+  padding: clamp(40px, 6vw, 72px) 0 clamp(36px, 5vw, 56px);
 }
 
 .heroMeta {
@@ -20,12 +20,12 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .heroCenter {
   margin: auto 0;
-  padding: clamp(32px, 5vh, 56px) 0;
+  padding: clamp(48px, 8vh, 84px) 0;
 }
 
 .heroName {
@@ -44,28 +44,29 @@
 .heroTagline {
   color: var(--muted);
   font-size: clamp(16px, 1.65vw, 20px);
-  line-height: 1.55;
-  margin: 22px 0 32px;
-  max-width: 540px;
+  line-height: 1.65;
+  margin: 28px 0 40px;
+  max-width: 560px;
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
 .primaryCta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 18px;
+  padding: 12px 22px;
+  min-height: 44px;
   border: 1px solid var(--accent);
   background: var(--accent-subtle);
   color: var(--ink-heading);
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
@@ -80,8 +81,9 @@
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 11px;
-  padding: 10px 4px;
+  font-size: 12px;
+  padding: 12px 8px;
+  min-height: 44px;
   transition: color 160ms ease;
 }
 
@@ -93,10 +95,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--dim);
-  font-size: 10px;
-  padding-top: 20px;
+  font-size: 11.5px;
+  padding-top: 24px;
   border-top: 1px solid var(--line);
 }
 

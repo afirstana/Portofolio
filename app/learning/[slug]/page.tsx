@@ -106,7 +106,7 @@ export default async function LearningTrackDetailPage({ params }: RouteProps) {
         {/* Enrolled Modules & Coursework Grid */}
         {track.modules && track.modules.length > 0 && (
           <section className="learning-modules-section">
-            <h2 className="modules-section-title mono">// ENROLLED MODULES &amp; CURRICULUM ({track.modules.length})</h2>
+            <h2 className="modules-section-title mono">ENROLLED MODULES &amp; CURRICULUM ({track.modules.length})</h2>
             <div className="learning-modules-grid">
               {track.modules.map((m) => (
                 <div key={m.name} className="learning-module-item">

@@ -84,7 +84,7 @@ To achieve organic, human-interpretable topological clustering without manual ge
 
 $$\mathbf{F}_i = \sum_{j \neq i} \frac{k_e}{\|\mathbf{r}_{ij}\|^2} \hat{\mathbf{r}}_{ij} + \sum_{(i,j) \in \mathcal{E}} k_s (\|\mathbf{r}_{ij}\| - l_0) \hat{\mathbf{r}}_{ji} - \gamma \mathbf{v}_i$$
 
-### 📖 How to Read the 3D Topological Space (Executive Guide)
+### How to Read the 3D Topological Space (Executive Guide)
 
 Rather than navigating complex graph theory matrices, compliance officers can interpret the 3D canvas through intuitive spatial metaphors:
 
@@ -112,7 +112,7 @@ By executing simulated annealing over the Coulomb-Hooke formulation, the 3D grap
 | **Ring Beta: Device Farm** `DEV-HIJACK-99` | Distributed Account Takeover (ATO) | 5 Accounts + 1 Device | \$9,450 | **Purple Hexagonal Hub** with radiating crimson links | Automated bot farm (DEV-HIJACK-99) executing brute-force credential stuffing (>=3 failed logins) during odd hours (01:00–03:00 UTC). |
 | **Ring Gamma: ATM Funnel** `ATM-CGK-01 / ATM-SUB-04` | Geographically Distributed Cash-Out | 4 Accounts + 2 ATMs | \$18,200 | **Dual Emerald Outflow Cones** in separate spatial sectors | Coordinated magnetic stripe cloning cash-outs executed concurrently across Jakarta and Surabaya within an impossible 24-minute window. |
 
-### 💡 Forensic Takeaways for Investigators
+### Forensic Takeaways for Investigators
 1. **The Mule Funnel Signature (Ring Alpha)**: While individual \$2,800 transfers stay below traditional \$10,000 regulatory reporting thresholds, the 3D graph exposes an undeniable fan-in topology where 5 distinct accounts drain funds into a single accumulator node within 210 seconds.
 2. **Device Hardware Convergence (Ring Beta)**: Relational SQL queries fail to easily flag accounts with different customer names and cities; however, the 3D graph immediately collapses all 5 accounts onto a single purple device node, exposing centralized bot automation.
 3. **Impossible Travel Dislocation (Ring Gamma)**: Physical ATM withdrawals in disparate islands appear as two distinct spatial cones, enabling compliance teams to freeze cloned debit cards before secondary cash-out waves occur.
@@ -123,7 +123,7 @@ By executing simulated annealing over the Coulomb-Hooke formulation, the 3D grap
 
 To achieve **60 FPS real-time rendering** on all devices with **zero external libraries** (<15 kB payload vs 500 kB+ for Three.js), the graph rendering engine computes direct mathematical perspective projection onto an HTML5 2D Canvas context.
 
-### 📐 Camera Transformation Pipeline: 3-Stage Mathematical Matrix
+### Camera Transformation Pipeline: 3-Stage Mathematical Matrix
 
 Each node vertex coordinate $P = (x, y, z)$ in the graph is rotated around the camera target by yaw angle $\theta$ and pitch angle $\phi$:
 
@@ -133,7 +133,7 @@ Each node vertex coordinate $P = (x, y, z)$ in the graph is rotated around the c
 | **02** | **Vertical Pitch Tilt** (Elevation $\phi$) | $y_2 = (y - y_{\text{tgt}}) \cos\phi - z_1 \sin\phi$<br/>$z_2 = (y - y_{\text{tgt}}) \sin\phi + z_1 \cos\phi$ | Tilts camera downward or upward, computing line-of-sight camera depth $d_{\text{depth}} = d_{\text{cam}} + z_2$. |
 | **03** | **Focal Perspective Mapping** ($f = 720$) | $X_s = X_{\text{center}} + x_1 \cdot (f / d_{\text{depth}})$<br/>$Y_s = Y_{\text{center}} - y_2 \cdot (f / d_{\text{depth}})$ | Maps 3D camera coordinates to 2D canvas screen pixels $(X_s, Y_s)$, scaling perspective inversely with depth distance. |
 
-### 🎯 Unified Perspective Projection Equation
+### Unified Perspective Projection Equation
 
 Combining horizontal azimuth rotation, vertical tilt, and pinhole focal scaling yields the complete camera-to-screen mapping function:
 

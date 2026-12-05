@@ -109,7 +109,7 @@ export function AdminStudio({ initialData }: { initialData: any }) {
             gap: "10px",
           }}
         >
-          <span>{toast.type === "success" ? "✓" : "⚠"}</span>
+          <span>{toast.type === "success" ? "✓" : ""}</span>
           <span>{toast.message}</span>
         </div>
       )}
@@ -179,13 +179,13 @@ export function AdminStudio({ initialData }: { initialData: any }) {
           </div>
 
           {[
-            { key: "projects", label: "Studi Kasus Proyek", icon: "📁", badge: data.projects?.length || 0 },
-            { key: "hero", label: "01. Header & Hero", icon: "✨" },
-            { key: "about", label: "02. Tentang & Nilai", icon: "👤" },
-            { key: "method", label: "03. How I Work", icon: "🎯" },
-            { key: "skills", label: "04. Matriks Keahlian", icon: "⚡" },
-            { key: "timeline", label: "05. Karier & Timeline", icon: "⏳" },
-            { key: "contact", label: "06. Kontak & Sosial", icon: "📬" },
+            { key: "projects", label: "Studi Kasus Proyek", badge: data.projects?.length || 0 },
+            { key: "hero", label: "01. Header & Hero" },
+            { key: "about", label: "02. Tentang & Nilai" },
+            { key: "method", label: "03. How I Work" },
+            { key: "skills", label: "04. Matriks Keahlian" },
+            { key: "timeline", label: "05. Karier & Timeline" },
+            { key: "contact", label: "06. Kontak & Sosial" },
           ].map((tab) => {
             const isActive = activeTab === tab.key;
             return (
@@ -209,10 +209,7 @@ export function AdminStudio({ initialData }: { initialData: any }) {
                   transition: "all 0.15s",
                 }}
               >
-                <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span>{tab.icon}</span>
-                  <span>{tab.label}</span>
-                </span>
+                <span>{tab.label}</span>
                 {tab.badge !== undefined && (
                   <span
                     style={{

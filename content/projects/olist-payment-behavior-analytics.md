@@ -29,7 +29,7 @@ system:
   - label: "04. Category Sensitivity Matrix"
     value: "Classifies 70+ product categories by financing dependency, isolating high-consideration durable goods from consumables"
 lessons:
-  - "In Latin American e-commerce, installment financing is an essential AOV growth engine: customers actively leverage 7–10x installments to acquire high-ticket items that would otherwise be abandoned."
+  - "In Latin American e-commerce, installment financing is an essential AOV growth engine: customers frequently use 7–10x installments to acquire high-ticket items that would otherwise be abandoned."
   - "Abrupt volume spikes at round installment numbers (e.g. 5,328 orders at 10x) reveal checkout UI defaults and psychological anchoring rather than organic consumer preference."
   - "Boleto Bancário is an irreplaceable cash-based financial lifeline (19.0% volume) serving underbanked demographics and price-sensitive shoppers avoiding credit interest."
 preview:
@@ -113,7 +113,7 @@ In Brazilian e-commerce, customers frequently combine promotional vouchers with 
 
 ## 03. Installment Elasticity Model & Basket Size Multiplier
 
-Across the cohort of **74,975 credit card dominant orders**, we model the relationship between installment depth ($X$) and total order value ($Y$). The empirical data reveals a statistically robust correlation of **$r = 0.37$**:
+Across the cohort of **74,975 credit card dominant orders**, we model the relationship between installment depth ($X$) and total order value ($Y$). The empirical data reveals a statistically significant correlation of **$r = 0.37$**:
 
 | Installment Length Tier | Dominant Order Count | Volume Share (%) | Mean AOV (R$) | Median AOV (R$) | Multiplier vs 1x | Growth Surge Interpretation |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -139,7 +139,7 @@ Analyzing the installment depth curve reveals an abrupt spike at **10x installme
 | **7x** | 1,626 | 1.57% | Monotonic Decrease | Natural decay trough |
 | **8x** | 4,268 | 4.11% | Minor Secondary Bump | Common merchant promo threshold |
 | **9x** | 644 | 0.62% | Sharp Valley Trough | Steep drop before boundary |
-| **10x** | **5,328** | **5.13%** | **⚠️ NON-LINEAR SPIKE** | **+727% Surge over 9x (0% Interest Ceiling & UI Default)** |
+| **10x** | **5,328** | **5.13%** | **NON-LINEAR SPIKE** | **+727% Surge over 9x (0% Interest Ceiling & UI Default)** |
 | **11–24x** | 326 | 0.31% | Ultra Long-Tail | Interest-bearing debt cliff |
 
 ### Root-Cause Triangulation:
@@ -196,6 +196,6 @@ The **Watches & Gifts** category uniquely combines massive transaction velocity 
 
 ## 08. Strategic Fintech Lessons
 
-1. **Installments As Growth Engines**: Customers actively leverage 7–10x installments to acquire high-ticket items that would otherwise be abandoned.
+1. **Installments As Growth Engines**: Customers frequently use 7–10x installments to acquire high-ticket items that would otherwise be abandoned.
 2. **Anomalies Reveal Heuristics**: Volume spikes at round numbers (10x) reflect checkout UI defaults and banking interest thresholds rather than smooth organic demand.
 3. **Boleto Remains Essential**: Cash vouchers protect revenue from underbanked populations and credit-averse consumers.

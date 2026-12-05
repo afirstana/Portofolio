@@ -120,7 +120,7 @@ export default function FlightDelayMLPage() {
             <strong className="mono" style={{ fontSize: 24, color: "var(--accent)", display: "block", marginTop: 4 }}>
               &lt; 0.8 ms
             </strong>
-            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>Zero-Latency Browser Runtime</span>
+            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>Client-Side Browser Runtime</span>
           </div>
         </div>
 

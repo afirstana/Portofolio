@@ -94,7 +94,7 @@ export function SiteHeader() {
         {/* Mobile Drawer */}
         <div className="mobile-drawer-content mono">
           <div className="mobile-section">
-            <span className="mobile-section-title">// NAVIGATION</span>
+            <span className="mobile-section-title">NAVIGATION</span>
             {navLinks.map((item, idx) => (
               <Link key={item.label} href={item.href} onClick={closeAll} className="mobile-nav-link">
                 <span>
@@ -105,7 +105,7 @@ export function SiteHeader() {
           </div>
 
           <div className="mobile-cv-group">
-            <span className="mobile-section-title">// RESUME PDF</span>
+            <span className="mobile-section-title">RESUME PDF</span>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "6px" }}>
               <a
                 href="/cv/Abimael_Firstana_Ultimate_General_Data_CV_EN.pdf"

@@ -80,7 +80,7 @@ To understand transaction distributions beyond isolated database columns, each t
 
 $$\mathbf{x}_i = \begin{pmatrix} x_i \\ y_i \\ z_i \end{pmatrix} = \begin{pmatrix} \text{Log-Scaled Monetary Amount: } \log_{10}(\text{Amount}_i) \\ \text{Diurnal Circadian Hour: } \text{Hour}_i \in [0, 24) \text{ UTC} \\ \text{Multi-Flag Anomaly Severity: } \mathcal{R}_i = \frac{\text{RiskScore}_i}{6} \in [0.0, 1.0] \end{pmatrix}$$
 
-### 📐 Geometric Mapping & Coordinate Bounds
+### Geometric Mapping & Coordinate Bounds
 
 | Spatial Axis | Feature Dimension | Raw Domain | Coordinate Mapping Function | Visual & Physical Interpretation |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ Moving the threshold slider $\tau$ dynamically alters the classification of all 
 
 To achieve **60 FPS fluid interactivity** on all workstations with **zero external dependencies** (<15 kB bundle payload vs 500 kB+ for Three.js), the manifold rendering engine implements an upright Euler matrix projection pipeline directly on an HTML5 2D Canvas context:
 
-### 📐 3-Stage Mathematical Camera Matrix
+### 3-Stage Mathematical Camera Matrix
 
 1. **Target-Relative Centering**:
    $$\Delta x = x - x_{\text{tgt}}, \quad \Delta y = y - y_{\text{tgt}}, \quad \Delta z = z - z_{\text{tgt}}$$

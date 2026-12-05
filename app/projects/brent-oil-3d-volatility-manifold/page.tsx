@@ -70,7 +70,6 @@ export default function BrentOil3DProjectPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 14 }}>📈</span>
             <span style={{ fontSize: 13, color: "var(--ink)" }}>
               Looking for the full 35-year historical time series & structural regimes?
             </span>

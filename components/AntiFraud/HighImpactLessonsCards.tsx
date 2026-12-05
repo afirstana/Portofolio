@@ -17,7 +17,7 @@ interface LessonCardItem {
 const LESSONS_DATA: LessonCardItem[] = [
   {
     number: "01",
-    icon: "⚖️",
+    icon: "01",
     pillar: "Regulatory Auditability & Explainability",
     pillarColor: "cyan",
     title: "Explainability Precedes Model Complexity",
@@ -30,7 +30,7 @@ const LESSONS_DATA: LessonCardItem[] = [
   },
   {
     number: "02",
-    icon: "🧠",
+    icon: "02",
     pillar: "Behavioral Risk Multipliers",
     pillarColor: "red",
     title: "Multi-Vector Correlation Eliminates False Alarms",
@@ -43,7 +43,7 @@ const LESSONS_DATA: LessonCardItem[] = [
   },
   {
     number: "03",
-    icon: "⚡",
+    icon: "03",
     pillar: "Stream Architecture & Latency",
     pillarColor: "amber",
     title: "Shift-Left: Pre-Settlement Authorization Defense",
@@ -56,7 +56,7 @@ const LESSONS_DATA: LessonCardItem[] = [
   },
   {
     number: "04",
-    icon: "🖥️",
+    icon: "04",
     pillar: "Operational Ergonomics",
     pillarColor: "emerald",
     title: "Role-Decoupled Surveillance Consoles",
@@ -81,7 +81,7 @@ export function HighImpactLessonsCards({ lessons }: { lessons?: string[] }) {
           </div>
           <h3 className="lessons-readable-h3">09. Strategic Engineering &amp; Governance Lessons</h3>
           <p className="lessons-readable-sub">
-            Key architectural paradigms and risk-management principles derived from analyzing 2,512 banking operations across the 8-point SQL surveillance engine.
+            Key architectural principles and risk-management lessons derived from analyzing 2,512 banking operations across the 8-point SQL surveillance engine.
           </p>
         </div>
         <div className="lessons-count-badge">
@@ -97,7 +97,6 @@ export function HighImpactLessonsCards({ lessons }: { lessons?: string[] }) {
             <div className="readable-card-top">
               <span className="readable-card-num">Pillar {item.number}</span>
               <span className={`readable-pillar-badge ${item.pillarColor}`}>
-                <span className="badge-icon">{item.icon}</span>
                 {item.pillar}
               </span>
             </div>
@@ -116,11 +115,11 @@ export function HighImpactLessonsCards({ lessons }: { lessons?: string[] }) {
             {/* Outcome KPI Chips */}
             <div className="readable-metrics-row">
               <div className="readable-chip standard">
-                <span className="chip-hdr">⚙️ ARCHITECTURAL STANDARD</span>
+                <span className="chip-hdr">ARCHITECTURAL STANDARD</span>
                 <strong className="chip-data">{item.operationalRule}</strong>
               </div>
               <div className={`readable-chip outcome ${item.pillarColor}`}>
-                <span className="chip-hdr">🎯 STRATEGIC OUTCOME</span>
+                <span className="chip-hdr">STRATEGIC OUTCOME</span>
                 <strong className="chip-data">{item.businessOutcome}</strong>
               </div>
             </div>
@@ -131,7 +130,6 @@ export function HighImpactLessonsCards({ lessons }: { lessons?: string[] }) {
       {/* Executive Principle Quote Card */}
       <div className="readable-executive-banner">
         <div className="exec-banner-top">
-          <span className="gold-star">⭐</span>
           <span className="exec-banner-label">EXECUTIVE ARCHITECTURE PRINCIPLE</span>
         </div>
         <blockquote className="exec-banner-quote">

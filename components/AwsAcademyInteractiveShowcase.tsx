@@ -34,7 +34,7 @@ const COURSES: CourseModuleDetail[] = [
     level: "Intermediate",
     status: "Active (1/100)",
     url: "https://www.dicoding.com/academies/929",
-    icon: "⚡",
+    icon: "",
     tagline: "Spec-first architecture, prompt calibration & automated contract testing.",
     curriculum: [
       { unit: "Modul 01", title: "Fondasi Spec-Driven & Schema Contracts", lab: "Definisi JSON Schema Contract" },
@@ -56,7 +56,7 @@ const COURSES: CourseModuleDetail[] = [
     level: "Foundational / Enterprise",
     status: "Enrolled",
     url: "https://www.dicoding.com/academies/251",
-    icon: "☁️",
+    icon: "02",
     tagline: "Infrastruktur cloud AWS, Amazon Bedrock & Foundation Models (Claude 3, Titan).",
     curriculum: [
       { unit: "Modul 01", title: "AWS Core: S3 Data Lakes, EC2, Lambda", lab: "Deploy Serverless REST API" },
@@ -78,7 +78,7 @@ const COURSES: CourseModuleDetail[] = [
     level: "Foundational",
     status: "Fast-Track",
     url: "https://www.dicoding.com/academies/86",
-    icon: "🐍",
+    icon: "",
     tagline: "Python fundamental & modular data pipeline engineering.",
     curriculum: [
       { unit: "Modul 01", title: "Struktur Data & Memory Efficiency", lab: "Data Parsing dengan Generators" },
@@ -100,7 +100,7 @@ const COURSES: CourseModuleDetail[] = [
     level: "Foundational / Applied",
     status: "Active (1/100)",
     url: "https://www.dicoding.com/academies/184",
-    icon: "🤖",
+    icon: "",
     tagline: "Scikit-Learn preprocessing, supervised/unsupervised ML & model evaluation.",
     curriculum: [
       { unit: "Modul 01", title: "Data Preprocessing & Feature Scaling", lab: "Scikit-Learn ColumnTransformer" },

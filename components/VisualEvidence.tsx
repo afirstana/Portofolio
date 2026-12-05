@@ -213,7 +213,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                 pointerEvents: "none",
               }}
             >
-              <span>🔍 INTERACTIVE</span>
+              <span>INTERACTIVE</span>
             </div>
 
             <div style={{ position: "relative", overflow: "hidden", backgroundColor: "#0b0c10" }}>
@@ -1270,7 +1270,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                         <p style={{ margin: "6px 0 0 0", fontSize: "11px", color: "var(--muted)", lineHeight: 1.5 }}>
                           {anomalyGuardrail
                             ? "✓ Proteksi Aktif: Kode biro 96/98 secara otomatis diarahkan ke Komite Khusus dengan opsi REJECT otomatis atau wajib Down Payment 40% + corporate guarantee."
-                            : "⚠ Perhatian: Memperlakukan kode 96/98 sebagai populasi standar menciptakan underpricing sistemik dan potensi NPL macet sebesar $1.24M."}
+                            : "Perhatian: Memperlakukan kode 96/98 sebagai populasi standar menciptakan underpricing sistemik dan potensi NPL macet sebesar $1.24M."}
                         </p>
                       </div>
                     </div>

@@ -65,7 +65,7 @@ evidence:
 > **Executive Summary & Operational Context**:
 > - **Core Challenge**: Flat e-commerce catalog snapshots contain non-standard currency strings, nested hierarchy pipes (`Computers|Accessories|Cables`), unnormalized discount rates, and unstructured review feedback.
 > - **Technical Solution**: Engineered a deterministic Python preprocessing pipeline using **Pandas** and **Scikit-Learn** that standardizes prices, parses hierarchical taxonomy trees, computes TF-IDF n-gram token weights, and trains a supervised sentiment classifier.
-> - **Quantified Impact**: Delivered an entirely serverless, zero-latency analytical dashboard running client-side on precomputed JSON artifacts, achieving a **0.7414 F1-Score** and **0.8369 ROC-AUC** for rating sentiment inference.
+> - **Quantified Impact**: Delivered an entirely serverless client-side analytical dashboard running client-side on precomputed JSON artifacts, achieving a **0.7414 F1-Score** and **0.8369 ROC-AUC** for rating sentiment inference.
 
 ---
 
@@ -128,11 +128,11 @@ To test whether review language can reliably predict customer satisfaction, mult
 | **Gradient Boosting (GBM)**   | 0.7290 | 0.7410 | 0.7349 | 0.8255 | 8.5 ms |
 
 > [!IMPORTANT]
-> **Model Selection Rationale**: Regularized Logistic Regression achieved the highest F1-Score (**0.7414**) and ROC-AUC (**0.8369**) while producing a linear weight vector that can be exported directly into browser memory for zero-latency client-side scoring.
+> **Model Selection Rationale**: Regularized Logistic Regression achieved the highest F1-Score (**0.7414**) and ROC-AUC (**0.8369**) while producing a linear weight vector that can be exported directly into browser memory for fast client-side scoring.
 
 ---
 
-## 05. Zero-Latency Browser-Only Inference Architecture
+## 05. Client-Side Browser Inference Architecture
 
 To eliminate recurring cloud inference costs and avoid cold-start delays:
 1. **Model Weights Serialization**: Logistic regression coefficients and vocabulary dictionaries are precomputed and packaged into a compact JSON artifact (<85 KB).

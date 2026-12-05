@@ -22,7 +22,7 @@ const CATEGORIES_DATA: CategoryData[] = [
   { category: "Kitchen / Garden Furniture", creditOrders: 186, avgInstallments: 4.49, avgOrderValue: 254.10, classification: "Modular living furniture", cohort: "durable", type: "durable_mid", financingAction: "Offer free shipping subsidies on multi-item installment baskets." },
   { category: "Musical Instruments", creditOrders: 455, avgInstallments: 4.49, avgOrderValue: 363.37, classification: "Specialty durable assets", cohort: "durable", type: "durable_mid", financingAction: "Targeted 6x installment campaigns for hobbyists and professionals." },
   { category: "Agro Industry & Commerce", creditOrders: 124, avgInstallments: 4.46, avgOrderValue: 439.25, classification: "Commercial equipment", cohort: "durable", type: "durable_mid", financingAction: "Commercial installment terms aligned with agricultural harvest cashflows." },
-  { category: "Watches & Gifts", creditOrders: 4485, avgInstallments: 4.46, avgOrderValue: 243.97, classification: "High-volume revenue sweetspot", cohort: "durable", type: "sweetspot", financingAction: "🔥 PLATFORM SWEETSPOT: High volume (4.5k orders) + high tenor (4.46x) = maximum GMV lift." },
+  { category: "Watches & Gifts", creditOrders: 4485, avgInstallments: 4.46, avgOrderValue: 243.97, classification: "High-volume revenue sweetspot", cohort: "durable", type: "sweetspot", financingAction: "PLATFORM SWEETSPOT: High volume (4.5k orders) + high tenor (4.46x) = maximum GMV lift." },
   { category: "Small Appliances", creditOrders: 484, avgInstallments: 4.35, avgOrderValue: 337.86, classification: "Consumer electronics", cohort: "durable", type: "durable_mid", financingAction: "A/B test 3x vs 6x 0% interest on kitchen appliances." },
   { category: "Furniture Living Room", creditOrders: 314, avgInstallments: 4.34, avgOrderValue: 216.37, classification: "Bulky living furniture", cohort: "durable", type: "durable_mid", financingAction: "Subsidize delivery lead time guarantees on 6x installment checkouts." },
   { category: "Bed, Bath & Table", creditOrders: 7265, avgInstallments: 4.31, avgOrderValue: 137.18, classification: "High-volume home textile", cohort: "durable", type: "sweetspot", financingAction: "Core volume anchor (7.3k orders). Retain standard 3x–6x installment options." },
@@ -191,7 +191,7 @@ export function OlistCategoryFinancingShowcase() {
               transition: "all 0.15s ease",
             }}
           >
-            📊 Interactive Table Explorer
+            Interactive Table Explorer
           </button>
         </div>
       </div>

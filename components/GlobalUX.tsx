@@ -129,14 +129,6 @@ export function CommandPalette() {
   );
 }
 
-export function MobileContactCTA({ email }: { email: string }) {
-  return (
-    <a className="mobile-contact-cta mono" href={`mailto:${email}`}>
-      Contact <span>↗</span>
-    </a>
-  );
-}
-
 export function FloatingBackToTop() {
   const [visible, setVisible] = useState(false);
 

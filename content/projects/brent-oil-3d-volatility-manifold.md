@@ -78,7 +78,7 @@ The 3D terrain surface models empirical return volatility as a continuous two-di
 
 $$\mathcal{M}: (t, r) \in \mathcal{T} \times \mathcal{R} \longmapsto z \in \mathbb{R}^+$$
 
-### 📖 How to Read the 3D Landscape (Executive Guide)
+### How to Read the 3D Landscape (Executive Guide)
 
 Rather than forcing stakeholders to interpret complex mathematical equations, the 3D manifold visualizes risk as a natural physical landscape:
 
@@ -88,7 +88,7 @@ Rather than forcing stakeholders to interpret complex mathematical equations, th
 | **Depth (Y-Axis)** | Return Shock: $r \in \mathcal{R}$ | **Daily Price Shock Magnitude** (Downside collapse vs Upside squeeze) | 19 Shock Bins (**-14.0% to +14.0%**) |
 | **Elevation (Z-Axis)** | Probability Density: $z \in \mathbb{R}^+$ | **Volatility Elevation** (Height of probability concentration & tail risk) | Density Peaks (0.0 to 160.0 normalized) |
 
-### 📐 Density Elevation Function: Deconstructing the Landscape
+### Density Elevation Function: Deconstructing the Landscape
 
 The vertical elevation $z(t, r)$ at any coordinate combines **baseline peacetime equilibrium** with **geopolitical crisis shocks**:
 
@@ -98,7 +98,7 @@ Rather than treating this as an abstract equation, each mathematical term direct
 
 | Landscape Component | Mathematical Engine | Physical Geometry on 3D Surface | Real-World Economic Meaning |
 |---|---|---|---|
-| **Peacetime Calm Spine** `0.0% Central Ridge ⚖️` | $\exp(-r^2 / 2\sigma_t^2)$ | **Razor-Sharp Center Spine** centered along 0% return axis | In calm macroeconomic periods (e.g. 1992–1996), spot prices remain tightly range-bound; daily returns cluster around 0% with low baseline volatility ($\sigma_t \approx 1.8\%$). |
+| **Peacetime Calm Spine** `0.0% Central Ridge` | $\exp(-r^2 / 2\sigma_t^2)$ | **Razor-Sharp Center Spine** centered along 0% return axis | In calm macroeconomic periods (e.g. 1992–1996), spot prices remain tightly range-bound; daily returns cluster around 0% with low baseline volatility ($\sigma_t \approx 1.8\%$). |
 | **Supply Shock Peaks** `+8% to +12% Spires ▲` | $+\gamma_k \cdot \exp(-(r - r_k)^2 / 2\delta_k^2)$ | **Towering High-Elevation Spires** rising along positive return axis | Abrupt geopolitical supply threats (1990 Gulf War, 2008 Commodity Peak, 2022 Ukraine War) trigger panic buying and violent upside squeezes. |
 | **Demand Shock Chasms** `-7% to -14% Chasms ▼` | $-\gamma_k \cdot \exp(-(r - r_k)^2 / 2\delta_k^2)$ | **Deep Topographical Chasms & Abysses** plunging along negative axis | Global liquidity crises and demand halts (1998 Asian Contagion, 2020 COVID lockdown) saturate physical storage and trigger liquidation waterfalls. |
 
@@ -116,7 +116,7 @@ The structural topography of the 3D manifold visually contrasts calm historical 
 | Historical Era & 3D Beacon | Timeline | Spot Price | Daily Shock | Topographical Manifold Geometry | Governing Macro Driver & Market Mechanism |
 |---|---|---|---|---|---|
 | **1990 Gulf War Shock** | 1990 – 1991 | \$22.25 | `+8.5% ▲` | **Jagged Positive Ridge** | Iraqi invasion of Kuwait and Middle Eastern supply panic (+59.7% price surge in 30 days). |
-| **Mid-90s Macro Stability** | 1992 – 1996 | \$18.50 | `0.0% ⚖️` | **Razor-Sharp Calm Spine** | Steady Western economic expansion and disciplined OPEC quota enforcement without disruptions. |
+| **Mid-90s Macro Stability** | 1992 – 1996 | \$18.50 | `0.0%` | **Razor-Sharp Calm Spine** | Steady Western economic expansion and disciplined OPEC quota enforcement without disruptions. |
 | **1998 Asian Glut & Contagion** | 1997 – 1999 | \$9.55 | `-6.8% ▼` | **Downward Canyon Plunge** | Asian Tiger economic collapse decimated demand while delayed OPEC cuts flooded global storage. |
 | **2008 Supercycle ATH** | 2004 – 2008 | \$143.95 | `+10.4% ▲` | **Broad High-Altitude Plateau** | Unprecedented industrialization in China & BRICS drove Brent to all-time record high of \$143.95. |
 | **2011 Arab Spring Shock** | 2011 – 2013 | \$126.65 | `+5.8% ▲` | **Elevated Volatility Crest** | Libyan civil war took 1.5M bpd offline, keeping oil prices sustainably elevated above \$100. |
@@ -124,7 +124,7 @@ The structural topography of the 3D manifold visually contrasts calm historical 
 | **2020 COVID-19 Demand Crash** | 2020 – 2021 | \$9.10 | `-14.2% ▼` | **Extreme Dual Abyss / Chasm** | Global lockdowns halted 30% of transport demand; prompt storage full; physical spot crashed to \$9.10. |
 | **2022 Ukraine War & Sanctions** | 2022 – 2024 | \$133.18 | `+9.8% ▲` | **Prominent Supply Spike** | Russian pipeline embargo and Western financial sanctions sparked severe prompt supply dislocation. |
 
-### 💡 Visual Takeaways for Analysts
+### Visual Takeaways for Analysts
 1. **The Peacetime Calm Spine (1992–1996)**: During periods of macroeconomic equilibrium, trading returns cluster almost exclusively within [-1.5%, +1.5%], producing a narrow, razor-sharp mountain ridge right along the centerline.
 2. **Supply Shock Mountain Peaks (1990, 2008, 2022)**: Abrupt geopolitical supply threats catapult returns into the positive territory (+8% to +12%), forming isolated mountain peaks rising far above the baseline terrain.
 3. **Demand Shock Chasms (1998, 2020)**: Widespread economic freezes cause prices to collapse into negative shock bins (-7% to -14%), carving deep topographical canyons into the landscape.
@@ -135,7 +135,7 @@ The structural topography of the 3D manifold visually contrasts calm historical 
 
 To achieve **60 FPS real-time rendering** on all devices with **zero external libraries** (<10 kB total payload vs 500 kB+ for Three.js), the rendering engine computes direct mathematical perspective projection onto an HTML5 2D Canvas context.
 
-### 📐 Camera Transformation Pipeline: 3-Stage Mathematical Matrix
+### Camera Transformation Pipeline: 3-Stage Mathematical Matrix
 
 To achieve **60 FPS zero-dependency rendering** (<10 kB payload vs 500 kB+ for Three.js), each vertex coordinate $P = (x, y, z)$ on the 3D surface is projected into 2D canvas screen pixels through 3 sequential coordinate operations:
 
@@ -145,13 +145,13 @@ To achieve **60 FPS zero-dependency rendering** (<10 kB payload vs 500 kB+ for T
 | **02** | **Vertical Pitch & Centering** (Elevation $\phi$) | $X_{\text{cam}} = x_1$<br/>$Y_{\text{cam}} = z_{\text{centered}} \cos\phi + y_1 \sin\phi$<br/>$Z_{\text{cam}} = d_{\text{cam}} + y_1 \cos\phi - z_{\text{centered}} \sin\phi$ | Tilts camera downward by angle $\phi$ while centering elevation ($z_{\text{centered}} = z - 45$), keeping peaks upright into the sky. |
 | **03** | **Perspective Canvas Mapping** (Focal $f = 680$) | $X_s = X_{\text{center}} + X_{\text{cam}} \cdot (f / Z_{\text{cam}})$<br/>$Y_s = Y_{\text{center}} - Y_{\text{cam}} \cdot (f / Z_{\text{cam}})$ | Projects 3D camera coordinates to 2D screen pixels $(X_s, Y_s)$, scaling perspective inversely with depth distance $Z_{\text{cam}}$. |
 
-### 🎯 Unified Perspective Projection Equation
+### Unified Perspective Projection Equation
 
 Combining horizontal azimuth rotation, vertical tilt centering, and pinhole focal scaling yields the complete camera-to-screen mapping function:
 
 $$P_{\text{screen}}(X_s, Y_s) = \left( X_{\text{center}} + X_{\text{cam}} \cdot \left(\frac{f}{Z_{\text{cam}}}\right), \quad Y_{\text{center}} - Y_{\text{cam}} \cdot \left(\frac{f}{Z_{\text{cam}}}\right) \right)$$
 
-### 🎨 Flawless Depth Occlusion via Painter's Algorithm
+### Flawless Depth Occlusion via Painter's Algorithm
 The manifold grid is composed of **630 quadrilateral facets**. Before rasterization on each animation frame:
 - The engine calculates the average line-of-sight depth $Z_{\text{cam}}$ for all 4 vertices of every facet.
 - Facets are depth-sorted in $O(N \log N)$ time (<0.8 ms).
@@ -170,7 +170,7 @@ Standard financial risk models (e.g., Black-Scholes, traditional VaR) rely on th
 | **5-Sigma (±5σ) Probability** | 1 in 13,900 years | **7 crises in 35.5 years** | Black Swan shocks are structural market realities, not statistical impossibilities. |
 | **Return Distribution Skewness** | 0.00 (Symmetric) | **-0.04 (Asymmetric fat tails)** | Sudden supply panics are violent, but demand freezes carve deeper systemic losses. |
 
-### 🛡️ Institutional Risk Management Recommendations
+### Institutional Risk Management Recommendations
 1. **Ditch Gaussian Assumptions in Commodity Portfolios**: Risk models that assume Gaussian normal tails drastically underestimate capital reserve requirements during geopolitical crises.
 2. **Stress-Test Using Manifold Shock Scenarios**: Financial institutions and energy trading desks should calibrate stress-test limits against the empirical historical peaks documented by the 7 crisis beacons (up to ±14% daily swings).
 3. **Monitor Regime Transitions**: The transition from a razor-sharp calm spine to an elevated plateau (e.g., 2004–2007) serves as an early-warning signal of structural market tightening before full volatility eruption.

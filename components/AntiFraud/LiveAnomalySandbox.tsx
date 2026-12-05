@@ -87,7 +87,7 @@ export function LiveAnomalySandbox() {
               title="Simulate normal customer transaction ($120 retail purchase at 2 PM)"
             >
               <span className="pill-dot green" />
-              <span>🟢 Normal Retail</span>
+              <span>Normal Retail</span>
             </button>
             <button
               type="button"
@@ -96,7 +96,7 @@ export function LiveAnomalySandbox() {
               title="Simulate late-night $980 withdrawal"
             >
               <span className="pill-dot yellow" />
-              <span>🟡 Night Withdrawal</span>
+              <span>Night Withdrawal</span>
             </button>
             <button
               type="button"
@@ -105,7 +105,7 @@ export function LiveAnomalySandbox() {
               title="Simulate coordinated account takeover with credential stuffing & rapid drain"
             >
               <span className="pill-dot red" />
-              <span>🔴 Bot Account Takeover</span>
+              <span>Bot Account Takeover</span>
             </button>
           </div>
         </div>
@@ -116,7 +116,7 @@ export function LiveAnomalySandbox() {
         {/* Left Column: Sliders & Controls */}
         <div className="sandbox-inputs-panel">
           <div className="panel-section-title">
-            <span>⚙️ TRANSACTION PARAMETERS (INPUTS)</span>
+            <span>TRANSACTION PARAMETERS (INPUTS)</span>
             <span className="panel-hint">DRAG SLIDERS TO TEST</span>
           </div>
 
@@ -124,7 +124,7 @@ export function LiveAnomalySandbox() {
           <div className="param-card">
             <div className="param-header">
               <div className="param-title-wrap">
-                <span className="param-icon">💵</span>
+                <span className="param-icon"></span>
                 <div>
                   <strong className="param-name">Transaction Amount</strong>
                   <span className="param-sub">Current payment requested</span>
@@ -147,7 +147,7 @@ export function LiveAnomalySandbox() {
             <div className="slider-range-labels">
               <span>$20 Min</span>
               <span className={`slider-context-note ${isAmountSurge ? "danger" : ""}`}>
-                {amountRatio}x baseline ({isAmountSurge ? "⚠️ > 3.0x threshold exceeded" : "Safe zone"})
+                {amountRatio}x baseline ({isAmountSurge ? "> 3.0x threshold exceeded" : "Safe zone"})
               </span>
               <span>$2,000 Max</span>
             </div>
@@ -157,7 +157,7 @@ export function LiveAnomalySandbox() {
           <div className="param-card">
             <div className="param-header">
               <div className="param-title-wrap">
-                <span className="param-icon">📊</span>
+                <span className="param-icon"></span>
                 <div>
                   <strong className="param-name">Historical Average Baseline</strong>
                   <span className="param-sub">Customer typical transaction mean</span>
@@ -188,7 +188,7 @@ export function LiveAnomalySandbox() {
           <div className="param-card">
             <div className="param-header">
               <div className="param-title-wrap">
-                <span className="param-icon">🔐</span>
+                <span className="param-icon"></span>
                 <div>
                   <strong className="param-name">Failed Login Retries</strong>
                   <span className="param-sub">Recent password / PIN failures</span>
@@ -211,7 +211,7 @@ export function LiveAnomalySandbox() {
             <div className="slider-range-labels">
               <span>1 attempt (Normal)</span>
               <span className={`slider-context-note ${isLoginExceeded ? "danger" : ""}`}>
-                {isLoginExceeded ? "⚠️ Brute-force threshold (>=3) reached" : "Normal authentication"}
+                {isLoginExceeded ? "Brute-force threshold (>=3) reached" : "Normal authentication"}
               </span>
               <span>5 attempts (Brute force)</span>
             </div>
@@ -244,7 +244,7 @@ export function LiveAnomalySandbox() {
             <div className="slider-range-labels">
               <span>00:00 (Midnight)</span>
               <span className={`slider-context-note ${isOddHour ? "warning" : ""}`}>
-                {isOddHour ? "⚠️ High-risk odd-hour window (00:00–04:00)" : "Daytime business hours"}
+                {isOddHour ? "High-risk odd-hour window (00:00–04:00)" : "Daytime business hours"}
               </span>
               <span>23:00 (Night)</span>
             </div>
@@ -254,7 +254,7 @@ export function LiveAnomalySandbox() {
           <div className="param-card">
             <div className="param-header">
               <div className="param-title-wrap">
-                <span className="param-icon">⚡</span>
+                <span className="param-icon"></span>
                 <div>
                   <strong className="param-name">Time Since Last Transaction</strong>
                   <span className="param-sub">Elapsed minutes since prior swipe</span>
@@ -277,7 +277,7 @@ export function LiveAnomalySandbox() {
             <div className="slider-range-labels">
               <span>1 min (Rapid swipe)</span>
               <span className={`slider-context-note ${isRapidSwipe ? "danger" : ""}`}>
-                {isRapidSwipe ? "⚠️ Velocity surge (<5 mins difference)" : "Normal transaction cadence"}
+                {isRapidSwipe ? "Velocity surge (<5 mins difference)" : "Normal transaction cadence"}
               </span>
               <span>60 mins</span>
             </div>
@@ -287,7 +287,7 @@ export function LiveAnomalySandbox() {
           <div className="param-card">
             <div className="param-header">
               <div className="param-title-wrap">
-                <span className="param-icon">💳</span>
+                <span className="param-icon"></span>
                 <div>
                   <strong className="param-name">Available Account Balance</strong>
                   <span className="param-sub">Total funds remaining in account</span>
@@ -310,7 +310,7 @@ export function LiveAnomalySandbox() {
             <div className="slider-range-labels">
               <span>$200 Min</span>
               <span className={`slider-context-note ${isDrainExceeded ? "danger" : ""}`}>
-                Drain ratio: {drainRatio}% ({isDrainExceeded ? "⚠️ > 70% threshold" : "Healthy balance"})
+                Drain ratio: {drainRatio}% ({isDrainExceeded ? "> 70% threshold" : "Healthy balance"})
               </span>
               <span>$6,000 Max</span>
             </div>
@@ -326,7 +326,7 @@ export function LiveAnomalySandbox() {
                 className="styled-checkbox"
               />
               <div className="toggle-text-wrap">
-                <strong className="toggle-title">📱 Unrecognized Device / IP Location</strong>
+                <strong className="toggle-title">Unrecognized Device / IP Location</strong>
                 <span className="toggle-desc">
                   Check to simulate a login from a first-time hardware fingerprint or foreign IP address.
                 </span>
@@ -341,7 +341,7 @@ export function LiveAnomalySandbox() {
         {/* Right Column: Risk Verdict & 6 SQL Flags */}
         <div className="sandbox-verdict-panel">
           <div className="panel-section-title">
-            <span>🛡️ REAL-TIME SQL ENGINE VERDICT</span>
+            <span>REAL-TIME SQL ENGINE VERDICT</span>
             <span className="panel-hint">COMPUTED VIA vw_transactions_flagged</span>
           </div>
 
@@ -353,7 +353,7 @@ export function LiveAnomalySandbox() {
                 <span className="tier-name">{verdict.riskLevel.toUpperCase()} RISK TIER</span>
               </div>
               <span className="verdict-status-pill">
-                {verdict.isFlagged ? "🚨 TRANSACTION FLAGGED" : "✅ TRANSACTION APPROVED"}
+                {verdict.isFlagged ? "TRANSACTION FLAGGED" : "TRANSACTION APPROVED"}
               </span>
             </div>
 
@@ -393,11 +393,11 @@ export function LiveAnomalySandbox() {
               <span className="action-tag">AUTOMATED BANK PROTOCOL:</span>
               <p className="action-text">
                 {verdict.score >= 4 &&
-                  "🛑 Critical Risk Threshold Exceeded! Transaction authorization immediately frozen. Account locked pending AML compliance review."}
+                  "Critical Risk Threshold Exceeded! Transaction authorization immediately frozen. Account locked pending AML compliance review."}
                 {verdict.score >= 2 && verdict.score < 4 &&
-                  "⚠️ Multi-flag trigger detected (Score >= 2). Automated Step-Up 2FA challenge dispatched to primary customer device before settlement."}
+                  "Multi-flag trigger detected (Score >= 2). Automated Step-Up 2FA challenge dispatched to primary customer device before settlement."}
                 {verdict.score < 2 &&
-                  "✅ Transaction parameters within historical baselines. Real-time authorization granted with zero latency."}
+                  "Transaction parameters within historical baselines. Real-time authorization granted with zero latency."}
               </p>
             </div>
           </div>
@@ -414,7 +414,7 @@ export function LiveAnomalySandbox() {
               <div className={`flag-status-card ${verdict.flagHighAmount ? "triggered" : "clean"}`}>
                 <div className="flag-card-header">
                   <div className="flag-name-group">
-                    <span className="flag-icon">{verdict.flagHighAmount ? "🚩" : "✓"}</span>
+                    <span className="flag-icon">{verdict.flagHighAmount ? "FLAG" : "OK"}</span>
                     <strong>1. High Amount Surge</strong>
                   </div>
                   <span className={`flag-chip ${verdict.flagHighAmount ? "triggered" : "clean"}`}>
@@ -432,7 +432,7 @@ export function LiveAnomalySandbox() {
               <div className={`flag-status-card ${verdict.flagLoginAttempts ? "triggered" : "clean"}`}>
                 <div className="flag-card-header">
                   <div className="flag-name-group">
-                    <span className="flag-icon">{verdict.flagLoginAttempts ? "🚩" : "✓"}</span>
+                    <span className="flag-icon">{verdict.flagLoginAttempts ? "FLAG" : "OK"}</span>
                     <strong>2. Failed Login Attempts</strong>
                   </div>
                   <span className={`flag-chip ${verdict.flagLoginAttempts ? "triggered" : "clean"}`}>
@@ -450,7 +450,7 @@ export function LiveAnomalySandbox() {
               <div className={`flag-status-card ${verdict.flagOddHour ? "triggered" : "clean"}`}>
                 <div className="flag-card-header">
                   <div className="flag-name-group">
-                    <span className="flag-icon">{verdict.flagOddHour ? "🚩" : "✓"}</span>
+                    <span className="flag-icon">{verdict.flagOddHour ? "FLAG" : "OK"}</span>
                     <strong>3. Odd-Hour Timing</strong>
                   </div>
                   <span className={`flag-chip ${verdict.flagOddHour ? "triggered" : "clean"}`}>
@@ -468,7 +468,7 @@ export function LiveAnomalySandbox() {
               <div className={`flag-status-card ${verdict.flagRapidSuccession ? "triggered" : "clean"}`}>
                 <div className="flag-card-header">
                   <div className="flag-name-group">
-                    <span className="flag-icon">{verdict.flagRapidSuccession ? "🚩" : "✓"}</span>
+                    <span className="flag-icon">{verdict.flagRapidSuccession ? "FLAG" : "OK"}</span>
                     <strong>4. Rapid Succession Velocity</strong>
                   </div>
                   <span className={`flag-chip ${verdict.flagRapidSuccession ? "triggered" : "clean"}`}>
@@ -486,7 +486,7 @@ export function LiveAnomalySandbox() {
               <div className={`flag-status-card ${verdict.flagBalanceDrain ? "triggered" : "clean"}`}>
                 <div className="flag-card-header">
                   <div className="flag-name-group">
-                    <span className="flag-icon">{verdict.flagBalanceDrain ? "🚩" : "✓"}</span>
+                    <span className="flag-icon">{verdict.flagBalanceDrain ? "FLAG" : "OK"}</span>
                     <strong>5. Account Balance Drain</strong>
                   </div>
                   <span className={`flag-chip ${verdict.flagBalanceDrain ? "triggered" : "clean"}`}>
@@ -504,7 +504,7 @@ export function LiveAnomalySandbox() {
               <div className={`flag-status-card ${verdict.flagNewDeviceLocation ? "triggered" : "clean"}`}>
                 <div className="flag-card-header">
                   <div className="flag-name-group">
-                    <span className="flag-icon">{verdict.flagNewDeviceLocation ? "🚩" : "✓"}</span>
+                    <span className="flag-icon">{verdict.flagNewDeviceLocation ? "FLAG" : "OK"}</span>
                     <strong>6. Unrecognized Device / IP Location</strong>
                   </div>
                   <span className={`flag-chip ${verdict.flagNewDeviceLocation ? "triggered" : "clean"}`}>

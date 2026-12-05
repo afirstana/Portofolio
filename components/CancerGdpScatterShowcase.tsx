@@ -63,7 +63,7 @@ export function CancerGdpScatterShowcase() {
           <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
             <input
               type="text"
-              placeholder="🔍 Search country on scatter (e.g. USA, Germany, Japan, Indonesia)..."
+              placeholder="Search country on scatter (e.g. USA, Germany, Japan, Indonesia)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -271,7 +271,7 @@ export function CancerGdpScatterShowcase() {
             </>
           ) : (
             <p className="mono" style={{ margin: 0, fontSize: "10px", color: "var(--dim)" }}>
-              👉 Hover over any nation dot on the scatter plot to inspect its exact GDP per capita and cancer mortality rate.
+              Hover over any nation dot on the scatter plot to inspect its exact GDP per capita and cancer mortality rate.
             </p>
           )}
         </div>

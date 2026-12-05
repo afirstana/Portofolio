@@ -47,8 +47,8 @@ modules:
     url: "https://s.komdigi.go.id/data-scientist-supervisor"
     status: "Completed"
     level: "Intermediate (20 JP)"
-    summary: "Comprehensive evaluation matrices (ROC-AUC, Precision-Recall curves, SHAP explainability, and error drift analysis)."
-thesis: "Mastered intermediate data science supervision, robust cross-validation architectures, high-performance ensemble modeling, and governance pipelines under the 20 JP Komdigi DTS Supervisor curriculum."
+    summary: "Model evaluation matrices (ROC-AUC, Precision-Recall curves, SHAP explainability, and error drift analysis)."
+thesis: "Mastered intermediate data science supervision, stratified cross-validation pipelines, high-performance ensemble modeling, and governance pipelines under the 20 JP Komdigi DTS Supervisor curriculum."
 ---
 
 > [!NOTE]
@@ -63,7 +63,7 @@ thesis: "Mastered intermediate data science supervision, robust cross-validation
 
 ## 01. Program Scope & Supervisory Focus
 
-The **Data Scientist Supervisor** program is an intermediate professional development track designed for senior practitioners overseeing end-to-end machine learning lifecycle management.
+The **Data Scientist Supervisor** program is an intermediate professional development track designed for senior practitioners overseeing full machine learning lifecycle management.
 
 Key areas of focus include data quality governance, advanced feature construction, rigorous validation design without target leakage, multi-model hyperparameter optimization, and post-training explainability.
 

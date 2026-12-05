@@ -4,7 +4,7 @@ slug: "flight-delay-2024-predictive-dispatch"
 one_liner: "A dual-stage machine learning system predicting commercial flight delays with zero target leakage, calibrated gradient boosting, local SHAP attribution, and dynamic threshold economics on 2024 BTS data."
 problem: "Traditional airline dispatch remains strictly reactive, scrambling gate crews and flight buffers only after an aircraft has already breached its scheduled departure window and accumulated irrecoverable cascading ripple delay."
 approach: "Engineered a pre-flight decision intelligence pipeline on 7M BTS flight records with strict pre-departure feature constraints (zero target leakage), combining calibrated Gradient Boosting with local SHAP attribution and asymmetric threshold economics ($4,200 FN vs $800 FP)."
-impact: "Demonstrated a cost-minimizing operational threshold of tau* = 0.20 that captures 72.8% of flight delays with peak F1 (0.3256), unlocking $8.5M in modeled net financial savings across the validation fleet (annualized to $25.5M/yr) compared to naive zero-intervention dispatch."
+impact: "Demonstrated a cost-minimizing operational threshold of tau* = 0.20 that captures 72.8% of flight delays with peak F1 (0.3256), yielding $8.5M in modeled net financial savings across the validation fleet (annualized to $25.5M/yr) compared to naive zero-intervention dispatch."
 category: "Predictive Analytics & Machine Learning"
 tools:
   - "Scikit-Learn (HistGradientBoosting)"
@@ -32,7 +32,7 @@ system:
 lessons:
   - "The Default 0.50 Threshold Trap: Standard symmetric classification thresholds produce near-zero recall (<2%) on real-world imbalanced flight delay data; threshold economics is mandatory for business viability."
   - "Strict Zero-Leakage Discipline Protects Production Integrity: Excluding taxi-out, actual departure times, and specific delay causes prevents artificial 95%+ accuracy illusions that collapse in live dispatch."
-  - "Asymmetric Cost Weighting Drives True Fleet ROI: Weighting False Negatives at $4,200 (missed connections/crew) vs False Positives at $800 (buffer) shifts optimal operational threshold to tau* = 0.20, unlocking $8.5M in modeled test savings ($25.5M/yr annualized)."
+  - "Asymmetric Cost Weighting Drives True Fleet ROI: Weighting False Negatives at $4,200 (missed connections/crew) vs False Positives at $800 (buffer) shifts optimal operational threshold to tau* = 0.20, yielding $8.5M in modeled test savings ($25.5M/yr annualized)."
   - "Explainability Bridges the Algorithmic Trust Gap: Local SHAP factor attribution and plain-language AOC directives give flight superintendents physical justification to authorize proactive schedule adjustments."
 preview:
   eyebrow: "Predictive ML & Dispatch Economics"
@@ -224,4 +224,4 @@ To safeguard against degraded operational reliability in live flight dispatch, t
 3. **Adversarial Input Sanitization**:
    - Guardrails clip abnormal inputs (e.g. invalid hour values or unrecognized IATA codes) to national fallback baselines, guaranteeing deterministic predictions without runtime exceptions.
 4. **Human-in-the-Loop Override Policy**:
-   - The ML output provides an **advisory directive** (e.g. "Advance slot by 45 min", "Inject 20m ground buffer"), empowering licensed FAA dispatchers to accept, adjust, or override recommendations based on live ATC tactical briefings.
+   - The ML output provides an **advisory directive** (e.g. "Advance slot by 45 min", "Inject 20m ground buffer"), allowing licensed FAA dispatchers to accept, adjust, or override recommendations based on live ATC tactical briefings.

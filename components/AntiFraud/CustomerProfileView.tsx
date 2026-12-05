@@ -186,7 +186,7 @@ export function CustomerProfileView({
               <div className="verdict-header">
                 <strong>DRAIN RATIO: {simDrainRatio.toFixed(1)}% OF BALANCE</strong>
                 <span className={isSimDrainTriggered ? "red-badge" : "green-badge"}>
-                  {isSimDrainTriggered ? "⚠️ FLAG TRIGGERED: flag_balance_drain = TRUE" : "✓ SAFE: flag_balance_drain = FALSE"}
+                  {isSimDrainTriggered ? "FLAG TRIGGERED: flag_balance_drain = TRUE" : "✓ SAFE: flag_balance_drain = FALSE"}
                 </span>
               </div>
               <p className="verdict-desc">
@@ -216,7 +216,7 @@ export function CustomerProfileView({
                       {l.attempts}x Attempt{l.attempts > 1 ? "s" : ""}
                     </span>
                     {l.isAnomalyThreshold && (
-                      <span className="red-badge">⚠️ Anomaly Threshold (Rule Triggered)</span>
+                      <span className="red-badge">Anomaly Threshold (Rule Triggered)</span>
                     )}
                     <span className="login-count-val">{l.total} txns ({l.flagged} flagged)</span>
                   </div>
@@ -330,21 +330,21 @@ export function CustomerProfileView({
                 className="aml-btn freeze-btn"
                 onClick={() => handleSimulateAction("TEMPORARY_ACCOUNT_LOCK")}
               >
-                🔒 Freeze Account
+                Freeze Account
               </button>
               <button
                 type="button"
                 className="aml-btn sar-btn"
                 onClick={() => handleSimulateAction("FILE_SAR_COMPLIANCE_REPORT")}
               >
-                📑 Generate SAR Report
+                Generate SAR Report
               </button>
               <button
                 type="button"
                 className="aml-btn verify-btn"
                 onClick={() => handleSimulateAction("STEP_UP_2FA_VERIFICATION")}
               >
-                📲 Force 2FA Step-Up
+                Force 2FA Step-Up
               </button>
             </div>
 

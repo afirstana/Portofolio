@@ -147,7 +147,7 @@ export function CancerTrendAsdrShowcase() {
                 transition: "all 0.15s ease",
               }}
             >
-              📉 Age-Standardized Rate (ASDR per 100k)
+              Age-Standardized Rate (ASDR per 100k)
             </button>
             <button
               onClick={() => setTrendMetric("count")}
@@ -164,7 +164,7 @@ export function CancerTrendAsdrShowcase() {
                 transition: "all 0.15s ease",
               }}
             >
-              📊 Absolute Deaths (Counts by Cancer Site)
+              Absolute Deaths (Counts by Cancer Site)
             </button>
           </div>
 
@@ -382,7 +382,7 @@ export function CancerTrendAsdrShowcase() {
         </div>
 
         <p className="mono" style={{ fontSize: "10px", color: "var(--dim)", marginTop: "8px", marginBottom: 0 }}>
-          💡 Hover anywhere across the chart to inspect yearly sneak-peek telemetry, mortality rates, and variance vs 1990 baseline.
+          Hover anywhere across the chart to inspect yearly sneak-peek telemetry, mortality rates, and variance vs 1990 baseline.
         </p>
       </div>
     </section>

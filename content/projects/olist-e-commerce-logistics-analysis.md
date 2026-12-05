@@ -1,7 +1,7 @@
 ---
 title: "Olist E-Commerce Logistics & Customer Intelligence"
 slug: "olist-e-commerce-logistics-analysis"
-one_liner: "An end-to-end analytics study of 99,441 Brazilian e-commerce orders (R$ 16.0M GMV) diagnosing supply chain bottlenecks (Haversine distance vs 2x cross-state lead time) and customer retention through a 9-segment RFM model."
+one_liner: "A logistics & retention study of 99,441 Brazilian e-commerce orders (R$ 16.0M GMV) diagnosing supply chain bottlenecks (Haversine distance vs 2x cross-state lead time) and customer retention through a 9-segment RFM model."
 problem: "High customer churn (97.0% one-time buyers) and significant delivery lead time disparities (averaging 14.7 days for cross-state shipments vs 7.5 days for local orders) created margin erosion and customer dissatisfaction across Brazil's 27 states."
 approach: "Engineered a relational analytics pipeline across 9 tables (1.55M records) using SQL, Python, Power BI (Power Query + DAX), and SPSS; computed Haversine geodesic shipping distances and built a non-linear 9-tier RFM customer segmentation matrix."
 impact: "Identified that 62.5% of GMV originates from Southeast Brazil while 63.9% of shipments suffer cross-state transit delays, formulated a strategic blueprint for secondary fulfillment hubs in RJ/MG, and targeted 62.3% of revenue residing in high-value one-time buyer segments."
@@ -175,7 +175,7 @@ Due to **97.0% one-time buyer concentration**, a discrete behavioral segmentatio
 1. **Regional Micro-Hubs in RJ & MG**:
    - Establish cross-docking hubs in Rio de Janeiro and Belo Horizonte to reduce lead times by **4.2 days** for 25.1% of national buyers.
 2. **High-Value Retention Sequences (Segments 3 & 7)**:
-   - Segments 3 & 7 represent **45.11% of total marketplace GMV**. Converting 5% into repeat buyers unlocks over **R\$ 347,000 in incremental revenue**.
+   - Segments 3 & 7 represent **45.11% of total marketplace GMV**. Converting 5% into repeat buyers adds over **R\$ 347,000 in incremental revenue**.
 3. **Threshold-Based Freight Subsidies for Remote Regions**:
    - Offer free shipping on orders over R\$ 250 in Northern/Central-West states to stimulate high-AOV basket consolidation while protecting unit margins.
 

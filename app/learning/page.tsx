@@ -36,7 +36,7 @@ export default function LearningIndexPage() {
           <h1 className="section-title">Certifications &amp; Continuous Learning.</h1>
           <p className="body-copy">
             Catalog of formal industry certifications, enterprise cloud scholarships, and structured continuous education programs.
-            Click any certification row below to inspect its comprehensive syllabus, examination pillars, and technical notes.
+            Click any certification row below to inspect its full syllabus, examination pillars, and technical notes.
           </p>
 
           {/* Telemetry Summary Bar */}
@@ -122,7 +122,7 @@ export default function LearningIndexPage() {
 
             {tracks.length === 0 && (
               <div className="cert-empty-state mono">
-                <span>// No certification records found</span>
+                <span>No certification records found</span>
               </div>
             )}
           </div>
@@ -130,7 +130,7 @@ export default function LearningIndexPage() {
 
         {/* Verification Footnote */}
         <div className="cert-catalog-footnote mono">
-          <span>// CERTIFICATION INTEGRITY: All examination criteria, timed assessments, and capstone submissions are verified by their respective certification authorities.</span>
+          <span>CERTIFICATION INTEGRITY — All examination criteria, timed assessments, and capstone submissions are verified by their respective certification authorities.</span>
         </div>
       </div>
       <SiteFooter backHref="/learning/#top" backLabel="Top ↑" />

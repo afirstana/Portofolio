@@ -21,7 +21,7 @@ export function BehavioralAmlDashboard() {
             <strong>04. CUSTOMER BEHAVIORAL &amp; AML RISK PROFILING CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
-            <span className="hud-local-tag">⚡ 100% LOCAL-FIRST</span>
+            <span className="hud-local-tag">100% LOCAL-FIRST</span>
             <span className="hud-live-tag">DEMOGRAPHICS • BALANCE DRAIN • TARGET QUEUE</span>
           </div>
         </div>

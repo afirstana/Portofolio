@@ -145,7 +145,7 @@ export function OlistGeoShowcase() {
                         dominantBaseline="central"
                         fill={isHovered ? "#ffffff" : (uf === "SP" || uf === "RJ" || uf === "MG" ? "#ffffff" : "var(--dim)")}
                         fontSize={isHovered ? 12 : (uf === "SP" || uf === "RJ" || uf === "MG" || uf === "BA" || uf === "RS" ? 10 : 8)}
-                        fontFamily="'Courier New', monospace"
+                        fontFamily="var(--font-mono)"
                         fontWeight={isHovered || uf === "SP" ? "bold" : "normal"}
                         style={{ pointerEvents: "none" }}
                       >

@@ -94,21 +94,21 @@ export function AtmChannelDashboard({ transactions }: AtmChannelDashboardProps) 
               className={`pill-btn ${activeAtmFilter === "ODD_HOUR" ? "active" : ""}`}
               onClick={() => setActiveAtmFilter(activeAtmFilter === "ODD_HOUR" ? "ALL" : "ODD_HOUR")}
             >
-              🌙 Odd Hours
+              Odd Hours
             </button>
             <button
               type="button"
               className={`pill-btn ${activeAtmFilter === "RAPID" ? "active" : ""}`}
               onClick={() => setActiveAtmFilter(activeAtmFilter === "RAPID" ? "ALL" : "RAPID")}
             >
-              ⚡ Rapid Swipes (&lt;5m)
+              Rapid Swipes (&lt;5m)
             </button>
             <button
               type="button"
               className={`pill-btn ${activeAtmFilter === "BALANCE_DRAIN" ? "active" : ""}`}
               onClick={() => setActiveAtmFilter(activeAtmFilter === "BALANCE_DRAIN" ? "ALL" : "BALANCE_DRAIN")}
             >
-              ⚠️ Balance Drain
+              Balance Drain
             </button>
           </div>
         </div>

@@ -164,7 +164,7 @@ export default function FlightDelay2024OperationsPage() {
               sectionNumber="07"
               eyebrow="OPERATIONAL LESSONS & GOVERNANCE"
               title="Engineering Takeaways & Operational Lessons"
-              subtitle="Core operational paradigms, network dynamics, and infrastructure lessons synthesized from analyzing 7,079,081 commercial flights."
+              subtitle="Core operational findings, network dynamics, and infrastructure lessons synthesized from analyzing 7,079,081 commercial flights."
               impact={project.impact}
               projectType="cockpit"
             />

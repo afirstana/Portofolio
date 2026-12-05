@@ -129,7 +129,7 @@ export function DashboardArchitectureTable() {
                     >
                       <span className="dash-num-tag">{row.number}</span>
                       <strong className="dash-name-title">{row.name}</strong>
-                      <span className="hover-peek-indicator">👁️ Sneak Peek</span>
+                      <span className="hover-peek-indicator">Sneak Peek</span>
                     </a>
                   </td>
                   <td className="persona-cell">
@@ -196,8 +196,8 @@ export function DashboardArchitectureTable() {
 
             {hoveredDashboard.wireframeType === "atm-duration" && (
               <div className="mini-wireframe atm-wf">
-                <div className="m-vector-row"><span>🌙 Odd-Hour (00–04 UTC):</span> <span className="red-highlight">28% Spikes</span></div>
-                <div className="m-vector-row"><span>⚡ Rapid Swipes (&lt;5m):</span> <span className="red-highlight">18% Clusters</span></div>
+                <div className="m-vector-row"><span>Odd-Hour (00–04 UTC):</span> <span className="red-highlight">28% Spikes</span></div>
+                <div className="m-vector-row"><span>Rapid Swipes (&lt;5m):</span> <span className="red-highlight">18% Clusters</span></div>
                 <div className="m-dur-bar"><span>Clean: 145s</span> <span className="red-highlight">Flagged: 42s</span></div>
               </div>
             )}
@@ -212,9 +212,9 @@ export function DashboardArchitectureTable() {
 
             {hoveredDashboard.wireframeType === "cyber-ato" && (
               <div className="mini-wireframe cyber-wf">
-                <div className="m-vector-row"><span>🔑 Login Retries &gt;= 3:</span> <strong className="red-highlight">ATO Risk Flag</strong></div>
-                <div className="m-vector-row"><span>📱 New Device Pairing:</span> <strong className="red-highlight">Fingerprint Switch</strong></div>
-                <div className="m-vector-row"><span>🤖 Bot Checkout (&lt;5m):</span> <strong className="red-highlight">Script Velocity</strong></div>
+                <div className="m-vector-row"><span>Login Retries &gt;= 3:</span> <strong className="red-highlight">ATO Risk Flag</strong></div>
+                <div className="m-vector-row"><span>New Device Pairing:</span> <strong className="red-highlight">Fingerprint Switch</strong></div>
+                <div className="m-vector-row"><span>Bot Checkout (&lt;5m):</span> <strong className="red-highlight">Script Velocity</strong></div>
               </div>
             )}
 
@@ -231,9 +231,9 @@ export function DashboardArchitectureTable() {
 
             {hoveredDashboard.wireframeType === "aml-drain" && (
               <div className="mini-wireframe aml-wf">
-                <div className="m-vector-row"><span>⚠️ Balance Drain:</span> <strong className="red-highlight">&gt; 70% Liquidity Drop</strong></div>
+                <div className="m-vector-row"><span>Balance Drain:</span> <strong className="red-highlight">&gt; 70% Liquidity Drop</strong></div>
                 <div className="m-vector-row"><span>Target Priority Queue:</span> <strong>10 Accounts Isolated</strong></div>
-                <div className="m-dossier-pill">🔒 Freeze • 📑 SAR Report • 📲 2FA</div>
+                <div className="m-dossier-pill">Freeze • SAR Report • 2FA</div>
               </div>
             )}
 
@@ -244,7 +244,7 @@ export function DashboardArchitectureTable() {
                   <div className="m-t-row"><span>TXN-10089</span><span>$890</span><span className="yellow-text">Med (3/6)</span></div>
                   <div className="m-t-row"><span>TXN-10112</span><span>$240</span><span className="green-text">Low (1/6)</span></div>
                 </div>
-                <div className="m-csv-tag">📥 Instant CSV Export Enabled</div>
+                <div className="m-csv-tag">Instant CSV Export Enabled</div>
               </div>
             )}
           </div>

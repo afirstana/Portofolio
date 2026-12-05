@@ -182,7 +182,7 @@ export function RevenueReconciliationShowcase() {
             transition: "all .15s ease",
           }}
         >
-          🔀 01. Visual Architecture Flow
+          01. Visual Architecture Flow
         </button>
         <button
           type="button"
@@ -199,7 +199,7 @@ export function RevenueReconciliationShowcase() {
             transition: "all .15s ease",
           }}
         >
-          🔍 02. Live Reconciliation Workbench ({filteredInvoices.length})
+          02. Live Reconciliation Workbench ({filteredInvoices.length})
         </button>
         <button
           type="button"
@@ -216,7 +216,7 @@ export function RevenueReconciliationShowcase() {
             transition: "all .15s ease",
           }}
         >
-          📑 03. Openpyxl Excel Audit Preview
+          03. Openpyxl Excel Audit Preview
         </button>
       </div>
 
@@ -259,7 +259,7 @@ export function RevenueReconciliationShowcase() {
           <div style={{ marginBottom: "20px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
             <div>
               <p className="mono" style={{ color: "var(--accent)", fontSize: "9px", margin: "0 0 4px" }}>Interactive Flow Diagram</p>
-              <h3 style={{ margin: 0, fontSize: "18px", color: "var(--ink-heading)" }}>End-to-End Reconciliation Data Flow</h3>
+              <h3 style={{ margin: 0, fontSize: "18px", color: "var(--ink-heading)" }}>Reconciliation Data Flow</h3>
             </div>
             <span className="mono" style={{ fontSize: "10px", color: "var(--dim)", padding: "4px 8px", background: "var(--surface-secondary)", border: "1px solid var(--line)" }}>
               Click any tier node below to inspect logic
@@ -326,7 +326,7 @@ export function RevenueReconciliationShowcase() {
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Zero nominal delta. Auto-approved for financial statements.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#10b981", fontWeight: "bold" }}>👉 View 3 Invoices</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "#10b981", fontWeight: "bold" }}>View 3 Invoices</div>
               </div>
 
               {/* Tier 2 */}
@@ -346,7 +346,7 @@ export function RevenueReconciliationShowcase() {
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Invoice matched but nominal diverged. Flags tax adjustments.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#f59e0b", fontWeight: "bold" }}>👉 View Flagged Items</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "#f59e0b", fontWeight: "bold" }}>View Flagged Items</div>
               </div>
 
               {/* Tier 3 */}
@@ -366,7 +366,7 @@ export function RevenueReconciliationShowcase() {
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Source exists but absent in system. Prevents tax deadline penalty.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#3b82f6", fontWeight: "bold" }}>👉 View Missing Queue</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "#3b82f6", fontWeight: "bold" }}>View Missing Queue</div>
               </div>
 
               {/* Tier 4 */}
@@ -386,7 +386,7 @@ export function RevenueReconciliationShowcase() {
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Single invoice posted twice. Immediate reversal alert.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#ef4444", fontWeight: "bold" }}>👉 View Critical Alert</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "#ef4444", fontWeight: "bold" }}>View Critical Alert</div>
               </div>
             </div>
           </div>
@@ -626,22 +626,22 @@ export function RevenueReconciliationShowcase() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px", marginTop: "16px" }}>
             <div style={{ padding: "14px", border: "1px solid var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
               <span className="mono" style={{ color: "var(--accent)", fontSize: "9px" }}>SHEET 01</span>
-              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>📊 Executive KPI Summary</strong>
+              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>Executive KPI Summary</strong>
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>High-level reconciliation cards, variance ratio %, and double-payment prevention chart.</p>
             </div>
             <div style={{ padding: "14px", border: "1px solid var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
               <span className="mono" style={{ color: "#10b981", fontSize: "9px" }}>SHEET 02</span>
-              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>✅ Cleared Exact Matches</strong>
+              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>Cleared Exact Matches</strong>
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>100% verified transactions with bi-directional voucher references for journal ledger entry.</p>
             </div>
             <div style={{ padding: "14px", border: "1px solid var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
               <span className="mono" style={{ color: "#f59e0b", fontSize: "9px" }}>SHEET 03</span>
-              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>⚠️ Tax &amp; Value Variances</strong>
+              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>Tax &amp; Value Variances</strong>
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>Color-coded delta variances (PPN/PPh rounding) with targeted auditor adjustment columns.</p>
             </div>
             <div style={{ padding: "14px", border: "1px solid var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
               <span className="mono" style={{ color: "#ef4444", fontSize: "9px" }}>SHEET 04</span>
-              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>🚨 Critical Duplicate Entries</strong>
+              <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>Critical Duplicate Entries</strong>
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>High-priority double-posted transaction alert list with immediate reversal batch codes.</p>
             </div>
           </div>

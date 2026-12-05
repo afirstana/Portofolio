@@ -24,7 +24,7 @@ export function ChannelInstrumentDashboard() {
             <strong>02. CHANNEL TOPOLOGY &amp; PAYMENT INSTRUMENT SURVEILLANCE</strong>
           </div>
           <div className="hud-right-tags">
-            <span className="hud-local-tag">⚡ 100% LOCAL-FIRST</span>
+            <span className="hud-local-tag">100% LOCAL-FIRST</span>
             <span className="hud-live-tag">ATM • ONLINE • CARD RAILS</span>
           </div>
         </div>
@@ -43,7 +43,7 @@ export function ChannelInstrumentDashboard() {
               className={`subnav-btn ${activeChannelView === "atm" ? "active" : ""}`}
               onClick={() => setActiveChannelView("atm")}
             >
-              🏧 ATM Terminals
+              ATM Terminals
             </button>
             <button
               type="button"
@@ -52,7 +52,7 @@ export function ChannelInstrumentDashboard() {
               className={`subnav-btn ${activeChannelView === "online" ? "active" : ""}`}
               onClick={() => setActiveChannelView("online")}
             >
-              💻 Online &amp; Digital Banking
+              Online &amp; Digital Banking
             </button>
             <button
               type="button"
@@ -61,7 +61,7 @@ export function ChannelInstrumentDashboard() {
               className={`subnav-btn ${activeChannelView === "cards" ? "active" : ""}`}
               onClick={() => setActiveChannelView("cards")}
             >
-              💳 Card Instruments (Debit vs Credit)
+              Card Instruments (Debit vs Credit)
             </button>
           </div>
         </div>

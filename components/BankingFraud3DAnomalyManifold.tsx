@@ -568,10 +568,10 @@ export function BankingFraud3DAnomalyManifold() {
           </span>
           {[
             { id: "ALL", label: "ALL 2,512 TXNS" },
-            { id: "FLAGGED", label: "🚨 FLAGGED ONLY" },
-            { id: "ODD_HOURS", label: "🌙 ODD-HOURS (01-04 UTC)" },
-            { id: "HIGH_AMOUNT", label: "💎 HIGH AMOUNT (>3x)" },
-            { id: "DRAIN", label: "⚡ BALANCE DRAIN" },
+            { id: "FLAGGED", label: "FLAGGED ONLY" },
+            { id: "ODD_HOURS", label: "ODD-HOURS (01-04 UTC)" },
+            { id: "HIGH_AMOUNT", label: "HIGH AMOUNT (>3x)" },
+            { id: "DRAIN", label: "BALANCE DRAIN" },
           ].map((tab) => (
             <button
               key={tab.id}

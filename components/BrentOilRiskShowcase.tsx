@@ -452,7 +452,7 @@ export function BrentOilRiskShowcase() {
               </>
             ) : (
               <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)" }}>
-                💡 HOVER OVER ANY HISTOGRAM BAR TO COMPARE EMPIRICAL VS GAUSSIAN PROBABILITY DENSITY
+                HOVER OVER ANY HISTOGRAM BAR TO COMPARE EMPIRICAL VS GAUSSIAN PROBABILITY DENSITY
               </span>
             )}
           </div>

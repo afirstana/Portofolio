@@ -23,7 +23,7 @@ const INSTALLMENT_DISTRIBUTION: InstallmentRow[] = [
   { depth: "7x", count: 1626, share: 1.57, aov: 215.30, curveType: "trough", diagnosis: "Monotonic Decay Trough", deltaPrev: "-58.5%" },
   { depth: "8x", count: 4268, share: 4.11, aov: 301.12, curveType: "bump", diagnosis: "Merchant Promo Threshold", deltaPrev: "+162.5%" },
   { depth: "9x", count: 644, share: 0.62, aov: 304.55, curveType: "trough", diagnosis: "Steep Pre-Boundary Trough", deltaPrev: "-84.9%" },
-  { depth: "10x", count: 5328, share: 5.13, aov: 415.82, curveType: "anomaly", diagnosis: "⚠️ NON-LINEAR CHECKOUT ANOMALY (+727% vs 9x)", deltaPrev: "+727.3%", isAnomaly: true },
+  { depth: "10x", count: 5328, share: 5.13, aov: 415.82, curveType: "anomaly", diagnosis: "NON-LINEAR CHECKOUT ANOMALY (+727% vs 9x)", deltaPrev: "+727.3%", isAnomaly: true },
   { depth: "11–24x", count: 326, share: 0.31, aov: 360.37, curveType: "cliff", diagnosis: "Interest-Bearing Debt Cliff", deltaPrev: "-93.9%" },
 ];
 
@@ -121,7 +121,7 @@ export function OlistInstallmentAnomalyShowcase() {
               fontWeight: chartView === "anomaly_zone" ? 700 : 400,
             }}
           >
-            ⚠️ Zoom Anomaly Zone (6x–11x)
+            Zoom Anomaly Zone (6x–11x)
           </button>
         </div>
       </div>

@@ -217,7 +217,7 @@ export function CreditAnalystStudio() {
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <span style={{ display: "inline-block", width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "#10b981" }} />
           <strong style={{ color: "var(--ink-heading)" }}>CREDIT RISK ANALYST STUDIO</strong>
-          <span style={{ color: "var(--muted)" }}>// BASEL II 5C ENGINE</span>
+          <span style={{ color: "var(--muted)" }}>BASEL II 5C ENGINE</span>
         </div>
         <div style={{ display: "flex", gap: "16px", color: "var(--muted)" }}>
           <span>AUC: <strong style={{ color: "var(--ink)" }}>0.8688</strong></span>
@@ -311,7 +311,7 @@ export function CreditAnalystStudio() {
             {/* Left Column: Interactive Parameters */}
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", fontWeight: 700, letterSpacing: "0.04em", color: "var(--ink-heading)", borderBottom: "1px solid var(--line)", paddingBottom: "6px" }}>
-                // APPLICATION &amp; 5C PARAMETERS
+                APPLICATION &amp; 5C PARAMETERS
               </div>
 
               {/* Sector & Equipment */}
@@ -520,7 +520,7 @@ export function CreditAnalystStudio() {
             {/* Right Column: Scorecard Gauge & Underwriting Verdict */}
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", fontWeight: 700, letterSpacing: "0.04em", color: "var(--ink-heading)", borderBottom: "1px solid var(--line)", paddingBottom: "6px" }}>
-                // UNDERWRITING SCORECARD VERDICT
+                UNDERWRITING SCORECARD VERDICT
               </div>
 
               {/* Main Score & Recommendation Card */}

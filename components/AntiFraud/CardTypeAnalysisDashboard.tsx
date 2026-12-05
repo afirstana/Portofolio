@@ -88,14 +88,14 @@ export function CardTypeAnalysisDashboard({ transactions, channelRiskMatrix }: C
               className={`pill-btn ${selectedTypeFilter === "Debit" ? "active" : ""}`}
               onClick={() => setSelectedTypeFilter("Debit")}
             >
-              💳 Debit Cards
+              Debit Cards
             </button>
             <button
               type="button"
               className={`pill-btn ${selectedTypeFilter === "Credit" ? "active" : ""}`}
               onClick={() => setSelectedTypeFilter("Credit")}
             >
-              💳 Credit Cards
+              Credit Cards
             </button>
           </div>
         </div>

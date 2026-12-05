@@ -72,7 +72,6 @@ export default function BrentOilProjectPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 14 }}>🌐</span>
             <span style={{ fontSize: 13, color: "var(--ink)" }}>
               Want to inspect this volatility in 3D orbit? Explore the dedicated 3D interactive terrain.
             </span>

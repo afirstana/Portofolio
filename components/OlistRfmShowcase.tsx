@@ -184,7 +184,7 @@ export function OlistRfmShowcase() {
         }}
       >
         <span style={{ color: "var(--ink)", fontSize: 13, lineHeight: 1.5 }}>
-          🎯 <strong>97.0% of buyers purchase only once.</strong> High-ticket single buyers drive <strong>68.3% of total marketplace GMV</strong> (R$ 10.5M+), proving that standard quintile frequency fails and behavioral thresholds are essential.
+          <strong>97.0% of buyers purchase only once.</strong> High-ticket single buyers drive <strong>68.3% of total marketplace GMV</strong> (R$ 10.5M+), proving that standard quintile frequency fails and behavioral thresholds are essential.
         </span>
         <span className="mono" style={{ fontSize: 9.5, color: "var(--accent)", border: "1px solid var(--accent)", padding: "3px 8px", borderRadius: 2, whiteSpace: "nowrap" }}>
           N = 93,358 DELIVERED BUYERS

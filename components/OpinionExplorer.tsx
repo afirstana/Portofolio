@@ -123,7 +123,7 @@ export function OpinionExplorer({ opinions }: { opinions: OpinionArticle[] }) {
 
           {filtered.length === 0 && (
             <div className="cert-empty-state mono" style={{ padding: "30px", textAlign: "center" }}>
-              <span>// No matching essays found. </span>
+              <span>No matching essays found. </span>
               <button
                 type="button"
                 className="reset-btn mono"
@@ -142,7 +142,7 @@ export function OpinionExplorer({ opinions }: { opinions: OpinionArticle[] }) {
 
       {/* Editorial Footnote */}
       <div className="cert-catalog-footnote mono">
-        <span>// EDITORIAL INTEGRITY: Unfiltered production retrospectives, system trade-offs, and software economics.</span>
+        <span>EDITORIAL INTEGRITY — Unfiltered production retrospectives, system trade-offs, and software economics.</span>
       </div>
     </div>
   );

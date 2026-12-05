@@ -3,7 +3,7 @@ title: "Flight Delay 2024 — National Airline Operations Control & Bottleneck D
 slug: "flight-delay-2024-operations-cockpit"
 one_liner: "An interactive operational control cockpit analyzing 7,079,081 U.S. domestic commercial flights across 15 operating carriers, 348 origin hubs, and 103.8 million minutes of delay attribution."
 problem: "Commercial airline networks operate under hyper-fragile schedule buffers where minor morning disruptions cascade downstream across consecutive flight rotations, generating over 103.8 million minutes of delay annually without transparent operational attribution for dispatchers and travelers."
-approach: "Engineered a zero-latency interactive operational control cockpit powered by a 65 KB multi-dimensional pre-aggregated JSON cube synthesized from 7.08 million Bureau of Transportation Statistics flight records, featuring real-time multi-slicing across 15 carriers, 12 months, and top 15 hub bottlenecks."
+approach: "Engineered a client-side interactive operational control cockpit powered by a 65 KB multi-dimensional pre-aggregated JSON cube synthesized from 7.08 million Bureau of Transportation Statistics flight records, featuring real-time multi-slicing across 15 carriers, 12 months, and top 15 hub bottlenecks."
 impact: "Demonstrated instant multi-dimensional slicing across 7.08M flights, isolating Late Aircraft ripple propagation as the #1 delay driver (40.44% of total delay minutes, 41.97M min), uncovering a 3.3x diurnal delay escalation from morning (8.9%) to evening (29.8%), and pinpointing severe runway taxi-out bottlenecks at Chicago O'Hare (23.79m) and LaGuardia (23.46m)."
 category: "Data Systems & Aviation Analytics"
 tools:
@@ -142,7 +142,7 @@ The 15 reporting carriers exhibit stark divergence in operational resilience, di
 ### Strategic Fleet Archetypes
 - **The Ripple Victims (Southwest `WN` & Frontier `F9`)**: Both carriers operate high-utilization point-to-point networks with sub-40-minute scheduled turnarounds. Over **51.8% (WN)** and **54.3% (F9)** of their delay minutes stem from Late Aircraft propagation.
 - **The Airspace Bottleneck Victim (Spirit `NK`)**: Concentrated in the congested Florida and Northeast corridors, Spirit registers **42.1% of delay minutes from NAS flow control**, more than double the national average.
-- **The Operational Benchmark (Delta `DL`)**: Leading the legacy Big 3 with **17.23% delay rate** and **66.46% early arrivals**, Delta leverages generous buffer allocations and disciplined turnaround execution.
+- **The Operational Benchmark (Delta `DL`)**: Leading the legacy Big 3 with **17.23% delay rate** and **66.46% early arrivals**, Delta allocates wider schedule buffers and disciplined turnaround execution.
 
 ---
 
@@ -197,7 +197,7 @@ import pandas as pd
 import json
 
 def build_operational_cube(csv_path: str) -> dict:
-    """Streams 7.08M flight records in 250k chunks and synthesizes a zero-latency OLAP cube."""
+    """Streams 7.08M flight records in 250k chunks and synthesizes a pre-aggregated OLAP cube."""
     carrier_agg = {}
     hourly_agg = {h: {'flights': 0, 'delayed': 0, 'taxi_out': 0.0} for h in range(24)}
     

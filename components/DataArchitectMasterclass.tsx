@@ -22,7 +22,7 @@ export function DataArchitectMasterclass() {
       q: "Apa bedanya Data Warehouse, Data Lake, dan Data Mesh?",
       takeaway: "Warehouse & Lake adalah teknologi penyimpanan terpusat. Data Mesh adalah cara mengorganisir kepemilikan data secara terdesentralisasi.",
       detail:
-        "Data Warehouse dan Data Lake berfokus pada teknologi: mengumpulkan semua data perusahaan ke satu gudang terpusat yang dikelola oleh satu tim data. Sedangkan Data Mesh adalah paradigma organisasi: data tetap berada dan dirawat oleh masing-masing divisi bisnis (Domain), dan dibagikan sebagai produk resmi siap pakai.",
+        "Data Warehouse dan Data Lake berfokus pada teknologi: mengumpulkan semua data perusahaan ke satu gudang terpusat yang dikelola oleh satu tim data. Sedangkan Data Mesh adalah model organisasi: data tetap berada dan dirawat oleh masing-masing divisi bisnis (Domain), dan dibagikan sebagai produk resmi siap pakai.",
     },
     {
       q: "Kapan perusahaan benar-benar butuh beralih ke Data Mesh?",
@@ -85,7 +85,7 @@ export function DataArchitectMasterclass() {
             marginBottom: "4px",
           }}
         >
-          // PANDUAN BELAJAR INTERAKTIF
+          PANDUAN BELAJAR INTERAKTIF
         </span>
         <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "var(--ink-heading)" }}>
           Belajar Arsitektur Data: Dari Monolith ke Data Mesh
@@ -104,9 +104,9 @@ export function DataArchitectMasterclass() {
         }}
       >
         {[
-          { id: "concept", label: "💡 1. Konsep Dasar" },
-          { id: "simulator", label: "🎮 2. Simulator Interaktif" },
-          { id: "interview", label: "🎓 3. Tanya-Jawab Interview (FAQ)" },
+          { id: "concept", label: "1. Konsep Dasar" },
+          { id: "simulator", label: "2. Simulator Interaktif" },
+          { id: "interview", label: "3. Tanya-Jawab Interview (FAQ)" },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -150,8 +150,7 @@ export function DataArchitectMasterclass() {
                   backgroundColor: "var(--surface)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "16px" }}>🏢</span>
+                <div style={{ marginBottom: "8px" }}>
                   <strong style={{ fontSize: "13px", color: "#f43f5e" }}>Monolith Terpusat (Lama)</strong>
                 </div>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.6 }}>
@@ -173,8 +172,7 @@ export function DataArchitectMasterclass() {
                   backgroundColor: "rgba(16, 185, 129, 0.04)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "16px" }}>🌐</span>
+                <div style={{ marginBottom: "8px" }}>
                   <strong style={{ fontSize: "13px", color: "#10b981" }}>Data Mesh Otonom (Modern)</strong>
                 </div>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.6 }}>
@@ -197,23 +195,23 @@ export function DataArchitectMasterclass() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
               {[
                 {
-                  icon: "🏛️",
-                  title: "1. Domain Ownership",
+                  icon: "01",
+                  title: "Domain Ownership",
                   desc: "Yang membuat data adalah yang bertanggung jawab merawatnya, bukan dilempar ke tim IT lain.",
                 },
                 {
-                  icon: "📦",
-                  title: "2. Data as a Product",
+                  icon: "02",
+                  title: "Data as a Product",
                   desc: "Data diperlakukan sebagai produk resmi: ada dokumentasi, jaminan kualitas, dan format yang rapi.",
                 },
                 {
-                  icon: "🚀",
-                  title: "3. Self-Serve Platform",
+                  icon: "03",
+                  title: "Self-Serve Platform",
                   desc: "Infrastruktur disediakan otomatis sehingga tim bisnis tidak perlu pusing mengurus server.",
                 },
                 {
-                  icon: "🛡️",
-                  title: "4. Federated Governance",
+                  icon: "04",
+                  title: "Federated Governance",
                   desc: "Aturan keamanan dan privasi (seperti UU PDP) dicek otomatis oleh sistem, bukan lewat rapat birokrasi.",
                 },
               ].map((p, idx) => (
@@ -226,7 +224,7 @@ export function DataArchitectMasterclass() {
                     borderRadius: "6px",
                   }}
                 >
-                  <span style={{ fontSize: "18px", display: "block", marginBottom: "4px" }}>{p.icon}</span>
+                  <span className="mono" style={{ fontSize: "11px", color: "var(--accent, #60a5fa)", display: "block", marginBottom: "4px" }}>{p.icon}</span>
                   <strong style={{ fontSize: "13px", color: "var(--ink-heading)", display: "block", marginBottom: "4px" }}>
                     {p.title}
                   </strong>
@@ -251,7 +249,7 @@ export function DataArchitectMasterclass() {
               className="mono"
               style={{ fontSize: "11px", color: "var(--accent, #60a5fa)", textTransform: "uppercase", display: "block", marginBottom: "6px" }}
             >
-              // PILIH SKENARIO UNTUK MENCOBA:
+              PILIH SKENARIO UNTUK MENCOBA:
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {[
@@ -306,7 +304,7 @@ export function DataArchitectMasterclass() {
                     cursor: "pointer",
                   }}
                 >
-                  ⚠️ Cara Monolith (Tanpa Kontrak)
+                  Cara Monolith (Tanpa Kontrak)
                 </button>
                 <button
                   onClick={() => setSimMode("mesh")}
@@ -337,7 +335,7 @@ export function DataArchitectMasterclass() {
                 {simMode === "monolith" ? (
                   <div>
                     <strong style={{ color: "#f43f5e", fontSize: "13px", display: "block", marginBottom: "4px" }}>
-                      Hasil: 14 Dashboard Rusak Seketika! ❌
+                      Hasil: 14 Dashboard Rusak Seketika!
                     </strong>
                     <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.5 }}>
                       Karena tidak ada kontrak resmi, developer langsung mengubah nama kolom di database operasional.
@@ -386,7 +384,7 @@ export function DataArchitectMasterclass() {
                     cursor: "pointer",
                   }}
                 >
-                  ⚠️ Cara Monolith (Tiket ke Tim Pusat)
+                  Cara Monolith (Tiket ke Tim Pusat)
                 </button>
                 <button
                   onClick={() => setSimMode("mesh")}
@@ -417,7 +415,7 @@ export function DataArchitectMasterclass() {
                 {simMode === "monolith" ? (
                   <div>
                     <strong style={{ color: "#f43f5e", fontSize: "13px", display: "block", marginBottom: "4px" }}>
-                      Hasil: Antre Tiket 3–4 Minggu di Tim Data Pusat ❌
+                      Hasil: Antre Tiket 3–4 Minggu di Tim Data Pusat
                     </strong>
                     <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.5 }}>
                       Tim Risk harus membuat tiket permintaan kerja. Tim data pusat yang tidak paham seluk-beluk sensor mesin harus belajar tabel dari nol,
@@ -466,7 +464,7 @@ export function DataArchitectMasterclass() {
                     cursor: "pointer",
                   }}
                 >
-                  👤 Role: Staf Analis Umum
+                  Role: Staf Analis Umum
                 </button>
                 <button
                   onClick={() => setPrivacyRole("auditor")}
@@ -481,7 +479,7 @@ export function DataArchitectMasterclass() {
                     cursor: "pointer",
                   }}
                 >
-                  🛡️ Role: Auditor Kepatuhan Resmi
+                  Role: Auditor Kepatuhan Resmi
                 </button>
               </div>
 

@@ -1,7 +1,7 @@
 ---
 title: "Banking Anti-Fraud Detection & Transaction Surveillance"
 slug: "banking-transaction-anti-fraud"
-one_liner: "A production-grade financial crime surveillance architecture and 4-page Power BI dashboard evaluating 2,512 transactions across 495 accounts, powered by an 8-point SQL rule-based anomaly engine and real-time account risk scoring."
+one_liner: "A financial crime surveillance architecture and 4-page Power BI dashboard evaluating 2,512 transactions across 495 accounts, powered by an 8-point SQL rule-based anomaly engine and real-time account risk scoring."
 problem: "Banking transaction datasets in fraud operations frequently lack labeled ground-truth flags, preventing conventional supervised classification while operational compliance teams require immediate, auditable, and rule-governed transaction risk scoring across ATM, Branch, and Online channels."
 approach: "Architected a multi-layer SQL data transformation pipeline computing 8 domain-specific fraud indicators (amount surges >3x, login failures >=3, odd-hour timing, rapid succession <5m, new device/location combinations, and balance drains >70%); materialized 4 relational views and constructed a 4-page Power BI surveillance suite with interactive drill-downs and context history panels."
 impact: "Engineered an explainable, auditable risk scoring model (0–6 score) with automated risk tiering (Low/Medium/High), isolated multi-flag incident clusters with a sub-50ms query latency across 43 metropolitan locations, and provided compliance teams with instantaneous 5-transaction historical account profiling."
@@ -44,7 +44,7 @@ preview:
       value: "8 SQL Flags"
     - label: "Audit Resolution"
       value: "100% Traceable"
-  takeaway: "Demonstrates how SQL window functions and multi-page Power BI dashboards bridge the gap between raw unstructured transaction logs and audit-ready anti-fraud operations."
+  takeaway: "Demonstrates how SQL window functions and multi-page Power BI dashboards convert raw transaction logs into audit-ready anti-fraud operations."
 evidence:
   - slot: "01"
     kind: "dashboard"
@@ -74,7 +74,7 @@ evidence:
 
 ---
 
-## 01. Operational Context & Shift-Left Stream Defense Paradigm
+## 01. Operational Context & Shift-Left Stream Defense Architecture
 
 In modern retail and corporate banking environments, financial crime operations face a critical time lag when relying on legacy post-settlement reviews:
 

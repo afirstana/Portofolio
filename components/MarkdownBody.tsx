@@ -176,7 +176,7 @@ function formatInline(text: string): React.ReactNode[] {
         <code
           key={match.index}
           style={{
-            fontFamily: "'Courier New', monospace",
+            fontFamily: "var(--font-mono)",
             fontSize: "0.86em",
             color: badgeColor,
             backgroundColor: badgeBg,
@@ -819,7 +819,7 @@ const PIPELINE_STEPS = [
     artifact: "React 19 useMemo",
     spec: "< 0.5 ms Query Latency",
     details: "Autonomous 60 FPS in-memory filter engine",
-    tag: "ZERO-LATENCY UX",
+    tag: "CLIENT-SIDE UX",
     isProblem: false,
   },
 ];
@@ -906,7 +906,7 @@ function ArchitecturePipelineVisualChart() {
               letterSpacing: "-0.01em",
             }}
           >
-            From 1.31 GB Raw BTS Census to 65.1 KB Zero-Latency In-Memory Cube
+            From 1.31 GB Raw BTS Census to 65.1 KB In-Memory JSON Cube
           </h4>
         </div>
         <div
@@ -1283,13 +1283,12 @@ export function MarkdownBody({ source }: { source: string }) {
         if (lanes.length > 0) {
           const isComparison = lanes.some(l => l.type === "danger" || l.type === "success");
           const topBadgeText = isComparison
-            ? "ARCHITECTURAL PARADIGM COMPARISON • FLOW DIAGRAM"
+            ? "ARCHITECTURE COMPARISON"
             : "SYSTEM ARCHITECTURE • EXECUTION PIPELINE FLOW";
 
           nodes.push(
             <div key={`pipeline-diagram-${i}`} className="pipeline-diagram-wrapper mono" role="img" aria-label="Visual Architecture Pipeline Comparison Diagram">
               <div className="diagram-top-badge">
-                <span className="pulse-dot" />
                 <span>{topBadgeText}</span>
               </div>
               <div className="pipeline-lanes-list">
@@ -1299,10 +1298,10 @@ export function MarkdownBody({ source }: { source: string }) {
                       <div className="lane-title-group">
                         <span className={`lane-type-badge ${lane.type}`}>
                           {lane.type === "danger"
-                            ? "⚠️ LEGACY PARADIGM"
+                            ? "LEGACY APPROACH"
                             : lane.type === "success"
-                            ? "⚡ PROACTIVE PARADIGM"
-                            : "⚡ PIPELINE ARCHITECTURE"}
+                            ? "PROACTIVE APPROACH"
+                            : "PIPELINE ARCHITECTURE"}
                         </span>
                         <strong className="lane-title">{lane.title}</strong>
                       </div>

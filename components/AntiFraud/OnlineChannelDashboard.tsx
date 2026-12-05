@@ -83,21 +83,21 @@ export function OnlineChannelDashboard({ transactions, topMerchants }: OnlineCha
               className={`pill-btn ${activeOnlineFlag === "Logins" ? "active" : ""}`}
               onClick={() => setActiveOnlineFlag(activeOnlineFlag === "Logins" ? null : "Logins")}
             >
-              🔑 Failed Logins
+              Failed Logins
             </button>
             <button
               type="button"
               className={`pill-btn ${activeOnlineFlag === "Device" ? "active" : ""}`}
               onClick={() => setActiveOnlineFlag(activeOnlineFlag === "Device" ? null : "Device")}
             >
-              📱 New Device / IP
+              New Device / IP
             </button>
             <button
               type="button"
               className={`pill-btn ${activeOnlineFlag === "Rapid" ? "active" : ""}`}
               onClick={() => setActiveOnlineFlag(activeOnlineFlag === "Rapid" ? null : "Rapid")}
             >
-              🤖 Bot Checkout (&lt;5m)
+              Bot Checkout (&lt;5m)
             </button>
           </div>
         </div>
@@ -236,7 +236,7 @@ export function OnlineChannelDashboard({ transactions, topMerchants }: OnlineCha
 
           <div className="scatter-drain-box mono">
             <div className="scatter-quadrant-header">
-              <span className="quad-tag high-drain">⚠️ HIGH-RISK CREDENTIAL STUFFING (&gt;= 3 ATTEMPTS)</span>
+              <span className="quad-tag high-drain">HIGH-RISK CREDENTIAL STUFFING (&gt;= 3 ATTEMPTS)</span>
               <span className="quad-tag normal">CLEAN AUTHENTICATION (1 ATTEMPT)</span>
             </div>
             <div className="drain-bars-demo">

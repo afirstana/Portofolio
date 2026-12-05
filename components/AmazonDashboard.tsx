@@ -77,10 +77,10 @@ function runInference(text: string, model: ModelPayload["inference"]): Predictio
 }
 
 const sampleReviews = [
-  { label: "⭐ High Quality & Fast Charging", text: "Excellent build quality and fast charging speed, very durable cord and great value for money!" },
-  { label: "⚠️ Stopped Working / Overheating", text: "Stopped working after two days, poor wire durability and overheats immediately." },
-  { label: "⚡ Budget & Clear Audio", text: "Decent sound quality for the price, clear audio and comfortable fit." },
-  { label: "❌ Slow Transfer / Defective", text: "Slow data transfer rate and defective connector, misleading description and cheap plastic." },
+  { label: "High Quality & Fast Charging", text: "Excellent build quality and fast charging speed, very durable cord and great value for money!" },
+  { label: "Stopped Working / Overheating", text: "Stopped working after two days, poor wire durability and overheats immediately." },
+  { label: "Budget & Clear Audio", text: "Decent sound quality for the price, clear audio and comfortable fit." },
+  { label: "Slow Transfer / Defective", text: "Slow data transfer rate and defective connector, misleading description and cheap plastic." },
 ];
 
 export function AmazonDashboard() {
@@ -206,11 +206,11 @@ export function AmazonDashboard() {
       {/* Quick Filter Presets */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", margin: "18px 0 8px", alignItems: "center" }}>
         <span className="mono" style={{ fontSize: "9px", color: "var(--dim)", marginRight: "4px" }}>Quick Presets:</span>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: ratingRange === "high" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: ratingRange === "high" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setRatingRange(ratingRange === "high" ? "all" : "high")}>⭐ Top Rated (≥4.2★)</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: discountRange === "fiftyPlus" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: discountRange === "fiftyPlus" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setDiscountRange(discountRange === "fiftyPlus" ? "all" : "fiftyPlus")}>🔥 Deep Discounts (≥50%)</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: priceRange === "under500" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: priceRange === "under500" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setPriceRange(priceRange === "under500" ? "all" : "under500")}>💰 Budget (≤₹500)</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: category.includes("Computers") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Computers") ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => { const comp = categories.find(c => c.includes("Computers")) || "All categories"; setCategory(category === comp ? "All categories" : comp); }}>💻 Computers</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: category.includes("Electronics") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Electronics") ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => { const elec = categories.find(c => c.includes("Electronics")) || "All categories"; setCategory(category === elec ? "All categories" : elec); }}>🎧 Electronics</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: ratingRange === "high" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: ratingRange === "high" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setRatingRange(ratingRange === "high" ? "all" : "high")}>Top Rated (≥4.2★)</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: discountRange === "fiftyPlus" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: discountRange === "fiftyPlus" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setDiscountRange(discountRange === "fiftyPlus" ? "all" : "fiftyPlus")}>Deep Discounts (≥50%)</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: priceRange === "under500" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: priceRange === "under500" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setPriceRange(priceRange === "under500" ? "all" : "under500")}>Budget (≤₹500)</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: category.includes("Computers") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Computers") ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => { const comp = categories.find(c => c.includes("Computers")) || "All categories"; setCategory(category === comp ? "All categories" : comp); }}>Computers</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: category.includes("Electronics") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Electronics") ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => { const elec = categories.find(c => c.includes("Electronics")) || "All categories"; setCategory(category === elec ? "All categories" : elec); }}>Electronics</button>
       </div>
 
       <div className="amazon-filter-rack">
@@ -508,7 +508,7 @@ export function AmazonDashboard() {
       {/* Interactive Client-Side NLP Simulator with 1-Click Test Presets */}
       <section id="predict-lab" className="amazon-predict-section" aria-labelledby="prediction-title">
         <div className="amazon-section-heading">
-          <p className="mono">Interactive Simulator / Zero-Latency Browser NLP</p>
+          <p className="mono">Interactive Simulator / Client-Side Browser NLP</p>
           <h3 id="prediction-title">Live Client-Side Review Scoring</h3>
           <p>Test real-time TF-IDF feature extraction and logistic regression inference directly inside your browser. No server calls or API latency.</p>
         </div>
@@ -555,7 +555,7 @@ export function AmazonDashboard() {
               className="reset-button mono"
               onClick={() => setPrediction(runInference(predictionInput, model.inference))}
             >
-              Run Local NLP Inference ⚡
+              Run Local NLP Inference
             </button>
           </label>
           <div className="amazon-prediction-output" aria-live="polite">
@@ -575,8 +575,8 @@ export function AmazonDashboard() {
                 </strong>
                 <p>
                   {prediction.probability >= 0.5
-                    ? "✨ Positive Sentiment: The text activates strong positive quality terms."
-                    : "⚠️ Negative/Moderate Sentiment: The text contains friction keywords or low-score signals."}
+                    ? "Positive Sentiment: The text activates strong positive quality terms."
+                    : "Negative/Moderate Sentiment: The text contains friction keywords or low-score signals."}
                 </p>
                 <div className="amazon-match-list">
                   {prediction.matches.map((match) => (

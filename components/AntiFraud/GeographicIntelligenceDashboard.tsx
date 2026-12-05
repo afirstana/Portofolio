@@ -112,7 +112,7 @@ export function GeographicIntelligenceDashboard() {
           <input
             type="text"
             className="geo-search-input mono"
-            placeholder="🔍 Search 43 cities..."
+            placeholder="Search 43 cities..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -162,7 +162,7 @@ export function GeographicIntelligenceDashboard() {
         <div className="region-pills-wrap">
           <span className="slicer-prefix-label">REGION QUICK-FILTER:</span>
           {[
-            { id: "ALL", label: "🇮🇩 All Indonesia (43)" },
+            { id: "ALL", label: "All Indonesia (43)" },
             { id: "Java", label: "Java (18)" },
             { id: "Sumatra", label: "Sumatra (7)" },
             { id: "Kalimantan", label: "Kalimantan (4)" },
@@ -188,14 +188,14 @@ export function GeographicIntelligenceDashboard() {
             className={`metric-pill-btn ${heatMetric === "FLAGGED" ? "active" : ""}`}
             onClick={() => setHeatMetric("FLAGGED")}
           >
-            🚩 Anomaly Count
+            Anomaly Count
           </button>
           <button
             type="button"
             className={`metric-pill-btn ${heatMetric === "VOLUME" ? "active" : ""}`}
             onClick={() => setHeatMetric("VOLUME")}
           >
-            💰 Gross Volume ($)
+            Gross Volume ($)
           </button>
         </div>
       </div>
@@ -500,7 +500,7 @@ export function GeographicIntelligenceDashboard() {
         </div>
       ) : (
         <div className="geo-empty-selection-card mono">
-          <span>💡 Select any city pin or region pill above to isolate local terminal telemetries and recent incident logs.</span>
+          <span>Select any city pin or region pill above to isolate local terminal telemetries and recent incident logs.</span>
         </div>
       )}
 

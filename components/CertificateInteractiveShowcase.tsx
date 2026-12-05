@@ -115,7 +115,7 @@ export function CertificateInteractiveShowcase() {
                   type="button"
                   onClick={() => setSelectedTheme(theme)}
                   style={{
-                    fontFamily: "'Courier New', monospace",
+                    fontFamily: "var(--font-mono)",
                     fontSize: 8,
                     padding: "3px 7px",
                     backgroundColor: selectedTheme === theme ? "var(--accent)" : "var(--surface-secondary)",
@@ -278,7 +278,7 @@ export function CertificateInteractiveShowcase() {
                 border: "1px solid var(--line)",
                 borderRadius: 2,
                 cursor: isGenerating ? "not-allowed" : "pointer",
-                fontFamily: "'Courier New', monospace",
+                fontFamily: "var(--font-mono)",
                 fontSize: 10,
                 fontWeight: "bold",
                 letterSpacing: "0.08em",

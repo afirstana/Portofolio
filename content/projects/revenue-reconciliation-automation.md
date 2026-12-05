@@ -59,7 +59,7 @@ evidence:
   - slot: "03"
     kind: "diagram"
     title: "Reconciliation & Validation Flow"
-    description: "System diagram illustrating end-to-end data ingestion, composite key matching, anomaly categorization, and audit reporting."
+    description: "System diagram illustrating data ingestion, composite key matching, anomaly categorization, and audit reporting."
     alt: "Architecture flow diagram of the revenue reconciliation pipeline."
     image: ""
 ---
@@ -103,10 +103,10 @@ The engine parses and categorizes every transaction into one of four definitive 
 
 > [!TIP]
 > **Audit Routing Protocol**: Ingested transactions from *Faktur Asli* and *Faktur Terproses* pass through vectorized string sanitization and a composite 4-key matching algorithm before triage into one of four definitive tiers:
-> - 🟢 **Tier 1 (100% Cleared)**: Exact match ($\Delta = 0$). Auto-cleared for ledger journalization.
-> - 🟡 **Tier 2 (Tax & Rounding Diff)**: Value mismatch. Generates targeted credit/tax adjustment notes.
-> - 🔵 **Tier 3 (Missing in ERP)**: Unrecorded invoice. Dispatched to immediate accounting entry queue.
-> - 🔴 **Tier 4 (Double Processed)**: Dual-posted voucher. Immediate reversal alert to stop payment leakage.
+> - **Tier 1 (100% Cleared)**: Exact match ($\Delta = 0$). Auto-cleared for ledger journalization.
+> - **Tier 2 (Tax & Rounding Diff)**: Value mismatch. Generates targeted credit/tax adjustment notes.
+> - **Tier 3 (Missing in ERP)**: Unrecorded invoice. Dispatched to immediate accounting entry queue.
+> - **Tier 4 (Double Processed)**: Dual-posted voucher. Immediate reversal alert to stop payment leakage.
 
 | Tier Classification | Detection Logic & Mathematical Criteria | Operational Action & Audit Routing |
 | :--- | :--- | :--- |

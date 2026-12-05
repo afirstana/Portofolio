@@ -26,11 +26,11 @@ export const dynamicParams = false;
 
 export const metadata: Metadata = {
   title: "Banking Anti-Fraud Detection & Transaction Surveillance — Abimael.Data",
-  description: "A production-grade financial crime surveillance architecture featuring 6 separated specialized dashboards evaluating 2,512 transactions across 495 accounts, powered by an 8-point SQL rule-based anomaly engine.",
+  description: "A financial crime surveillance architecture featuring 6 separated specialized dashboards evaluating 2,512 transactions across 495 accounts, powered by an 8-point SQL rule-based anomaly engine.",
   alternates: { canonical: `/projects/${slug}/` },
   openGraph: {
     title: "Banking Anti-Fraud Detection & Transaction Surveillance — Abimael.Data",
-    description: "A production-grade financial crime surveillance architecture featuring 6 separated specialized dashboards evaluating 2,512 transactions across 495 accounts.",
+    description: "A financial crime surveillance architecture featuring 6 separated specialized dashboards evaluating 2,512 transactions across 495 accounts.",
     url: `/projects/${slug}/`,
     siteName: siteConfig.name,
     type: "article",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Banking Anti-Fraud Detection & Transaction Surveillance — Abimael.Data",
-    description: "A production-grade financial crime surveillance architecture featuring 6 separated specialized dashboards evaluating 2,512 transactions across 495 accounts.",
+    description: "A financial crime surveillance architecture featuring 6 separated specialized dashboards evaluating 2,512 transactions across 495 accounts.",
   },
 };
 
@@ -81,7 +81,6 @@ export default function BankingAntiFraudProjectPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 14 }}>🌐</span>
             <span style={{ fontSize: 13, color: "var(--ink)" }}>
               Want to explore coordinated money mule syndicates &amp; shared device clusters in 3D?
             </span>
@@ -173,7 +172,7 @@ export default function BankingAntiFraudProjectPage() {
 
             {/* 07. Operational Context & Problem Overview */}
             <section id="overview" className="case-stage payment-overview-stage">
-              <p className="mono case-label">07. Operational Context &amp; Stream Defense Paradigm</p>
+              <p className="mono case-label">07. Operational Context &amp; Stream Defense Architecture</p>
               <div className="payment-executive-grid">
                 <div className="exec-card">
                   <span className="mono">Problem</span>

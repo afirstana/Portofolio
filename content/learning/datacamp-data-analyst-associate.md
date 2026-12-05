@@ -54,12 +54,12 @@ thesis: "Achieved verified industry-standard Data Analyst Associate certificatio
 
 The **DataCamp Data Analyst Associate (DAA)** is a rigorous, industry-recognized professional credential that assesses practical data analysis, SQL database manipulation, statistical data validation, and business decision communication.
 
-### 📊 Examination Performance Scorecard
+### Examination Performance Scorecard
 
 | Assessment Stage | Exam Code | Completion Status | Performance / Score | Validation Outcome |
 | :--- | :---: | :---: | :---: | :--- |
-| **Stage 1: Timed Exam** | `DA101` | 🟢 **COMPLETED (PASSED)** | **174 / 86** | Exceeded pass threshold by **> 202%** |
-| **Stage 2: Practical Exam** | `DA501P` | 🟢 **COMPLETED (PASSED)** | **4 / 4 Tasks** | 100% schema match (**15/15 columns validated**) |
+| **Stage 1: Timed Exam** | `DA101` | **COMPLETED (PASSED)** | **174 / 86** | Exceeded pass threshold by **> 202%** |
+| **Stage 2: Practical Exam** | `DA501P` | **COMPLETED (PASSED)** | **4 / 4 Tasks** | 100% schema match (**15/15 columns validated**) |
 
 ---
 
@@ -69,7 +69,7 @@ The **DataCamp Data Analyst Associate (DAA)** is a rigorous, industry-recognized
 | :--- | :--- | :--- |
 | **01. Timed SQL Exam** | Relational Querying | Multi-table `JOIN`, `WINDOW` functions (`ROW_NUMBER`, `DENSE_RANK`), Common Table Expressions (`CTE`), and conditional aggregations (`CASE WHEN`). |
 | **02. EDA & Statistics** | Statistical Diagnostics | Data distribution evaluation, outlier detection (`IQR`), normality diagnostics, and hypothesis testing. |
-| **03. Practical Business Exam** | Capstone Case Delivery | End-to-end dataset cleansing, metric formulation, customer segmentation, and commercial recommendations on the FoodYum business case. |
+| **03. Practical Business Exam** | Capstone Case Delivery | Complete dataset cleansing, metric formulation, customer segmentation, and commercial recommendations on the FoodYum business case. |
 | **04. Executive Communication** | Decision Framing | Clear chart visual hierarchy, bottom-line-up-front (BLUF) executive synthesis, and reproducible SQL scripts. |
 
 ---

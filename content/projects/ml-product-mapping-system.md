@@ -31,7 +31,7 @@ system:
   - label: "04. Active Human-in-the-Loop"
     value: "Online Active Learner (SGD log_loss) updates ensemble weights in <1ms from operator feedback"
 lessons:
-  - "Multi-model ensembles provide significantly greater robustness against extreme technical phrasing variations than any single NLP model."
+  - "Multi-model ensembles provide higher resilience against extreme technical phrasing variations than any single NLP model."
   - "Strict confidence tiering (Auto-Approve vs Human Review Queue) is critical for enterprise operational trust and zero-downtime adoption."
   - "Online incremental learning ensures continuous model improvement without requiring heavy, disruptive batch retraining pipelines."
 preview:
@@ -48,7 +48,7 @@ evidence:
   - slot: "01"
     kind: "diagram"
     title: "5-Model Hybrid Ensemble Architecture"
-    description: "Hierarchical 2-stage retrieval (Bi-Encoder Dense Search ➡️ Cross-Encoder Re-Ranker) augmented with XGBoost, Random Forest, and Online Active Learner."
+    description: "Hierarchical 2-stage retrieval (Bi-Encoder Dense Search -> Cross-Encoder Re-Ranker) augmented with XGBoost, Random Forest, and Online Active Learner."
     alt: "Diagram of the 5-model hybrid ensemble ML product mapping architecture."
     image: ""
   - slot: "02"

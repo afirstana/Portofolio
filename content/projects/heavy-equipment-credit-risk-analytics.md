@@ -1,9 +1,9 @@
 ---
 title: "Heavy Equipment Credit Risk & Commercial Scorecard Engine"
 slug: "heavy-equipment-credit-risk-analytics"
-one_liner: "A production-grade credit underwriting and Basel II risk scoring engine evaluating 150,000 corporate debtors with 5C financial ratio appraisal, macro commodity stress testing, and secondary asset liquidation economics."
+one_liner: "A commercial credit underwriting and Basel II risk scoring engine evaluating 150,000 corporate debtors with 5C financial ratio appraisal, macro commodity stress testing, and secondary asset liquidation economics."
 problem: "Commercial heavy equipment financiers face severe NPL shocks during commodity downturns due to manual credit committee bottlenecks, blind spot debt ratios on stated income, and lack of real-time asset depreciation tracking."
-approach: "Engineered an end-to-end 5C underwriting and machine learning scorecard pipeline combining anomaly-hardened Gradient Boosting (AUC 0.8688) with Basel II point scaling, IFRS 9 Expected Loss calculation, and ESDM HBA commodity price shock sensitivity overlays."
+approach: "Built a 5C underwriting and machine learning scorecard pipeline combining anomaly-hardened Gradient Boosting (AUC 0.8688) with Basel II point scaling, IFRS 9 Expected Loss calculation, and ESDM HBA commodity price shock sensitivity overlays."
 impact: "Compressed underwriting turnaround from 5 business days to under 15 minutes, identified an 8.3x delinquency risk multiplier on error-coded bureau records, and protected portfolio provisions via automated 36-month CCR tracking."
 category: "Applied Data Science"
 tools:
@@ -43,7 +43,7 @@ preview:
       value: "56.13%"
     - label: "Gini Coefficient"
       value: "0.7377"
-  takeaway: "End-to-end 5C credit appraisal and Basel II scoring engine evaluating 150k debtor records with macro commodity sensitivity and IFRS 9 Expected Loss modeling."
+  takeaway: "5C credit appraisal and Basel II scoring engine evaluating 150k debtor records with macro commodity sensitivity and IFRS 9 Expected Loss modeling."
 evidence:
   - slot: "01"
     kind: "dashboard"
@@ -123,7 +123,7 @@ In volatile emerging-market resource economies, financiers face three systemic f
 
 ## 02. Dataset Integrity & Anomaly Guard (GiveMeSomeCredit 150k Cohort)
 
-The underwriting pipeline operates on the complete **150,000 borrower records** from GiveMeSomeCredit, evaluating binary default risk (`SeriousDlqin2yrs` = 90+ days past due or charge-off within 24 months). Exploratory audits revealed two severe data anomalies requiring robust feature guards:
+The underwriting pipeline operates on the complete **150,000 borrower records** from GiveMeSomeCredit, evaluating binary default risk (`SeriousDlqin2yrs` = 90+ days past due or charge-off within 24 months). Exploratory audits revealed two severe data anomalies requiring strict feature guards:
 
 ### The 96/98 Delinquency Error Code Cohort
 A subset of **269 borrowers** exhibited extreme delinquency counts of $96$ or $98$ across all past-due columns (`NumberOfTime30-59DaysPastDueNotWorse`, `NumberOfTime60-89DaysPastDueNotWorse`, `NumberOfTimes90DaysLate`). Rather than legitimate incident counts, these represent credit bureau processing exception codes. 
@@ -176,7 +176,7 @@ $$\text{Market Value}_t = \text{Invoice}_0 \times (1 - 0.15)^{\frac{t}{12}}$$
 | :--- | ---: | ---: | :---: | :--- |
 | **Day 0 (Origination)** | \$100,000 | \$80,000 | 125.0% | 20% Down Payment Equity Buffer |
 | **Month 6 (0.5 Years)** | \$92,195 | \$66,667 | 138.3% | Substantial Equity Expansion |
-| **Month 12 (1.0 Year)** | \$85,000 | \$53,333 | 159.4% | Robust Foreclosure Security |
+| **Month 12 (1.0 Year)** | \$85,000 | \$53,333 | 159.4% | Full Collateral Coverage |
 | **Month 24 (2.0 Years)** | \$72,250 | \$26,667 | 270.9% | Minimal Lender Exposure |
 | **Month 36 (Maturity)** | \$61,412 | \$0 | Fully Amortized | Option to Purchase / Title Transfer |
 

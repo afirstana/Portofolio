@@ -4,7 +4,7 @@ slug: "certificate-generator-desktop-app"
 one_liner: "A zero-install standalone Python desktop application (CustomTkinter + ReportLab + Pillow) automating batch 300-DPI certificate generation from Excel rosters in under 25 seconds."
 problem: "Manual one-by-one certificate preparation in graphic design software (Canva/Photoshop) took over 4 hours per 500 participants, creating extreme operational bottlenecks and recurring typographical errors during major conference deadlines."
 approach: "Engineered a portable standalone desktop application using Python, CustomTkinter, Pillow (PIL), and ReportLab; featuring visual placeholder coordinate mapping, automated Excel column schema parsing, dynamic TrueType font auto-centering, and multi-threaded 300-DPI PDF compilation."
-impact: "Cut certificate issuance turnaround by 99.8% (from 4 hours to 24.8 seconds for a 500-certificate batch), achieved 0% typographical alignment error, and delivered a zero-dependency .exe tool adopted seamlessly by non-technical coordinators."
+impact: "Cut certificate issuance turnaround by 99.8% (from 4 hours to 24.8 seconds for a 500-certificate batch), achieved 0% typographical alignment error, and delivered a zero-dependency .exe tool adopted cleanly by non-technical coordinators."
 category: "Automation"
 tools:
   - "Python"

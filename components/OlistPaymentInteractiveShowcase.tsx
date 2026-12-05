@@ -248,7 +248,7 @@ export function OlistPaymentInteractiveShowcase() {
             }}
           >
             <span style={{ color: "var(--ink)", fontSize: 13, lineHeight: 1.5 }}>
-              💳 <strong>Credit Cards drive 78.4% of total marketplace GMV</strong> (R$ 12.54M), while <strong>Boleto Bancário</strong> acts as the vital cash-based alternative (17.9% GMV). Hover over any pie slice to inspect live floating telemetry.
+              <strong>Credit Cards drive 78.4% of total marketplace GMV</strong> (R$ 12.54M), while <strong>Boleto Bancário</strong> acts as the vital cash-based alternative (17.9% GMV). Hover over any pie slice to inspect live floating telemetry.
             </span>
             <span className="mono" style={{ fontSize: 9.5, color: "var(--accent)", border: "1px solid var(--accent)", padding: "3px 8px", borderRadius: 2, whiteSpace: "nowrap" }}>
               N = 103,886 PAYMENTS (R$ 16.01M GMV)

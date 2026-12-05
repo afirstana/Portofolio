@@ -66,7 +66,7 @@ export function ExecutivePortfolioDashboard() {
             <strong>01. EXECUTIVE PORTFOLIO SURVEILLANCE CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
-            <span className="hud-local-tag">⚡ 100% LOCAL-FIRST IN-MEMORY</span>
+            <span className="hud-local-tag">100% LOCAL-FIRST IN-MEMORY</span>
             <span className="hud-live-tag">CROSS-FILTERING ACTIVE</span>
           </div>
         </div>
@@ -253,7 +253,7 @@ export function ExecutivePortfolioDashboard() {
           <div className="chart-legend-row mono">
             <span className="legend-item"><span className="legend-box total" /> Total Volume</span>
             <span className="legend-item"><span className="legend-box flagged" /> Flagged Incidents (Red Infill)</span>
-            <span className="legend-hint-text">💡 Click bar to filter</span>
+            <span className="legend-hint-text">Click bar to filter</span>
           </div>
         </div>
 
@@ -428,7 +428,7 @@ export function ExecutivePortfolioDashboard() {
           </div>
 
           <div className="merchant-panel-footer mono">
-            <span>📍 Dedicated spatial dispersion available in <strong>Console 02: Geographic Intelligence</strong>.</span>
+            <span>Dedicated spatial dispersion available in <strong>Console 02: Geographic Intelligence</strong>.</span>
           </div>
         </div>
       </div>

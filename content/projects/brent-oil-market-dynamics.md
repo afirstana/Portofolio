@@ -3,7 +3,7 @@ title: "Brent Crude Oil Market Dynamics & Geopolitical Econometrics"
 slug: "brent-oil-market-dynamics"
 one_liner: "A 35.5-year macroeconomic and econometric investigation of 9,011 daily trading records (1987–2022) modeling extreme price shocks ($9.10 to $143.95), fat-tail volatility clustering, and 7 geopolitical crisis regimes."
 problem: "Crude oil is the world's most volatile macroeconomic commodity, where naive linear forecasting fails due to extreme fat-tail risk (kurtosis = 45.43), sudden geopolitical shocks, and non-stationary regime shifts across decades."
-approach: "Engineered a robust multi-format chronological ingestion pipeline across 9,011 trading observations; modeled volatility clustering, Value-at-Risk (VaR 95/99), moving average trend crossovers (MA-30/90/365), and quantitative shock impact across 7 major geopolitical crises."
+approach: "Engineered a deterministic multi-format chronological ingestion pipeline across 9,011 trading observations; modeled volatility clustering, Value-at-Risk (VaR 95/99), moving average trend crossovers (MA-30/90/365), and quantitative shock impact across 7 major geopolitical crises."
 impact: "Decoded 35.5 years of global energy pricing across 4 structural macro regimes, demonstrated that daily price returns exhibit extreme non-normal fat tails (kurtosis 45.43 vs Gaussian 3.0), and delivered an executive commodity intelligence dashboard architecture."
 category: "Analytics"
 tools:
@@ -77,7 +77,7 @@ Spanning May 20, 1987 through November 14, 2022, Brent Crude Oil serves as the i
 
 | Benchmark Dimension | Metric Value | Baseline Reference / Range | Econometric Significance |
 | :--- | :---: | :---: | :--- |
-| **Total Trading Observations** | **9,011 Days** | 35.5 Continuous Years | Comprehensive multi-decade macroeconomic sample |
+| **Total Trading Observations** | **9,011 Days** | 35.5 Continuous Years | Multi-decade macroeconomic sample |
 | **All-Time Historical Range** | **\$9.10 ➔ \$143.95** | 15.8x Dynamic Price Spread | Extreme non-stationary commodity price regime shifts |
 | **35.5-Year Long-Term Mean** | **\$48.42 / bbl** | Median: \$38.57 / bbl | Right-skewed by 2008 supercycle & 2022 energy shocks |
 | **Daily Volatility ($\sigma$)** | **2.525%** | Annualized: ~40.1% | 2.5x higher volatility than major equity benchmarks |
@@ -101,7 +101,7 @@ The dataset aggregates records across two historical collection eras, producing 
 import pandas as pd
 
 def parse_brent_date(date_str: str) -> pd.Timestamp:
-    """Robust dual-format date parser for legacy 2-digit and modern 4-digit timestamps."""
+    """Deterministic dual-format date parser for legacy 2-digit and modern 4-digit timestamps."""
     formats = ('%d-%b-%y', '%b %d, %Y')
     for fmt in formats:
         try:

@@ -48,8 +48,8 @@ modules:
     url: "https://s.komdigi.go.id/associate-data-scientist"
     status: "Completed"
     level: "Comprehensive"
-    summary: "Web scraping ethical standards, structured data annotation, and comprehensive BNSP test simulations."
-thesis: "Completed the 12-unit national SKKNI curriculum for Associate Data Scientist (Ilmuwan Data Muda) under Komdigi Digital Talent Scholarship, validating end-to-end Python data collection, cleansing, exploratory analysis, and supervised machine learning."
+    summary: "Web scraping ethical standards, structured data annotation, and complete BNSP test simulations."
+thesis: "Completed the 12-unit national SKKNI curriculum for Associate Data Scientist (Ilmuwan Data Muda) under Komdigi Digital Talent Scholarship, validating Python data collection, cleansing, exploratory analysis, and supervised machine learning."
 ---
 
 > [!NOTE]
@@ -82,7 +82,7 @@ It provides rigorous standardization for data practitioners in data manipulation
 
 ---
 
-## 03. End-to-End Architectural Pipeline
+## 03. Analytical Pipeline Architecture
 
 ```mermaid
 flowchart LR

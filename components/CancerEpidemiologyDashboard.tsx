@@ -187,7 +187,7 @@ export function CancerEpidemiologyDashboard() {
               <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
                 <input
                   type="text"
-                  placeholder="🔍 Search country or code (e.g. USA, Germany, Japan)..."
+                  placeholder="Search country or code (e.g. USA, Germany, Japan)..."
                   value={survivalSearch}
                   onChange={(e) => setSurvivalSearch(e.target.value)}
                   style={{
@@ -375,7 +375,7 @@ export function CancerEpidemiologyDashboard() {
                 </>
               ) : (
                 <p className="mono" style={{ margin: 0, fontSize: "10px", color: "var(--dim)" }}>
-                  👉 Hover over any table cell to inspect detailed national survival telemetry, global benchmark delta, and clinical tier.
+                  Hover over any table cell to inspect detailed national survival telemetry, global benchmark delta, and clinical tier.
                 </p>
               )}
             </div>
@@ -391,7 +391,7 @@ export function CancerEpidemiologyDashboard() {
               <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
                 <input
                   type="text"
-                  placeholder="🔍 Search 204 countries..."
+                  placeholder="Search 204 countries..."
                   value={countrySearch}
                   onChange={(e) => setCountrySearch(e.target.value)}
                   style={{
@@ -577,7 +577,7 @@ export function CancerEpidemiologyDashboard() {
                 </div>
               ) : (
                 <span className="mono" style={{ fontSize: "10px", color: "var(--dim)" }}>
-                  💡 Red highlights denote the Eastern European epidemiological cluster (Hungary, Serbia, Slovakia, Montenegro) driven by high tobacco and alcohol etiology.
+                  Red highlights denote the Eastern European epidemiological cluster (Hungary, Serbia, Slovakia, Montenegro) driven by high tobacco and alcohol etiology.
                 </span>
               )}
             </div>

@@ -42,7 +42,7 @@ modules:
     url: "https://digitalent.komdigi.go.id"
     status: "Completed (Score: 100.00/100.00 — PERFECT)"
     level: "Capstone Exam"
-    summary: "Comprehensive theoretical and practical examination covering full SKKNI 299/2020 data science standards."
+    summary: "Full theoretical and practical examination covering full SKKNI 299/2020 data science standards."
 thesis: "Achieved a perfect 100.00/100.00 score in the national final assessment for Data Scientist (SKKNI 299/2020), mastering CRISP-DM business framing, technical KPI charters, model benchmarking, and validation diagnostics."
 ---
 
@@ -59,11 +59,11 @@ thesis: "Achieved a perfect 100.00/100.00 score in the national final assessment
 
 | Unit Kompetensi / Assessment | SKKNI Unit Code | Score Achieved | Status |
 | :--- | :---: | :---: | :---: |
-| **UK 1: Menentukan Objektif Bisnis (CRISP-DM)** | `J.62DSI00.001.1` | **100.00 / 100.00** | 🟢 **Passed (Perfect)** |
-| **UK 2: Menentukan Tujuan Teknis Data Science** | `J.62DSI00.002.1` | **100.00 / 100.00** | 🟢 **Passed (Perfect)** |
-| **UK 3: Membangun Skenario Model** | `J.62DSI00.003.1` | **100.00 / 100.00** | 🟢 **Passed (Perfect)** |
-| **UK 4: Melakukan Proses Review Pemodelan** | `J.62DSI00.004.1` | **90.00 / 100.00** | 🟢 **Passed** |
-| **FINAL ASSESSMENT DATA SCIENTIST** | `SKKNI 299/2020` | **100.00 / 100.00** | 🟢 **PERFECT SCORE** |
+| **UK 1: Menentukan Objektif Bisnis (CRISP-DM)** | `J.62DSI00.001.1` | **100.00 / 100.00** | **Passed (Perfect)** |
+| **UK 2: Menentukan Tujuan Teknis Data Science** | `J.62DSI00.002.1` | **100.00 / 100.00** | **Passed (Perfect)** |
+| **UK 3: Membangun Skenario Model** | `J.62DSI00.003.1` | **100.00 / 100.00** | **Passed (Perfect)** |
+| **UK 4: Melakukan Proses Review Pemodelan** | `J.62DSI00.004.1` | **90.00 / 100.00** | **Passed** |
+| **FINAL ASSESSMENT DATA SCIENTIST** | `SKKNI 299/2020` | **100.00 / 100.00** | **PERFECT SCORE** |
 
 ---
 

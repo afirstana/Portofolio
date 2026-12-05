@@ -13,12 +13,12 @@ const slug = "enterprise-data-mesh-governance-engine";
 export const dynamicParams = false;
 
 export const metadata: Metadata = {
-  title: "Enterprise Data Mesh Architecture & Federated Governance Masterclass Handbook — Abimael.Data",
+  title: "Enterprise Data Mesh Architecture & Federated Governance Guide — Abimael.Data",
   description:
-    "Modul masterclass visual dan simulator interaktif Data Architect: Data Mesh, Data as a Product, kontrak data ODCS, kepatuhan UU PDP No. 27/2022, dan persiapan wawancara Data Architect.",
+    "Panduan belajar visual dan simulator interaktif Data Architect: Data Mesh, Data as a Product, kontrak data ODCS, kepatuhan UU PDP No. 27/2022, dan persiapan wawancara Data Architect.",
   alternates: { canonical: `/projects/${slug}/` },
   openGraph: {
-    title: "Enterprise Data Mesh Architecture & Federated Governance Masterclass Handbook — Abimael.Data",
+    title: "Enterprise Data Mesh Architecture & Federated Governance Guide — Abimael.Data",
     description:
       "Panduan belajar dan simulator interaktif Data Architect: memecah data monolith ke 5 domain otonom dengan kontrak ODCS, simulasi insiden krisis arsitek, grafik visual, dan kepatuhan UU PDP.",
     url: `/projects/${slug}/`,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Enterprise Data Mesh Architecture Masterclass & Simulator — Abimael.Data",
+    title: "Enterprise Data Mesh Architecture Guide & Simulator — Abimael.Data",
     description:
       "Panduan belajar arsitektur Data Mesh terdesentralisasi dengan simulator Data Architect dan persiapan interview.",
   },
@@ -96,7 +96,7 @@ export default function EnterpriseDataMeshMasterclassPage() {
         {/* ================================================================= */}
         {/* UNIFIED INTERACTIVE MASTERCLASS & DATA ARCHITECT SIMULATOR        */}
         {/* ================================================================= */}
-        <section aria-label="Data Architect Interactive Learning Masterclass" style={{ marginBottom: "40px" }}>
+        <section aria-label="Data Architect Interactive Learning Lab" style={{ marginBottom: "40px" }}>
           <DataArchitectMasterclass />
         </section>
 
@@ -128,7 +128,7 @@ export default function EnterpriseDataMeshMasterclassPage() {
               userSelect: "none",
             }}
           >
-            <span>📖 Buka Naskah &amp; Spesifikasi Arsitektur Lengkap (SQL DDL, ODCS YAML &amp; ADR 001–008)</span>
+            <span>Buka Naskah &amp; Spesifikasi Arsitektur Lengkap (SQL DDL, ODCS YAML &amp; ADR 001–008)</span>
             <span style={{ fontSize: "11px", color: "var(--accent, #60a5fa)" }}>Klik untuk Membaca Selengkapnya ▾</span>
           </summary>
 

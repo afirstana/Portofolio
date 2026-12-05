@@ -4,7 +4,7 @@ slug: "flight-delay-2024-3d-airspace-network"
 one_liner: "An interactive 3D WebGL airspace topology mapping 7.08 million commercial flights across the top 30 mega hubs and 50 strategic corridors with taxi elevation pillars and real-time turnaround ripple flow."
 problem: "National air traffic bottlenecks and cascading late-aircraft delays are inherently spatial and dynamic, yet legacy aviation analytics rely on static 2D planar tables that fail to expose altitude queuing friction, great-circle geometric congestion, and multi-hub ripple propagation across continental airspace."
 approach: "Engineered a high-performance Three.js WebGL 3D Airspace Topology rendering 30 mega hubs with vertical taxi-out queuing elevation pillars, 50 great-circle parabolic flight corridors, and real-time animated flow particles, paired with rigorous geodesic Haversine mathematics and client-side GPU lifecycle management."
-impact: "Delivered a zero-latency interactive 3D visualization isolating critical surface bottlenecks at Chicago O'Hare (23.79m taxi) and LaGuardia (23.46m taxi), visualizing 50 high-density flight corridors, and demonstrating how 40.4% of national delay propagates downstream across high-density inter-hub rotations with 60 FPS GPU performance."
+impact: "Delivered an interactive client-side 3D visualization isolating critical surface bottlenecks at Chicago O'Hare (23.79m taxi) and LaGuardia (23.46m taxi), visualizing 50 high-density flight corridors, and demonstrating how 40.4% of national delay propagates downstream across high-density inter-hub rotations with 60 FPS GPU performance."
 category: "Data Systems & Aviation Analytics"
 tools:
   - "Three.js & WebGL"
@@ -243,7 +243,7 @@ particleGeo.attributes.color.needsUpdate = true;
 
 ## 06. Technical Architecture & Pre-Aggregated 3D Payload {#methodology}
 
-The Part 2 architecture pairs a zero-latency client-side WebGL engine with pre-aggregated spatial coordinates synthesized from the Bureau of Transportation Statistics database:
+The Part 2 architecture pairs a client-side WebGL engine with pre-aggregated spatial coordinates synthesized from the Bureau of Transportation Statistics database:
 
 ```diagram
 WebGL 3D Airspace Engine Architecture | High-Throughput Zero-Overhead Spatial Pipeline

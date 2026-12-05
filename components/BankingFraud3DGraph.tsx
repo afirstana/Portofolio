@@ -483,7 +483,7 @@ export function BankingFraud3DGraph() {
                 border: `1px solid ${selectedSyndicateId === synId ? "#00f0ff" : "var(--line)"}`
               }}
             >
-              {synId === "all" ? "🌌 ALL ENTITIES" : synId === "alpha" ? "🔴 RING ALPHA" : synId === "beta" ? "🟣 RING BETA" : "🟡 RING GAMMA"}
+              {synId === "all" ? "ALL ENTITIES" : synId === "alpha" ? "RING ALPHA" : synId === "beta" ? "RING BETA" : "RING GAMMA"}
             </button>
           ))}
         </div>

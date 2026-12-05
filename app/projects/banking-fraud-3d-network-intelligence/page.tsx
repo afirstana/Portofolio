@@ -70,7 +70,6 @@ export default function BankingFraud3DProjectPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 14 }}>🏛️</span>
             <span style={{ fontSize: 13, color: "var(--ink)" }}>
               Part 2 of the <strong>Banking Anti-Fraud Surveillance Triad</strong>:
             </span>

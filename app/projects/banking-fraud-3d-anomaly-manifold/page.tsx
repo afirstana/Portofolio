@@ -70,7 +70,6 @@ export default function BankingFraud3DAnomalyPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 14 }}>⚡</span>
             <span style={{ fontSize: 13, color: "var(--ink)" }}>
               Part 3 of the <strong>Banking Anti-Fraud Surveillance Triad</strong>:
             </span>
@@ -89,7 +88,7 @@ export default function BankingFraud3DAnomalyPage() {
                 textDecoration: "none",
               }}
             >
-              <span>🏛️ PART 1: 2D SQL SUITE</span>
+              <span>PART 1: 2D SQL SUITE</span>
               <span>↗</span>
             </Link>
             <Link
@@ -105,7 +104,7 @@ export default function BankingFraud3DAnomalyPage() {
                 textDecoration: "none",
               }}
             >
-              <span>🕸️ PART 2: 3D GRAPH STUDIO</span>
+              <span>PART 2: 3D GRAPH STUDIO</span>
               <span>↗</span>
             </Link>
           </div>

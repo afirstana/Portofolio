@@ -32,7 +32,7 @@ modules:
     url: "https://www.dicoding.com/academies/86"
     status: "Fast-Track"
     level: "Foundational"
-    summary: "Advanced Python scripting, data structures, functional paradigms, and modular pipeline design for production analytics."
+    summary: "Advanced Python scripting, data structures, functional programming, and modular pipeline design for production analytics."
   - name: "Belajar Machine Learning untuk Pemula"
     url: "https://www.dicoding.com/academies/184"
     status: "Active (1/100)"
@@ -51,7 +51,7 @@ The program bridges empirical statistical analysis with enterprise cloud computi
 
 ## 02. Architectural Transformation
 
-| Dimension | Local Prototyping Paradigm | Enterprise Cloud AI Standard |
+| Dimension | Local Prototyping | Enterprise Cloud AI Standard |
 | :--- | :--- | :--- |
 | **Ingestion** | Static local CSV / database dumps | Event-driven Amazon S3 data streams |
 | **Data Processing** | Ad-hoc in-memory scripts | Modular Python packages with static typing |

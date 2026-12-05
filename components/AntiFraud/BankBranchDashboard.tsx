@@ -67,7 +67,7 @@ export function BankBranchDashboard() {
             <strong>03. BANK BRANCH OPERATIONS &amp; TELLER SURVEILLANCE CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
-            <span className="hud-local-tag">⚡ 100% LOCAL-FIRST</span>
+            <span className="hud-local-tag">100% LOCAL-FIRST</span>
             <span className="hud-live-tag">IN-PERSON COUNTER OPERATIONS</span>
           </div>
         </div>
@@ -98,7 +98,7 @@ export function BankBranchDashboard() {
                 className={`pill-btn ${isFlaggedOnly ? "active" : ""}`}
                 onClick={() => setIsFlaggedOnly(!isFlaggedOnly)}
               >
-                {isFlaggedOnly ? "⚠️ Showing Flagged Only" : "Show All Branch Txns"}
+                {isFlaggedOnly ? "Showing Flagged Only" : "Show All Branch Txns"}
               </button>
             </div>
 

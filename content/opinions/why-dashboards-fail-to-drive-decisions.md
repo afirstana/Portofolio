@@ -47,7 +47,7 @@ Decision-First Flow:
 
 ## The Three Antidotes: Designing Decision Systems
 
-To transition from building passive visualizers to high-leverage decision systems, analytics teams should enforce three non-negotiable architectural rules:
+To transition from building passive visualizers to actionable decision systems, analytics teams should enforce three non-negotiable architectural rules:
 
 ### 1. The Single Action Rule
 Before writing a single SQL CTE or designing a wireframe, answer one question: *If this metric moves beyond $\pm X\%$, what concrete physical or algorithmic action is taken, and by whom?*

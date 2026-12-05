@@ -189,7 +189,7 @@ export function DrillDownInvestigationView({
             onClick={handleDownloadCsv}
             title="Export matching records to CSV"
           >
-            📥 Export CSV ({sortedTransactions.length})
+            Export CSV ({sortedTransactions.length})
           </button>
         </div>
       </div>
@@ -320,7 +320,7 @@ export function DrillDownInvestigationView({
                 className="context-btn confirm-btn"
                 onClick={() => handleCaseAction("CONFIRMED_FRAUD_ESCALATED")}
               >
-                🚨 Confirm Fraud
+                Confirm Fraud
               </button>
               <button
                 type="button"

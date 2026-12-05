@@ -13,7 +13,7 @@ tools:
   - "Epidemiological Econometrics"
   - "GBD & CONCORD-3"
 problem: "Global cancer mortality counts expanded by +75.3% between 1990 and 2019, leading to misinterpretations of healthcare efficacy. However, evaluating true oncology progress requires decomposing raw fatality surges from demographic population aging and age-standardized biological risk declines across 204 sovereign nations."
-approach: "Ingested 26 heterogeneous Our World in Data CSV registries totaling 281,440 panel records. Built an end-to-end Python pipeline (scripts/process_cancer_data.py) to harmonize entities, normalize age-standardized rates (ASDR), cross-tabulate 29 malignancy sites, and model 5-year clinical survival across 59 sovereign nations."
+approach: "Ingested 26 heterogeneous Our World in Data CSV registries totaling 281,440 panel records. Built a reproducible Python pipeline (scripts/process_cancer_data.py) to harmonize entities, normalize age-standardized rates (ASDR), cross-tabulate 29 malignancy sites, and model 5-year clinical survival across 59 sovereign nations."
 impact: "Demonstrated that global age-standardized cancer mortality fell by -15.22% (147.93 to 125.41 per 100k) despite absolute deaths surging from 5.52M to 9.67M. Identified Eastern Europe as the highest-burden mortality belt (Hungary #1 at 208.5/100k), modeled logarithmic GDP elasticity across 186 nations, and benchmarked 5-year survival disparities."
 system:
   - label: "01. Multi-Source Registries"

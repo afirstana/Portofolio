@@ -11,7 +11,7 @@ tags:
   - "Python"
   - "Developer Tools"
 coverImage: "/images/opinions/pragmatic-engineering-simple-tools-vs-bloated-stacks.jpg"
-thesis: "The highest-leverage engineering solutions in operational environments are rarely the most complex; they are lightweight, deterministic tools that eliminate cognitive overhead and resist enterprise software rot."
+thesis: "The most effective engineering solutions in operational environments are rarely the most complex; they are lightweight, deterministic tools that eliminate cognitive overhead and resist enterprise software rot."
 ---
 
 ## The Modern Complexity Addiction
@@ -50,7 +50,7 @@ Pragmatic Pattern:
 ### 2. Standalone Deployment Over Environment Entanglement
 The best desktop and operational automation tools are **zero-install artifacts**. 
 
-Packaging robust scripts into self-contained binaries (via tools like PyInstaller or standalone Go binaries) removes Python version mismatches, missing pip dependencies, and administrative permission roadblocks for non-technical teammates.
+Packaging standalone scripts into self-contained binaries (via tools like PyInstaller or standalone Go binaries) removes Python version mismatches, missing pip dependencies, and administrative permission roadblocks for non-technical teammates.
 
 ### 3. Build for the Concrete Edge Case, Not the Abstract Future
 Avoid abstracting for imaginary scale that may never arrive. When you solve the specific operational bottleneck in front of you with clean, modular functions, refactoring for scale later is straightforward.

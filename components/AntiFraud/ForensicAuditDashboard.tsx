@@ -17,7 +17,7 @@ export function ForensicAuditDashboard() {
             <strong>05. FORENSIC TRANSACTION AUDIT &amp; DRILL-DOWN CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
-            <span className="hud-local-tag">⚡ 100% LOCAL-FIRST</span>
+            <span className="hud-local-tag">100% LOCAL-FIRST</span>
             <span className="hud-live-tag">12-COLUMN AUDIT TABLE • CONTEXT HISTORIES</span>
           </div>
         </div>

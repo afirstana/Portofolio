@@ -93,7 +93,7 @@ export function OpinionParadoxInteractive() {
               fontWeight: activeView === "divergence" ? "bold" : "normal",
             }}
           >
-            📈 30-Year Paradox Curve
+            30-Year Paradox Curve
           </button>
           <button
             onClick={() => setActiveView("clusters")}
@@ -109,7 +109,7 @@ export function OpinionParadoxInteractive() {
               fontWeight: activeView === "clusters" ? "bold" : "normal",
             }}
           >
-            🌍 Regional Disparity Clusters
+            Regional Disparity Clusters
           </button>
         </div>
       </div>
@@ -232,7 +232,7 @@ export function OpinionParadoxInteractive() {
           {/* Key Analytical Takeaway */}
           <div style={{ padding: "10px 14px", background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "3px" }}>
             <p className="mono" style={{ margin: 0, fontSize: "10.5px", color: "var(--muted)", lineHeight: 1.5 }}>
-              💡 <strong>The Simpson's Paradox Diagnosis</strong>: While total cancer deaths climbed from <strong>5.52M to 9.67M</strong> due to global life expectancy gains doubling the senior population (328M ➔ 703M), the individual age-standardized mortality risk declined by <strong>-15.22%</strong> (147.9 ➔ 125.4 per 100k).
+              <strong>The Simpson's Paradox Diagnosis</strong>: While total cancer deaths climbed from <strong>5.52M to 9.67M</strong> due to global life expectancy gains doubling the senior population (328M ➔ 703M), the individual age-standardized mortality risk declined by <strong>-15.22%</strong> (147.9 ➔ 125.4 per 100k).
             </p>
           </div>
         </>
@@ -288,7 +288,7 @@ export function OpinionParadoxInteractive() {
 
           <div style={{ marginTop: "10px", padding: "8px 12px", background: "rgba(244, 63, 94, 0.06)", border: "1px solid rgba(244, 63, 94, 0.2)", borderRadius: "3px" }}>
             <span className="mono" style={{ fontSize: "10px", color: "#f43f5e" }}>
-              ⚠️ Eastern Europe (208.5/100k) suffers 2.5x higher mortality than East Asia (98.6/100k), reflecting tobacco exposure and screening gaps rather than genetic divergence.
+              Eastern Europe (208.5/100k) suffers 2.5x higher mortality than East Asia (98.6/100k), reflecting tobacco exposure and screening gaps rather than genetic divergence.
             </span>
           </div>
         </div>

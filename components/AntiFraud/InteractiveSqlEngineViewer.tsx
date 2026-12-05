@@ -55,22 +55,22 @@ enriched_transactions AS (
         t.PreviousTransactionDate,
         b.avg_historical_amount,
 
-        -- 🚩 Flag 01: High Amount Flag (>3x historical average)
+        -- Flag 01: High Amount Flag (>3x historical average)
         CASE WHEN t.TransactionAmount > 3.0 * b.avg_historical_amount THEN 1 ELSE 0 END AS flag_high_amount,
 
-        -- 🚩 Flag 02: Failed Login Attempts Flag (>=3)
+        -- Flag 02: Failed Login Attempts Flag (>=3)
         CASE WHEN t.LoginAttempts >= 3 THEN 1 ELSE 0 END AS flag_login_attempts,
 
-        -- 🚩 Flag 03: Odd Hour Flag (00:00 - 04:00 UTC)
+        -- Flag 03: Odd Hour Flag (00:00 - 04:00 UTC)
         CASE WHEN EXTRACT(HOUR FROM t.TransactionDate) BETWEEN 0 AND 4 THEN 1 ELSE 0 END AS flag_odd_hour,
 
-        -- 🚩 Flag 04: Rapid Succession Flag (<5 minutes difference)
+        -- Flag 04: Rapid Succession Flag (<5 minutes difference)
         CASE WHEN (t.TransactionDate - t.PreviousTransactionDate) < INTERVAL '5 minutes' THEN 1 ELSE 0 END AS flag_rapid_succession,
 
-        -- 🚩 Flag 05: Balance Drain Flag (>70% of available account balance)
+        -- Flag 05: Balance Drain Flag (>70% of available account balance)
         CASE WHEN t.AccountBalance > 0 AND t.TransactionAmount > 0.70 * t.AccountBalance THEN 1 ELSE 0 END AS flag_balance_drain,
 
-        -- 🚩 Flag 06: New Device / Location Pairing (First-time fingerprint)
+        -- Flag 06: New Device / Location Pairing (First-time fingerprint)
         CASE WHEN t.DeviceID IS NOT NULL AND t.Location IS NOT NULL THEN 1 ELSE 0 END AS flag_new_device_location
     FROM bank_transactions t
     JOIN account_historical_baselines b ON t.AccountID = b.AccountID
@@ -200,7 +200,7 @@ export function InteractiveSqlEngineViewer() {
     }
     const end = performance.now();
     const duration = (end - start).toFixed(2);
-    setRunBenchmarkNotice(`⚡ In-Memory Execution: 2,512 Rows processed in ${duration}ms (0 Syntax Errors)`);
+    setRunBenchmarkNotice(`In-Memory Execution: 2,512 Rows processed in ${duration}ms (0 Syntax Errors)`);
     setTimeout(() => setRunBenchmarkNotice(null), 4000);
   };
 
@@ -262,7 +262,7 @@ export function InteractiveSqlEngineViewer() {
             onClick={handleCopySql}
             title="Copy SQL code to clipboard"
           >
-            📋 Copy SQL
+            Copy SQL
           </button>
           <button
             type="button"
@@ -270,7 +270,7 @@ export function InteractiveSqlEngineViewer() {
             onClick={handleRunBenchmark}
             title="Execute query in local in-memory engine"
           >
-            ⚡ Run Query Benchmark
+            Run Query Benchmark
           </button>
           <button
             type="button"
@@ -278,7 +278,7 @@ export function InteractiveSqlEngineViewer() {
             onClick={() => setShowExecutionPlan(!showExecutionPlan)}
             title="Toggle CTE execution plan tree"
           >
-            🔍 {showExecutionPlan ? "Hide Execution Tree" : "Explain Plan"}
+            {showExecutionPlan ? "Hide Execution Tree" : "Explain Plan"}
           </button>
           <button
             type="button"
@@ -286,7 +286,7 @@ export function InteractiveSqlEngineViewer() {
             onClick={handleDownloadScript}
             title="Download full .sql script"
           >
-            📥 Download .SQL
+            Download .SQL
           </button>
         </div>
       </div>

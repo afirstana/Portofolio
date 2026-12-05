@@ -79,7 +79,7 @@ const REGIME_ERAS: RegimeEra[] = [
     startYear: 2010,
     endYear: 2019,
     catalysts: [
-      "US hydraulic fracturing & horizontal drilling boom unlocks Permian basin",
+      "US hydraulic fracturing & horizontal drilling boom expands Permian basin output",
       "OPEC market share defense war (2014–16) crashes Brent from $115 to $26",
       "Formation of OPEC+ alliance (Vienna 2016) to re-impose supply ceilings",
     ],

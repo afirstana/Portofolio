@@ -130,9 +130,9 @@ function formatInline(text: string): React.ReactNode[] {
   // Pre-process escaped currency symbols so they don't trigger math parsing
   const preprocessed = text.replace(/\\\\\$/g, "§BACKSLASH_DOLLAR§").replace(/\\\$/g, "§DOLLAR§");
 
-  // Split by inline code, bold, links, math
+  // Split by inline code, bold, italic, links, math
   const parts: React.ReactNode[] = [];
-  const regex = /(\*\*.*?\*\*|`.*?`|\$[^\$]+?\$|\[.*?\]\(.*?\)|\<br\s*\/?>)/g;
+  const regex = /(\*\*.*?\*\*|\*(?!\s)[^*]+?(?<!\s)\*|`.*?`|\$[^\$]+?\$|\[.*?\]\(.*?\)|\<br\s*\/?>)/g;
   let lastIdx = 0;
   let match: RegExpExecArray | null;
 
@@ -153,14 +153,21 @@ function formatInline(text: string): React.ReactNode[] {
           {formatInline(boldInner)}
         </strong>
       );
+    } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
+      const emInner = token.slice(1, -1);
+      parts.push(
+        <em key={match.index} style={{ fontStyle: "italic", color: "inherit" }}>
+          {formatInline(emInner)}
+        </em>
+      );
     } else if (token.startsWith("`") && token.endsWith("`")) {
       const codeText = token.slice(1, -1).replace(/§DOLLAR§/g, "$");
       const isPositiveDelta = codeText.startsWith("+") || codeText.includes("▲");
       const isNegativeDelta = (codeText.startsWith("-") && codeText.includes("%")) || codeText.includes("▼");
 
-      let badgeBg = "rgba(255, 255, 255, 0.05)";
+      let badgeBg = "var(--surface-secondary)";
       let badgeColor = "var(--ink)";
-      let badgeBorder = "rgba(255, 255, 255, 0.08)";
+      let badgeBorder = "var(--line)";
 
       if (isNegativeDelta) {
         badgeBg = "rgba(16, 185, 129, 0.12)";

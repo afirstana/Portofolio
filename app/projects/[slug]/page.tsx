@@ -15,12 +15,7 @@ import { CertificateInteractiveShowcase } from "@/components/CertificateInteract
 import { BrentOilInteractiveShowcase } from "@/components/BrentOilInteractiveShowcase";
 import { BrentOilRegimesShowcase } from "@/components/BrentOilRegimesShowcase";
 import { BrentOilRiskShowcase } from "@/components/BrentOilRiskShowcase";
-import { CancerEpidemiologyDashboard } from "@/components/CancerEpidemiologyDashboard";
-import { CancerTrendAsdrShowcase } from "@/components/CancerTrendAsdrShowcase";
-import { CancerSiteMixShowcase } from "@/components/CancerSiteMixShowcase";
-import { CancerGdpScatterShowcase } from "@/components/CancerGdpScatterShowcase";
-import { CancerTobaccoRiskShowcase } from "@/components/CancerTobaccoRiskShowcase";
-import { CancerTobaccoTableShowcase } from "@/components/CancerTobaccoTableShowcase";
+import { CancerDashboardSuite } from "@/components/CancerDashboardSuite";
 import { RevenueReconciliationShowcase } from "@/components/RevenueReconciliationShowcase";
 import { CreditAnalystStudio } from "@/components/CreditAnalystStudio";
 import { getAdjacentProjects, getProjectBySlug, getProjects, getRelatedProjects } from "@/lib/content";
@@ -79,12 +74,6 @@ export default async function ProjectPage({ params }: RouteProps) {
 
   const related = getRelatedProjects(project);
   const adjacent = getAdjacentProjects(project);
-  const sections = [
-    { id: "problem", title: "Problem", text: project.problem },
-    { id: "data", title: "Data", text: "The working records and data signals are described in the local project narrative below." },
-    { id: "approach", title: "Approach", text: project.approach },
-    { id: "impact", title: "Impact", text: project.impact },
-  ];
   const hasEvidence = Boolean(project.evidence?.some((e) => Boolean(e.image && e.image.trim() !== "")));
   const isOlist = project.slug === "olist-e-commerce-logistics-analysis";
   const isOlistPayment = project.slug === "olist-payment-behavior-analytics";
@@ -93,6 +82,7 @@ export default async function ProjectPage({ params }: RouteProps) {
   const isCancer = project.slug === "global-cancer-epidemiology-surveillance";
   const isRevenue = project.slug === "revenue-reconciliation-automation";
   const isCreditRisk = project.slug === "heavy-equipment-credit-risk-analytics";
+  const hasInteractive = isOlist || isOlistPayment || isCertificate || isBrentOil || isCancer || isRevenue || isCreditRisk;
 
   return (
     <main className="site-shell">
@@ -113,81 +103,80 @@ export default async function ProjectPage({ params }: RouteProps) {
         <div className="case-layout">
           <CaseStudyToc hasEvidence={hasEvidence} />
           <div className="case-story">
-            {sections.slice(0, 3).map((section) => (
-              <section className="case-stage" id={section.id} key={section.id}>
-                <p className="mono case-label">{section.title}</p>
-                <p>{section.text}</p>
-              </section>
-            ))}
+            <section className="case-stage" id="overview">
+              <p className="mono case-label">Executive Overview</p>
+              {project.preview.metrics.length > 0 && (
+                <div className="exec-kpi-strip" aria-label="Key project outcomes">
+                  {project.preview.metrics.map((metric) => (
+                    <div key={metric.label} className="exec-kpi-cell">
+                      <span className="mono">{metric.label}</span>
+                      <strong>{metric.value}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="exec-overview-grid">
+                <div className="exec-overview-card">
+                  <span className="mono">Problem</span>
+                  <p>{project.problem}</p>
+                </div>
+                <div className="exec-overview-card">
+                  <span className="mono">Approach</span>
+                  <p>{project.approach}</p>
+                </div>
+                <div className="exec-overview-card is-impact">
+                  <span className="mono">Impact</span>
+                  <p>{project.impact}</p>
+                </div>
+              </div>
+            </section>
 
             <section className="case-stage" id="system">
-              <p className="mono case-label">System</p>
+              <p className="mono case-label">System Architecture</p>
               <SystemDiagram nodes={project.system} />
             </section>
 
-            {/* Standalone Geospatial Logistics & Lead Time Explorer (Olist Logistics) */}
-            {isOlist && <OlistGeoShowcase />}
+            {hasInteractive && (
+              <section className="case-stage" id="interactive">
+                <p className="mono case-label">Interactive Workbench</p>
+                {isOlist && (
+                  <>
+                    <OlistGeoShowcase />
+                    <OlistRfmShowcase />
+                  </>
+                )}
+                {isOlistPayment && (
+                  <>
+                    <OlistPaymentInteractiveShowcase />
+                    <OlistInstallmentAnomalyShowcase />
+                    <OlistCategoryFinancingShowcase />
+                  </>
+                )}
+                {isCertificate && <CertificateInteractiveShowcase />}
+                {isBrentOil && (
+                  <>
+                    <BrentOilInteractiveShowcase />
+                    <BrentOilRegimesShowcase />
+                    <BrentOilRiskShowcase />
+                  </>
+                )}
+                {isCancer && <CancerDashboardSuite />}
+                {isRevenue && <RevenueReconciliationShowcase />}
+                {isCreditRisk && <CreditAnalystStudio />}
+              </section>
+            )}
 
-            {/* Standalone 2D RFM Customer Intelligence Matrix (Olist Logistics) */}
-            {isOlist && <OlistRfmShowcase />}
-
-            {/* Standalone Payment Method & Installment Elasticity Showcase */}
-            {isOlistPayment && <OlistPaymentInteractiveShowcase />}
-
-            {/* Standalone 10x Installment Anomaly Diagnostic Showcase */}
-            {isOlistPayment && <OlistInstallmentAnomalyShowcase />}
-
-            {/* Standalone Category Financing Sensitivity Matrix Showcase */}
-            {isOlistPayment && <OlistCategoryFinancingShowcase />}
-
-            {/* Standalone Interactive Certificate Canvas & Batch Simulator */}
-            {isCertificate && <CertificateInteractiveShowcase />}
-
-            {/* Standalone 35-Year Brent Oil Econometrics & Crisis Shock Showcase */}
-            {isBrentOil && <BrentOilInteractiveShowcase />}
-
-            {/* Standalone 03. Four Decades of Market Regimes Showcase */}
-            {isBrentOil && <BrentOilRegimesShowcase />}
-
-            {/* Standalone Non-Gaussian Fat-Tail Risk & VaR (95/99) Econometric Showcase */}
-            {isBrentOil && <BrentOilRiskShowcase />}
-
-            {/* Standalone Global Cancer Epidemiology & Clinical Survival Dashboard */}
-            {isCancer && <CancerEpidemiologyDashboard />}
-
-            {/* Standalone 03. 30-Year Longitudinal Trend & ASDR Trajectory Showcase */}
-            {isCancer && <CancerTrendAsdrShowcase />}
-
-            {/* Standalone 04. Malignancy Site Mix & Taxonomy Spectrum Showcase */}
-            {isCancer && <CancerSiteMixShowcase />}
-
-            {/* Standalone 2D GDP vs Cancer Mortality Elasticity Showcase */}
-            {isCancer && <CancerGdpScatterShowcase />}
-
-            {/* Standalone Tobacco Risk & Smoking Attribution Showcase */}
-            {isCancer && <CancerTobaccoRiskShowcase />}
-
-            {/* Standalone Tobacco Longitudinal & Country Risk Matrix Table */}
-            {isCancer && <CancerTobaccoTableShowcase />}
-
-            {/* Standalone Revenue Reconciliation 4-Tier Interactive Showcase */}
-            {isRevenue && <RevenueReconciliationShowcase />}
-
-            {/* Standalone Heavy Equipment Credit Risk & Basel II Scorecard Studio */}
-            {isCreditRisk && <CreditAnalystStudio />}
-
-            {/* Deep Technical Markdown Narrative & Tables */}
-            {project.body && <MarkdownBody source={project.body} />}
+            {project.body && (
+              <section className="case-stage" id="deep-dive">
+                <p className="mono case-label">Technical Deep Dive</p>
+                <MarkdownBody source={project.body} />
+              </section>
+            )}
 
             <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
 
-            <section className="case-stage" id="impact">
-              <p className="mono case-label">Impact</p>
-              <p>{project.impact}</p>
-            </section>
-
             <section className="case-stage" id="lessons">
-              <p className="mono case-label">Lessons</p>
+              <p className="mono case-label">Key Lessons</p>
               <ul className="lesson-list">
                 {project.lessons.map((lesson) => (
                   <li key={lesson}>{lesson}</li>

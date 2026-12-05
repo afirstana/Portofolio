@@ -241,7 +241,7 @@ export function CustomerProfileView({
               <span className="panel-tag">BEHAVIORAL • TARGET ACCOUNT QUEUE (CLICK ROW TO INSPECT)</span>
               <h4>Top 10 High-Risk Accounts Priority Queue</h4>
             </div>
-            <span className="table-scroll-badge">↕️ Scrollable Queue (Top 10 Targets)</span>
+            <span className="table-scroll-badge">Scrollable Queue (Top 10 Targets)</span>
           </div>
           <p className="panel-sub">Click any account row below to open the forensic AML action console.</p>
         </div>

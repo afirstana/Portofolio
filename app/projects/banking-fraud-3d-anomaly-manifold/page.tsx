@@ -82,9 +82,9 @@ export default function BankingFraud3DAnomalyPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 4,
-                fontSize: 11,
+                fontSize: 11.5,
                 fontWeight: 700,
-                color: "var(--dim)",
+                color: "var(--muted)",
                 textDecoration: "none",
               }}
             >
@@ -98,9 +98,9 @@ export default function BankingFraud3DAnomalyPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 4,
-                fontSize: 11,
+                fontSize: 11.5,
                 fontWeight: 700,
-                color: "#00f0ff",
+                color: "var(--accent)",
                 textDecoration: "none",
               }}
             >

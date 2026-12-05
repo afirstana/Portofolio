@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CommandPalette } from "./GlobalUX";
 import { LogoBadge } from "./LogoBadge";
 import { ThemeToggle } from "./ThemeToggle";
@@ -15,8 +16,16 @@ const navLinks = [
 ] as const;
 
 export function SiteHeader() {
+  const pathname = usePathname() || "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+
+  const isNavItemActive = (href: string) => {
+    if (href === "/#work") return pathname.startsWith("/projects");
+    if (href === "/learning/") return pathname.startsWith("/learning") || pathname.startsWith("/certifications");
+    if (href === "/opinion/") return pathname.startsWith("/opinion");
+    return false;
+  };
 
   const headerRef = useRef<HTMLElement>(null);
   const cvTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -80,28 +89,41 @@ export function SiteHeader() {
         className={`site-nav ${mobileMenuOpen ? "open" : ""}`}
         aria-label="Primary navigation"
       >
-        {navLinks.map((item) => (
-          <Link
-            key={item.label}
-            className="nav-direct-link mono"
-            href={item.href}
-            onClick={closeAll}
-          >
-            {item.label}
-          </Link>
-        ))}
+        {navLinks.map((item) => {
+          const active = isNavItemActive(item.href);
+          return (
+            <Link
+              key={item.label}
+              className={`nav-direct-link mono ${active ? "is-active" : ""}`}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              onClick={closeAll}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
 
         {/* Mobile Drawer */}
         <div className="mobile-drawer-content mono">
           <div className="mobile-section">
             <span className="mobile-section-title">NAVIGATION</span>
-            {navLinks.map((item, idx) => (
-              <Link key={item.label} href={item.href} onClick={closeAll} className="mobile-nav-link">
-                <span>
-                  0{idx + 1}. {item.label}
-                </span>
-              </Link>
-            ))}
+            {navLinks.map((item, idx) => {
+              const active = isNavItemActive(item.href);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={closeAll}
+                  aria-current={active ? "page" : undefined}
+                  className={`mobile-nav-link ${active ? "is-active" : ""}`}
+                >
+                  <span>
+                    0{idx + 1}. {item.label}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="mobile-cv-group">

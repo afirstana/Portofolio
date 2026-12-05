@@ -54,6 +54,22 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState<SolutionDomain>("Featured");
 
+  const domainCounts = useMemo(() => {
+    const counts: Record<SolutionDomain, number> = {
+      Featured: 0,
+      All: projects.length,
+      "Risk & Fraud": 0,
+      "Operations & ML": 0,
+      "Architecture & Analytics": 0,
+      Automation: 0,
+    };
+    for (const p of projects) {
+      if (FEATURED_SLUGS.has(p.slug)) counts.Featured++;
+      counts[getSolutionDomain(p.slug)]++;
+    }
+    return counts;
+  }, [projects]);
+
   const visibleProjects = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
 
@@ -98,7 +114,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                   setDomain(tab);
                 }}
               >
-                {tab === "All" ? `All (${projects.length})` : tab}
+                {`${tab} (${domainCounts[tab]})`}
               </button>
             ))}
           </div>
@@ -112,6 +128,17 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                 placeholder="Search title, outcome, tool..."
                 type="search"
               />
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  className="search-clear-btn mono"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  title="Clear search"
+                >
+                  ✕
+                </button>
+              )}
             </label>
             <p className="explorer-count mono" aria-live="polite">
               {countLabel}
@@ -160,7 +187,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 
         {domain === "Featured" && query.trim().length === 0 && projects.length > visibleProjects.length && (
           <div className="explorer-show-all-bar">
-            <span className="mono" style={{ fontSize: "10px", color: "var(--dim)" }}>
+            <span className="mono" style={{ fontSize: "12px", color: "var(--dim)" }}>
               Showing 5 flagship case studies across core domains
             </span>
             <button

@@ -72,8 +72,8 @@ export default function BankingAntiFraudProjectPage() {
             justifyContent: "space-between",
             alignItems: "center",
             padding: "12px 18px",
-            backgroundColor: "rgba(0, 240, 255, 0.04)",
-            border: "1px solid rgba(0, 240, 255, 0.2)",
+            backgroundColor: "var(--accent-subtle)",
+            border: "1px solid var(--line)",
             borderRadius: 4,
             margin: "24px 0 32px",
             flexWrap: "wrap",
@@ -81,7 +81,7 @@ export default function BankingAntiFraudProjectPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 13, color: "var(--ink)" }}>
+            <span style={{ fontSize: 13.5, color: "var(--ink)" }}>
               Want to explore coordinated money mule syndicates &amp; shared device clusters in 3D?
             </span>
           </div>
@@ -92,9 +92,9 @@ export default function BankingAntiFraudProjectPage() {
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              fontSize: 11,
+              fontSize: 11.5,
               fontWeight: 700,
-              color: "#00f0ff",
+              color: "var(--accent)",
               textDecoration: "none",
               letterSpacing: "0.04em",
             }}

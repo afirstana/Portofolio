@@ -61,8 +61,8 @@ export default function BankingFraud3DProjectPage() {
             justifyContent: "space-between",
             alignItems: "center",
             padding: "12px 18px",
-            backgroundColor: "rgba(0, 240, 255, 0.04)",
-            border: "1px solid rgba(0, 240, 255, 0.2)",
+            backgroundColor: "var(--accent-subtle)",
+            border: "1px solid var(--line)",
             borderRadius: 4,
             margin: "24px 0 32px",
             flexWrap: "wrap",
@@ -82,9 +82,9 @@ export default function BankingFraud3DProjectPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 4,
-                fontSize: 11,
+                fontSize: 11.5,
                 fontWeight: 700,
-                color: "var(--dim)",
+                color: "var(--muted)",
                 textDecoration: "none",
               }}
             >

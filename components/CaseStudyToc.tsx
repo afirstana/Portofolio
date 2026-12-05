@@ -3,28 +3,26 @@
 import { useEffect, useState } from "react";
 
 export function CaseStudyToc({ hasEvidence = false }: { hasEvidence?: boolean }) {
-  const baseSections = [
-    { id: "problem", label: "Problem" },
-    { id: "data", label: "Data" },
-    { id: "approach", label: "Approach" },
+  const candidateSections = [
+    { id: "overview", label: "Overview" },
     { id: "system", label: "System" },
+    { id: "interactive", label: "Interactive" },
+    { id: "deep-dive", label: "Deep Dive" },
     ...(hasEvidence ? [{ id: "evidence", label: "Evidence" }] : []),
-    { id: "impact", label: "Impact" },
     { id: "lessons", label: "Lessons" },
   ];
 
-  const [availableSections, setAvailableSections] = useState(baseSections);
-  const [activeSection, setActiveSection] = useState<string>("problem");
+  const [availableSections, setAvailableSections] = useState(candidateSections);
+  const [activeSection, setActiveSection] = useState<string>("overview");
 
   useEffect(() => {
-    // Only keep sections that actually exist on the current page DOM
-    const existing = baseSections.filter((s) => Boolean(document.getElementById(s.id)));
-    const targetSections = existing.length > 0 ? existing : baseSections;
+    const existing = candidateSections.filter((s) => Boolean(document.getElementById(s.id)));
+    const targetSections = existing.length > 0 ? existing : candidateSections;
     setAvailableSections(targetSections);
     setActiveSection(targetSections[0].id);
 
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 160;
+      const scrollPos = window.scrollY + 180;
       if (window.scrollY < 120) {
         setActiveSection(targetSections[0].id);
         return;

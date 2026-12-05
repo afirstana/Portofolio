@@ -231,7 +231,7 @@ export function CreditAnalystStudio() {
       <div
         style={{
           padding: "12px 18px",
-          backgroundColor: "rgba(255, 255, 255, 0.02)",
+          backgroundColor: "var(--surface-secondary)",
           borderBottom: "1px solid var(--line)",
           display: "flex",
           flexWrap: "wrap",

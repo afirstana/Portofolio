@@ -20,7 +20,6 @@ export function ChannelInstrumentDashboard() {
       <div className="fraud-dashboard-header">
         <div className="fraud-header-top mono">
           <div className="hud-badge">
-            <span className="pulse-dot" />
             <strong>02. CHANNEL TOPOLOGY &amp; PAYMENT INSTRUMENT SURVEILLANCE</strong>
           </div>
           <div className="hud-right-tags">

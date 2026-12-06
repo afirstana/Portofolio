@@ -240,7 +240,7 @@ export function BrentOilRegimesShowcase() {
         })}
       </div>
 
-      {/* Main Interactive SVG Regime Canvas & Detailed Dossier */}
+      {/* Main Interactive SVG Regime Canvas & Regime Profile */}
       <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 16, alignItems: "stretch" }}>
         
         {/* Left: Interactive 35-Year SVG Trajectory with Highlighted Regime Corridor */}
@@ -431,13 +431,13 @@ export function BrentOilRegimesShowcase() {
           </div>
         </div>
 
-        {/* Right: Focused Regime Profile & Economic Catalysts Dossier */}
+        {/* Right: Focused Regime Profile & Economic Catalysts Summary */}
         <div style={{ backgroundColor: "var(--surface-secondary)", border: `1px solid ${selectedEra.color}`, borderRadius: 3, padding: "16px 18px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <div>
             <div style={{ borderBottom: "1px solid var(--line)", paddingBottom: 10, marginBottom: 12 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span className="mono" style={{ fontSize: 9, color: selectedEra.color, fontWeight: 700 }}>
-                  REGIME PROFILE DOSSIER
+                  REGIME PROFILE SUMMARY
                 </span>
                 <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)" }}>
                   {selectedEra.period}

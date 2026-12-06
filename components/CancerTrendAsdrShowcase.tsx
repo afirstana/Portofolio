@@ -277,7 +277,7 @@ export function CancerTrendAsdrShowcase() {
                   strokeWidth="1.5"
                 />
 
-                {/* Floating Sneak Peak SVG Tooltip Box */}
+                {/* Floating Year Tooltip Box */}
                 {(() => {
                   const curY = trendMetric === "rate" ? activeHoverPoint.rateY : activeHoverPoint.countY;
                   const tooltipW = 154;
@@ -307,7 +307,7 @@ export function CancerTrendAsdrShowcase() {
                         strokeWidth="1"
                       />
                       <text x={tooltipX + 10} y={tooltipY + 16} fill="var(--dim)" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
-                        YEAR {activeHoverPoint.year} SNEAK PEEK
+                        YEAR {activeHoverPoint.year} SNAPSHOT
                       </text>
                       <text x={tooltipX + 10} y={tooltipY + 31} fill="var(--ink-heading)" fontSize="11" fontFamily="monospace" fontWeight="bold">
                         {valDisplay}
@@ -321,7 +321,7 @@ export function CancerTrendAsdrShowcase() {
               </>
             )}
 
-            {/* Invisible Hover Hitbox Columns for seamless cursor tracking */}
+            {/* Invisible Hover Hitbox Columns for smooth cursor tracking */}
             {trendPointData.map((p) => {
               const stepWidth = 640 / (trendPointData.length - 1);
               return (
@@ -340,11 +340,11 @@ export function CancerTrendAsdrShowcase() {
           </svg>
         </div>
 
-        {/* Persistent Telemetry Sneak Peak Bar */}
+        {/* Persistent Historical Summary Bar */}
         <div style={{ marginTop: "14px", padding: "10px 14px", background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "3px", minHeight: "48px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
           <div>
             <span className="mono" style={{ fontSize: "9px", color: "var(--accent)" }}>
-              HISTORICAL TELEMETRY SNEAK PEEK • YEAR {activeHoverPoint.year}
+              HISTORICAL SNAPSHOT • YEAR {activeHoverPoint.year}
             </span>
             <p style={{ margin: "2px 0 0", fontSize: "12px", color: "var(--ink)", fontFamily: "monospace" }}>
               <strong>
@@ -382,7 +382,7 @@ export function CancerTrendAsdrShowcase() {
         </div>
 
         <p className="mono" style={{ fontSize: "10px", color: "var(--dim)", marginTop: "8px", marginBottom: 0 }}>
-          Hover anywhere across the chart to inspect yearly sneak-peek telemetry, mortality rates, and variance vs 1990 baseline.
+          Hover anywhere across the chart to inspect yearly historical metrics, mortality rates, and variance vs 1990 baseline.
         </p>
       </div>
     </section>

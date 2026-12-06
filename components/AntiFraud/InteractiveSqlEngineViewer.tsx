@@ -221,7 +221,6 @@ export function InteractiveSqlEngineViewer() {
       {/* Console Header */}
       <div className="sql-viewer-top-bar">
         <div className="sql-title-group">
-          <span className="pulse-dot" />
           <strong>SQL TRANSFORMATION LAYER &amp; ANOMALY DETECTION VIEWS</strong>
           <span className="sql-category-tag">{activeView.category}</span>
         </div>
@@ -291,16 +290,14 @@ export function InteractiveSqlEngineViewer() {
         </div>
       </div>
 
-      {/* Live Status Notices */}
+      {/* Status Notices */}
       {copyStatus && (
         <div className="sql-notice-banner success">
-          <span className="pulse-dot" />
           <span>{copyStatus}</span>
         </div>
       )}
       {runBenchmarkNotice && (
         <div className="sql-notice-banner benchmark">
-          <span className="pulse-dot" />
           <span>{runBenchmarkNotice}</span>
         </div>
       )}

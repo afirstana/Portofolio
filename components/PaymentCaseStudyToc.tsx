@@ -66,7 +66,7 @@ export function PaymentCaseStudyToc({ hasEvidence = false }: { hasEvidence?: boo
           ))}
         </div>
         <div className="toc-status mono" style={{ fontSize: 10.5, whiteSpace: "nowrap", flexShrink: 0 }}>
-          <span className="pulse-dot" /> 103.9k Transactions • R$ 16.01M GMV
+          103.9k Transactions • R$ 16.01M GMV
         </div>
       </div>
     </nav>

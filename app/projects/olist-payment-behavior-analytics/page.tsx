@@ -91,7 +91,7 @@ export default function OlistPaymentAnalyticsPage() {
             <OlistPipelineFlowchart />
           </section>
 
-          {/* 03. Standalone Interactive Pie & Telemetry Terminal */}
+          {/* 03. Standalone Interactive Pie & Mix Showcase */}
           <section id="payment-mix" className="case-stage">
             <p className="mono case-label">03. Interactive Payment Mix</p>
             <OlistPaymentInteractiveShowcase />

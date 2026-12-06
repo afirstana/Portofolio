@@ -73,7 +73,7 @@ export function CancerTobaccoRiskShowcase() {
   const tobaccoVulnerableSites = [
     { site: "Lung & Bronchus", fraction: 84.5, color: "#38bdf8", deaths2019: "2.04M", desc: "Direct inhalation toxicity & PM2.5 particulates" },
     { site: "Larynx & Pharynx", fraction: 71.2, color: "#f43f5e", deaths2019: "312k", desc: "Direct mucosal exposure to combustion carcinogens" },
-    { site: "Esophageal Cancer", fraction: 52.8, color: "#f59e0b", deaths2019: "498k", desc: "Synergistic cytotoxicity with alcohol & thermal irritation" },
+    { site: "Esophageal Cancer", fraction: 52.8, color: "#f59e0b", deaths2019: "498k", desc: "Compounding cytotoxicity with alcohol & thermal irritation" },
     { site: "Bladder & Urinary", fraction: 46.3, color: "#ec4899", deaths2019: "228k", desc: "Renal excretion of filtered aromatic amine metabolites" },
     { site: "Stomach & Pancreas", fraction: 26.5, color: "#a855f7", deaths2019: "1.49M", desc: "Systemic vascular absorption & chronic mucosal inflammation" },
   ];
@@ -345,7 +345,7 @@ export function CancerTobaccoRiskShowcase() {
               </>
             )}
 
-            {/* Hover Crosshair & Telemetry Dots */}
+            {/* Hover Crosshair & Data Markers */}
             {activeData && (
               <g>
                 <line
@@ -377,7 +377,7 @@ export function CancerTobaccoRiskShowcase() {
             )}
           </svg>
 
-          {/* Interactive Inspection Telemetry Bar */}
+          {/* Interactive Cohort Inspection Bar */}
           {activeData && (
             <div
               style={{
@@ -398,7 +398,7 @@ export function CancerTobaccoRiskShowcase() {
                   YEAR {activeData.year}
                 </span>
                 <span className="mono" style={{ fontSize: "10px", color: "var(--dim)" }}>
-                  | Active Cohort Telemetry
+                  | Selected Cohort Summary
                 </span>
               </div>
 

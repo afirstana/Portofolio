@@ -47,12 +47,12 @@ const FINDINGS: FindingItem[] = [
     metric: "Top 10 High-Risk Accounts",
     metricColor: "cyan",
     title: "Targeted Account Defense & Liquidity Protection",
-    headline: "Concentrating investigations on top cumulative risk scores prevents catastrophic balance exhaustion.",
+    headline: "Concentrating investigations on top cumulative risk scores prevents severe balance exhaustion.",
     analysis:
       "82% of potential fraud loss is concentrated within the top 10 high-risk accounts. Filtering by High Risk severity enables AML compliance leads to proactively identify and freeze compromised accounts before full liquidity depletion occurs.",
     tags: ["Cumulative Risk Scoring", "Liquidity Depletion", "1-Click SAR Filing"],
     protocol:
-      "Equip fraud operations with dedicated real-time account dossiers and automated Suspicious Activity Report (SAR) filing workflows."
+      "Equip fraud operations with dedicated account case views and automated Suspicious Activity Report (SAR) filing workflows."
   }
 ];
 
@@ -61,7 +61,6 @@ export function ForensicFindingsCards() {
     <div className="forensic-findings-section mono" aria-label="Key Forensic Findings & Governance Recommendations">
       <div className="findings-top-bar">
         <div className="findings-title-group">
-          <span className="pulse-dot" />
           <strong>04. KEY FORENSIC FINDINGS &amp; GOVERNANCE RECOMMENDATIONS</strong>
         </div>
         <span className="findings-scope-tag">3 STRATEGIC TAKEAWAYS • AUDIT-READY</span>

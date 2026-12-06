@@ -78,7 +78,7 @@ export function CustomerProfileView({
                   title={`Click to select ${age.bin} age group`}
                 >
                   <div className="age-item-top">
-                    <span className="age-bin-title">{age.bin} Years Old {isAgeSelected ? "★" : ""}</span>
+                    <span className="age-bin-title">{age.bin} Years Old</span>
                     <span className="age-count-text">{age.flagged} Flagged / {age.total} Operations</span>
                     <span className="age-rate-pill red-badge">{age.fraudRate.toFixed(2)}% Rate</span>
                   </div>
@@ -124,7 +124,7 @@ export function CustomerProfileView({
                   title={`Click to select ${occ.occupation}`}
                 >
                   <div className="occ-header">
-                    <strong className="occ-title">{occ.occupation} {isOccSelected ? "★" : ""}</strong>
+                    <strong className="occ-title">{occ.occupation}</strong>
                     <span className="occ-rate-pill red-badge">{occ.fraudRate.toFixed(2)}% Flagged</span>
                   </div>
                   <div className="occ-stats-sub">
@@ -146,13 +146,13 @@ export function CustomerProfileView({
         {/* Visual 3: Interactive Balance Drain Simulator Sandbox */}
         <div className="exec-chart-panel">
           <div className="panel-header mono">
-            <span className="panel-tag">LIVE SIMULATOR • BALANCE DRAIN SANDBOX</span>
+            <span className="panel-tag">INTERACTIVE SIMULATOR • BALANCE DRAIN SANDBOX</span>
             <h4>Interactive Balance Drain Engine (SQL Rule #6)</h4>
-            <p className="panel-sub">Adjust transaction amount and account balance sliders to test real-time drain detection.</p>
+            <p className="panel-sub">Adjust transaction amount and account balance sliders to test rule-based drain detection.</p>
           </div>
 
           <div className="scatter-drain-box mono">
-            {/* Live Sliders */}
+            {/* Interactive Sliders */}
             <div className="drain-simulator-controls">
               <div className="sim-slider-row">
                 <label>TRANSACTION AMOUNT: <strong>${simAmount}</strong></label>
@@ -181,7 +181,7 @@ export function CustomerProfileView({
               </div>
             </div>
 
-            {/* Live Simulation Verdict */}
+            {/* Simulation Verdict */}
             <div className={`drain-sim-verdict ${isSimDrainTriggered ? "triggered" : "safe"}`}>
               <div className="verdict-header">
                 <strong>DRAIN RATIO: {simDrainRatio.toFixed(1)}% OF BALANCE</strong>
@@ -268,7 +268,7 @@ export function CustomerProfileView({
                     key={acc.accountId}
                     className={`interactive-acc-row ${isAccSelected ? "selected-acc-row" : ""}`}
                     onClick={() => setSelectedAccount(acc)}
-                    title="Click to inspect account AML telemetry"
+                    title="Click to inspect account AML profile"
                   >
                     <td><span className="priority-badge">#{idx + 1}</span></td>
                     <td><strong>{acc.accountId}</strong></td>
@@ -298,8 +298,7 @@ export function CustomerProfileView({
           <div className="aml-action-drawer mono">
             <div className="drawer-header">
               <div className="drawer-title-left">
-                <span className="pulse-dot" />
-                <strong>AML FORENSIC DOSSIER: {selectedAccount.accountId}</strong>
+                <strong>AML ACCOUNT PROFILE: {selectedAccount.accountId}</strong>
                 <span className="occ-tag">[{selectedAccount.customerOccupation}]</span>
               </div>
               <span className="drawer-priority-tag">CRITICAL PRIORITY TARGET</span>
@@ -350,7 +349,6 @@ export function CustomerProfileView({
 
             {accountActionNotice && (
               <div className="action-notice-box">
-                <span className="pulse-dot" />
                 <span>{accountActionNotice}</span>
               </div>
             )}

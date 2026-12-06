@@ -115,7 +115,7 @@ export function CancerEpidemiologyDashboard() {
           </h3>
         </div>
         <span className="mono" style={{ fontSize: "10px", color: "var(--dim)" }}>
-          281,440 OBSERVATIONS • 26 REGISTRY DATASETS • ZERO HALLUCINATION
+          281,440 OBSERVATIONS • 26 REGISTRY DATASETS • VERIFIED REGISTRY DATA
         </span>
       </div>
 
@@ -354,7 +354,7 @@ export function CancerEpidemiologyDashboard() {
               </table>
             </div>
 
-            {/* Dynamic Telemetry Hover Inspector */}
+            {/* Interactive Registry Hover Inspector */}
             <div style={{ marginTop: "12px", padding: "12px 16px", background: "var(--panel)", border: "1px solid var(--line)", borderRadius: "4px", minHeight: "56px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
               {hoveredCell && hoveredCell.rate !== null ? (
                 <>
@@ -375,7 +375,7 @@ export function CancerEpidemiologyDashboard() {
                 </>
               ) : (
                 <p className="mono" style={{ margin: 0, fontSize: "10px", color: "var(--dim)" }}>
-                  Hover over any table cell to inspect detailed national survival telemetry, global benchmark delta, and clinical tier.
+                  Hover over any table cell to inspect detailed national survival metrics, global benchmark delta, and clinical tier.
                 </p>
               )}
             </div>
@@ -564,7 +564,7 @@ export function CancerEpidemiologyDashboard() {
               </div>
             )}
 
-            {/* Hover Telemetry Card */}
+            {/* Hover Summary Card */}
             <div style={{ marginTop: "12px", padding: "10px 14px", background: "var(--panel)", border: "1px solid var(--line)", borderRadius: "3px", minHeight: "45px" }}>
               {hoveredCountry ? (
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>

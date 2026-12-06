@@ -23,7 +23,7 @@ system:
   - label: "03. Static Intelligence Payload"
     value: "High-density precomputed JSON payloads (content/data/cancer_epidemiology_master.json)"
   - label: "04. Multi-Panel Visual Console"
-    value: "Clinical survival matrix, 204-nation ranker, 30-year trend telemetry, and GDP elasticity"
+    value: "Clinical survival matrix, 204-nation ranker, 30-year trend trajectories, and GDP elasticity"
 lessons:
   - "Age-standardization is mandatory in public health economics: unadjusted totals conflate demographic longevity with clinical failure."
   - "Economic prosperity drives a non-linear cancer transition: diagnostic capacity rises with GDP before therapeutic interventions flatten ASDR."

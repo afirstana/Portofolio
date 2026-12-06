@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EnterpriseDataMeshMasterclassPage() {
+export default function EnterpriseDataMeshPage() {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
@@ -48,7 +48,7 @@ export default function EnterpriseDataMeshMasterclassPage() {
           ← Kembali ke Semua Proyek
         </Link>
 
-        {/* Masterclass Visual Hero Header */}
+        {/* Architecture Guide Visual Hero Header */}
         <div style={{ marginTop: "16px", marginBottom: "28px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
             <span
@@ -94,7 +94,7 @@ export default function EnterpriseDataMeshMasterclassPage() {
         </div>
 
         {/* ================================================================= */}
-        {/* UNIFIED INTERACTIVE MASTERCLASS & DATA ARCHITECT SIMULATOR        */}
+        {/* UNIFIED INTERACTIVE ARCHITECTURE GUIDE & DATA ARCHITECT SIMULATOR */}
         {/* ================================================================= */}
         <section aria-label="Data Architect Interactive Learning Lab" className="fdml-studio-section">
           <DataArchitectMasterclass />

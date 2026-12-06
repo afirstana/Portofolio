@@ -73,7 +73,7 @@ export const HISTORICAL_CRISIS_PINS: CrisisPin[] = [
     tag: "Structural Oversupply",
     price: 114.55,
     pctImpact: -58.2,
-    description: "Unprecedented US horizontal fracking oversupply met OPEC refusal to cut production, triggering a multi-year price rout to $27/bbl.",
+    description: "Sharp US horizontal fracking oversupply met OPEC refusal to cut production, triggering a multi-year price rout to $27/bbl.",
     returnShock: -7.5,
     volatilitySpike: 7.4,
   },

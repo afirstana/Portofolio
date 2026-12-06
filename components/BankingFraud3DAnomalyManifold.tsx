@@ -619,7 +619,7 @@ export function BankingFraud3DAnomalyManifold() {
         </div>
       </div>
 
-      {/* Threshold Slider Bar with Live Confusion Matrix Readouts */}
+      {/* Threshold Slider Bar with Confusion Matrix Readouts */}
       <div
         style={{
           display: "grid",
@@ -658,7 +658,7 @@ export function BankingFraud3DAnomalyManifold() {
           </div>
         </div>
 
-        {/* Real-time Telemetry Metrics Strip */}
+        {/* Real-time Confusion Matrix Metrics Strip */}
         <div
           style={{
             display: "grid",
@@ -712,7 +712,7 @@ export function BankingFraud3DAnomalyManifold() {
           style={{ width: "100%", height: "100%", cursor: "grab", display: "block" }}
         />
 
-        {/* HUD Top-Left: Manifold Header */}
+        {/* Overlay Top-Left: Manifold Header */}
         <div
           style={{
             position: "absolute",
@@ -730,7 +730,6 @@ export function BankingFraud3DAnomalyManifold() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span className="pulse-dot" style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", backgroundColor: "#f43f5e", boxShadow: "0 0 6px #f43f5e" }} />
             <span className="mono" style={{ fontSize: 9.5, fontWeight: 700, color: "#f43f5e", letterSpacing: "0.06em" }}>
               3D TRANSACTION ANOMALY MANIFOLD
             </span>
@@ -743,7 +742,7 @@ export function BankingFraud3DAnomalyManifold() {
           </span>
         </div>
 
-        {/* HUD Top-Right: Camera Presets & Zoom Buttons */}
+        {/* Overlay Top-Right: Camera Presets & Zoom Buttons */}
         <div
           style={{
             position: "absolute",
@@ -796,7 +795,7 @@ export function BankingFraud3DAnomalyManifold() {
               style={{
                 fontSize: 9.5,
                 fontWeight: 700,
-                color: "var(--dim)",
+                color: "#94a3b8",
                 padding: "0 8px",
                 userSelect: "none",
               }}
@@ -947,7 +946,7 @@ export function BankingFraud3DAnomalyManifold() {
           </button>
         </div>
 
-        {/* HUD Bottom-Left: Color Legend */}
+        {/* Overlay Bottom-Left: Color Legend */}
         <div
           style={{
             position: "absolute",
@@ -979,7 +978,7 @@ export function BankingFraud3DAnomalyManifold() {
           </div>
         </div>
 
-        {/* HUD Bottom-Right: Selected / Hovered Transaction Dossier */}
+        {/* Overlay Bottom-Right: Selected / Hovered Transaction Profile */}
         {(selectedPoint || hoveredPoint) && (
           <div
             style={{

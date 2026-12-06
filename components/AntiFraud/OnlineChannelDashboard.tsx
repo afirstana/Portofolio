@@ -155,7 +155,7 @@ export function OnlineChannelDashboard({ transactions, topMerchants }: OnlineCha
           <div className="panel-header mono">
             <span className="panel-tag">DIGITAL SURVEILLANCE • CYBER VECTORS (CLICK TO FILTER)</span>
             <h4>Online Anomaly Attack Vector Hierarchy</h4>
-            <p className="panel-sub">Click any vector below to isolate matching digital transactions in real time.</p>
+            <p className="panel-sub">Click any vector below to isolate matching digital transactions immediately.</p>
           </div>
 
           <div className="top-flags-list mono">
@@ -231,7 +231,7 @@ export function OnlineChannelDashboard({ transactions, topMerchants }: OnlineCha
           <div className="panel-header mono">
             <span className="panel-tag">DIGITAL SURVEILLANCE • AUTHENTICATION HEALTH</span>
             <h4>Digital Authentication Security &amp; Bot Defense</h4>
-            <p className="panel-sub">Real-time inspection of credential retry spikes and bot velocity telemetry.</p>
+            <p className="panel-sub">Inspection of credential retry spikes and automated session velocity metrics.</p>
           </div>
 
           <div className="scatter-drain-box mono">
@@ -295,7 +295,7 @@ export function OnlineChannelDashboard({ transactions, topMerchants }: OnlineCha
               >
                 <div className="merchant-header">
                   <span className="m-idx">#{idx + 1}</span>
-                  <strong className="m-id">{m.merchantId} {isMerchantActive ? "★ ACTIVE" : ""}</strong>
+                  <strong className="m-id">{m.merchantId} {isMerchantActive ? "(ACTIVE)" : ""}</strong>
                   <span className="m-rate-tag">{m.fraudRate.toFixed(1)}% Incident Rate</span>
                 </div>
                 <div className="m-bar-track">

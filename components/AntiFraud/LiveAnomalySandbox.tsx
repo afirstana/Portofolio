@@ -66,13 +66,12 @@ export function LiveAnomalySandbox() {
       <div className="sandbox-top-header">
         <div className="sandbox-title-block">
           <div className="sandbox-badge-row">
-            <span className="pulse-dot" />
-            <span className="sandbox-tag">LIVE INTERACTIVE SIMULATION</span>
+            <span className="sandbox-tag">INTERACTIVE RULE SIMULATION</span>
             <span className="sandbox-subtag">8-POINT SQL ANOMALY ENGINE</span>
           </div>
           <h3 className="sandbox-main-title">Interactive Transaction Risk Sandbox</h3>
           <p className="sandbox-subtitle">
-            Adjust the sliders below to see how our in-stream SQL rule engine evaluates risk scores and flags suspicious behaviors in real time.
+            Adjust the sliders below to see how our in-stream SQL rule engine evaluates risk scores and flags suspicious behaviors dynamically.
           </p>
         </div>
 
@@ -341,7 +340,7 @@ export function LiveAnomalySandbox() {
         {/* Right Column: Risk Verdict & 6 SQL Flags */}
         <div className="sandbox-verdict-panel">
           <div className="panel-section-title">
-            <span>REAL-TIME SQL ENGINE VERDICT</span>
+            <span>SQL ENGINE RISK VERDICT</span>
             <span className="panel-hint">COMPUTED VIA vw_transactions_flagged</span>
           </div>
 
@@ -349,7 +348,6 @@ export function LiveAnomalySandbox() {
           <div className={`verdict-master-card ${verdict.riskLevel.toLowerCase()}`}>
             <div className="verdict-card-top">
               <div className="verdict-tier-badge">
-                <span className="pulse-dot" />
                 <span className="tier-name">{verdict.riskLevel.toUpperCase()} RISK TIER</span>
               </div>
               <span className="verdict-status-pill">
@@ -397,7 +395,7 @@ export function LiveAnomalySandbox() {
                 {verdict.score >= 2 && verdict.score < 4 &&
                   "Multi-flag trigger detected (Score >= 2). Automated Step-Up 2FA challenge dispatched to primary customer device before settlement."}
                 {verdict.score < 2 &&
-                  "Transaction parameters within historical baselines. Real-time authorization granted with zero latency."}
+                  "Transaction parameters within historical baselines. Authorization granted under standard rule thresholds."}
               </p>
             </div>
           </div>

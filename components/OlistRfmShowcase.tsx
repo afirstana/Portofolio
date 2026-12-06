@@ -167,7 +167,7 @@ export function OlistRfmShowcase() {
         </div>
       </div>
 
-      {/* Discovery Telemetry Callout */}
+      {/* Key Finding Callout */}
       <div
         style={{
           backgroundColor: "var(--surface-secondary)",

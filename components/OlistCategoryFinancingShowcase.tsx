@@ -197,7 +197,7 @@ export function OlistCategoryFinancingShowcase() {
       </div>
 
       {/* ========================================================================= */}
-      {/* VIEW 1, 2, 3: INTERACTIVE HORIZONTAL BAR CHARTS & FLOATING DOSSIER        */}
+      {/* VIEW 1, 2, 3: INTERACTIVE HORIZONTAL BAR CHARTS & CATEGORY SUMMARY       */}
       {/* ========================================================================= */}
       {activeTab !== "table_view" && (
         <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 18, alignItems: "start" }}>
@@ -298,7 +298,7 @@ export function OlistCategoryFinancingShowcase() {
             </div>
           </div>
 
-          {/* Right: Floating Interactive Dossier Panel */}
+          {/* Right: Interactive Category Summary Panel */}
           <div
             style={{
               backgroundColor: "var(--surface-secondary)",

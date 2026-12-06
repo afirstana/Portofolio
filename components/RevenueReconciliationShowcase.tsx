@@ -199,7 +199,7 @@ export function RevenueReconciliationShowcase() {
             transition: "all .15s ease",
           }}
         >
-          02. Live Reconciliation Workbench ({filteredInvoices.length})
+          02. Reconciliation Workbench ({filteredInvoices.length})
         </button>
         <button
           type="button"

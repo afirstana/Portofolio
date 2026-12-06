@@ -225,7 +225,7 @@ export function CancerGdpScatterShowcase() {
           </svg>
         </div>
 
-        {/* Macroeconomic Telemetry Inspection Bar */}
+        {/* Macroeconomic Profile Inspection Bar */}
         <div style={{ marginTop: "14px", padding: "12px 16px", background: "var(--panel)", border: "1px solid var(--line)", borderRadius: "4px", minHeight: "52px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
           {activePoint ? (
             <>

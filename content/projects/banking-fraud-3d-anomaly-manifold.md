@@ -3,7 +3,7 @@ title: "Banking Anti-Fraud — 3D Latent Feature Manifold & Decision Hyperplane"
 slug: "banking-fraud-3d-anomaly-manifold"
 one_liner: "An interactive 3D Euclidean feature manifold and dynamic decision hyperplane studio mapping 2,512 transactions across Amount log-scale, diurnal hours, and multi-flag anomaly severity scores with real-time confusion matrix optimization."
 problem: "Traditional financial fraud rules rely on rigid 1D scalar cutoffs (e.g. blocking transactions >$10,000) that fail to capture multidimensional correlations between monetary volume, odd-hour timing, and behavioral risk scores, resulting in unacceptable false positive friction ($84,200/mo) and undetected low-value smurfing funnels."
-approach: "Engineered a zero-dependency native Canvas 3D projection engine embedding 2,512 transactions into Euclidean R³ latent feature space; implemented an interactive 3D Decision Hyperplane H(τ) with dynamic planar slicing, real-time confusion matrix telemetry, and multi-category anomaly filtering."
+approach: "Engineered a zero-dependency native Canvas 3D projection engine embedding 2,512 transactions into Euclidean R³ latent feature space; implemented an interactive 3D Decision Hyperplane H(τ) with dynamic planar slicing, real-time confusion matrix metrics, and multi-category anomaly filtering."
 impact: "Demonstrated real-time classification boundary tuning across 2,512 transactions, isolating $38,940 in illicit capital at an optimal threshold of τ = 0.45, boosting detection Recall to 88.4% while minimizing legitimate customer friction false alarms by 67.2% compared to static scalar rules."
 category: "Machine Learning & Fraud Feature Engineering"
 tools:
@@ -16,7 +16,7 @@ tools:
 skills:
   - "Multidimensional feature projection"
   - "Real-time decision boundary optimization"
-  - "Confusion matrix telemetry"
+  - "Confusion matrix evaluation"
   - "Precision-recall tradeoff calibration"
   - "3D Data Visualization"
   - "Financial risk modeling"
@@ -34,7 +34,7 @@ lessons:
   - "Multidimensional Geometry Outperforms 1D Thresholds: Fraudulent transactions rarely trigger a single massive alarm; instead, they occupy extreme geometric regions when volume, circadian hour, and behavioral flags are projected simultaneously."
   - "Dynamic Hyperplane Tuning Balances Capital vs Friction: A rigid threshold either leaks fraud or infuriates customers. Interactive hyperplane slicing allows compliance officers to locate the optimal F1 operating point (τ = 0.45)."
   - "Twilight Zone Concentrates Synthetic Fraud: Transactions occurring between 01:00 and 04:00 UTC have an anomaly density 4.8x higher than daytime volume, validating circadian indicators as strong feature weights."
-  - "Native 2D Canvas Delivers Zero-Overhead 3D: Projecting 2,512 points via 3-stage Euler matrix mathematics on a 2D Canvas context consumes <15 kB bundle payload while sustaining 60 FPS on low-power devices."
+  - "Native 2D Canvas Delivers Lightweight 3D: Projecting 2,512 points via 3-stage Euler matrix mathematics on a 2D Canvas context consumes <15 kB bundle payload while sustaining 60 FPS on low-power devices."
 preview:
   eyebrow: "Interactive 3D Manifold Studio"
   metrics:
@@ -60,9 +60,9 @@ evidence:
     image: ""
   - slot: "03"
     kind: "screenshot"
-    title: "Real-Time Confusion Matrix Telemetry"
-    description: "Live calculation of Precision, Recall, F1 score, and blocked illicit capital as threshold slider moves."
-    alt: "Confusion matrix metrics and financial exposure telemetry."
+    title: "Real-Time Confusion Matrix Metrics"
+    description: "Real-time calculation of Precision, Recall, F1 score, and blocked illicit capital as threshold slider moves."
+    alt: "Confusion matrix metrics and financial exposure readouts."
     image: ""
 ---
 
@@ -90,7 +90,7 @@ $$\mathbf{x}_i = \begin{pmatrix} x_i \\ y_i \\ z_i \end{pmatrix} = \begin{pmatri
 
 ```diagram
 Lane: 3D Feature Manifold & Decision Hyperplane Pipeline
-[Raw Transaction Stream | 2,512 Records] ➔ [Feature Normalization | Log10 Amount, UTC Hour, Risk Severity] ➔ [3D Euclidean Embedding | Coordinate Mapping into R³ Bounds] ➔ [Interactive Hyperplane Slicing | H(τ) Planar Mesh & Real-Time Classification] ➔ [Live Confusion Matrix HUD | Precision, Recall, F1, Blocked Capital Telemetry]
+[Transaction Dataset | 2,512 Records] ➔ [Feature Normalization | Log10 Amount, UTC Hour, Risk Severity] ➔ [3D Euclidean Embedding | Coordinate Mapping into R³ Bounds] ➔ [Interactive Hyperplane Slicing | H(τ) Planar Mesh & Real-Time Classification] ➔ [Confusion Matrix Readout | Precision, Recall, F1, Blocked Capital]
 ```
 
 ---
@@ -116,7 +116,7 @@ $$\text{Decision}(\mathbf{x}_i) = \begin{cases} \text{BLOCKED ANOMALY } (\text{C
 
 ## 03. Confusion Matrix Optimization: Precision, Recall & Blocked Capital {#optimization}
 
-Moving the threshold slider $\tau$ dynamically alters the classification of all 2,512 transactions in real time, calculating live performance against ground-truth anomaly criteria ($\text{isFlagged}_i \iff \text{RiskScore}_i \ge 2$):
+Moving the threshold slider $\tau$ dynamically alters the classification of all 2,512 transactions in real time, calculating real-time performance against ground-truth anomaly criteria ($\text{isFlagged}_i \iff \text{RiskScore}_i \ge 2$):
 
 | Confusion Metric | Mathematical Formulation | Operational Significance in Banking |
 |---|---|---|

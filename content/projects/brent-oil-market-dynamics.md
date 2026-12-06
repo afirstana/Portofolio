@@ -65,7 +65,7 @@ evidence:
 
 > [!NOTE]
 > **Executive Summary & Macro Impact**:
-> - **Core Challenge**: Crude oil is the world's most volatile physical asset, prone to sudden geopolitical disruption and extreme fat-tail kurtosis where standard linear models fail catastrophically.
+> - **Core Challenge**: Crude oil is the world's most volatile physical asset, prone to sudden geopolitical disruption and extreme fat-tail kurtosis where standard linear models fail severely.
 > - **Technical Solution**: Built a 35.5-year econometric pipeline (1987–2022, 9,011 trading days) modeling dual-format date parsing, 4 structural macro regimes, moving average trend crossovers, and rolling Value-at-Risk (VaR 95%/99%).
 > - **Quantified Impact**: Discovered an empirical kurtosis of **45.43** (+1,414% excess kurtosis over Gaussian norms) and quantified event-driven shock elasticity across **7 global geopolitical crises**, establishing institutional risk parameters for energy procurement.
 
@@ -164,7 +164,7 @@ $$\text{Mean Return} = +0.050\% \quad \big| \quad \text{Std Dev} = 2.525\% \quad
 | Risk Horizon | Confidence Level | Daily VaR Threshold | Practical Operational Interpretation |
 | :--- | :---: | :---: | :--- |
 | **VaR (95%)** | 95.0% | **-3.57%** | In 1 out of 20 trading sessions, daily portfolio value drops by $\ge 3.57\%$. |
-| **VaR (99%)** | 99.0% | **-6.13%** | In 1 out of 100 trading sessions, catastrophic tail loss exceeds $-6.13\%$. |
+| **VaR (99%)** | 99.0% | **-6.13%** | In 1 out of 100 trading sessions, acute tail loss exceeds $-6.13\%$. |
 
 > [!CAUTION]
 > **Risk Modeling Trap**: An empirical kurtosis of **45.43** produces 105 extreme $3\sigma$ anomaly days—more than **4.38 times** what standard Gaussian models predict. Risk desks assuming normality severely underestimate liquidation hazards.
@@ -208,7 +208,7 @@ RETURN DIVIDE(CurrentAvg - PriorAvg, PriorAvg)
 
 | Institutional Stakeholder | Operational Risk Exposure | Econometric Analytical Deliverable | Concrete Decision Impact |
 | :--- | :--- | :--- | :--- |
-| **Commodity Trading Desks** | Catastrophic drawdowns from unexpected tail crashes. | Non-Gaussian Fat-Tail & Empirical VaR (95%/99%) Engine | Calibrates asymmetric OTM put option hedging models against real empirical fat tails ($-6.13\%$). |
+| **Commodity Trading Desks** | Steep drawdowns from unexpected tail crashes. | Non-Gaussian Fat-Tail & Empirical VaR (95%/99%) Engine | Calibrates asymmetric OTM put option hedging models against real empirical fat tails ($-6.13\%$). |
 | **Airline & Industrial CFOs** | Unbudgeted fuel surges during geopolitical crises. | Quantitative Event-Driven Shock Simulator ($\pm 30\text{d}$) | Replaces fixed-price spot contracts with collar hedges before geopolitical shock escalation windows (+25% to +80%). |
 | **Energy Policy Planners** | Macroeconomic inflationary shocks & reserve drain. | 4-Decade Macro Regime & Volatility Matrix | Establishes empirical release triggers for Strategic Petroleum Reserves (SPR) based on rolling volatility thresholds ($>4.5\%$). |
 

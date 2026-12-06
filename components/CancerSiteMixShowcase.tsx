@@ -104,7 +104,7 @@ export function CancerSiteMixShowcase() {
             Global Cancer Mortality Composition (2019 Surveillance)
           </h3>
           <p style={{ margin: "4px 0 0", color: "var(--muted)", fontSize: "12px", maxWidth: "680px" }}>
-            Decomposing <strong>9.67 Million fatalities</strong> across 29 malignancy classifications. Interactive dynamic Donut Slice Analyzer and 29-Neoplasm Taxonomy Distribution Bar Graph with direct hover telemetry.
+            Decomposing <strong>9.67 Million fatalities</strong> across 29 malignancy classifications. Interactive dynamic Donut Slice Analyzer and 29-Neoplasm Taxonomy Distribution Bar Graph with direct hover inspection.
           </p>
         </div>
         <span className="mono" style={{ fontSize: "10px", color: "var(--dim)", background: "rgba(255,255,255,0.03)", padding: "4px 8px", borderRadius: "3px", border: "1px solid var(--line)" }}>

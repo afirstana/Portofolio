@@ -162,11 +162,11 @@ export default function BankingFraud3DProjectPage() {
               Interactive 3D Syndicate &amp; Mule Network Surveillance
             </h2>
             <p className="fdml-studio-lede">
-              Holographic 3D topological graph{" "}
+              Interactive 3D topological graph{" "}
               <code className="mono" style={{ color: "var(--accent)", padding: "2px 7px", backgroundColor: "var(--accent-subtle)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 12 }}>
                 G = (V, E)
               </code>{" "}
-              modeling financial crime networks across 495 accounts, shared device fingerprints, and automated bot farms. Rotate freely in 3D orbit, trigger 1-hop/2-hop subgraph isolation, inspect live laser fund flow pulses, and track the 3 isolated criminal syndicate rings.
+              modeling financial crime networks across 495 accounts, shared device fingerprints, and automated bot farms. Rotate freely in 3D orbit, trigger 1-hop/2-hop subgraph isolation, inspect animated laser fund flow pulses, and track the 3 isolated criminal syndicate rings.
             </p>
           </div>
 

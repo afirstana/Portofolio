@@ -160,7 +160,7 @@ export function CardTypeAnalysisDashboard({ transactions, channelRiskMatrix }: C
         <div className="exec-chart-panel">
           <div className="panel-header mono">
             <span className="panel-tag">INSTRUMENT PROFILING • VULNERABILITY MATRIX</span>
-            <h4>Debit vs Credit Card Behavioral Telemetry</h4>
+            <h4>Debit vs Credit Card Behavioral Metrics</h4>
             <p className="panel-sub">Evaluating ticket sizes, financing velocities, and balance exhaustion across payment rails.</p>
           </div>
 
@@ -272,7 +272,6 @@ export function CardTypeAnalysisDashboard({ transactions, channelRiskMatrix }: C
                           <strong className={risk === "High" ? "red-highlight" : risk === "Medium" ? "yellow-text" : ""}>
                             {val}
                           </strong>
-                          {isCellSelected && <span className="cell-active-indicator">★</span>}
                         </td>
                       );
                     })}

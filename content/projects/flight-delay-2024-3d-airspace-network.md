@@ -1,9 +1,9 @@
 ---
 title: "Flight Delay 2024 — 3D National Airspace Delay Topology & Rotational Ripple Manifold"
 slug: "flight-delay-2024-3d-airspace-network"
-one_liner: "An interactive 3D WebGL airspace topology mapping 7.08 million commercial flights across the top 30 mega hubs and 50 strategic corridors with taxi elevation pillars and real-time turnaround ripple flow."
+one_liner: "An interactive 3D WebGL airspace topology mapping 7.08 million commercial flights across the top 30 mega hubs and 50 strategic corridors with taxi elevation pillars and animated turnaround ripple flow."
 problem: "National air traffic bottlenecks and cascading late-aircraft delays are inherently spatial and dynamic, yet legacy aviation analytics rely on static 2D planar tables that fail to expose altitude queuing friction, great-circle geometric congestion, and multi-hub ripple propagation across continental airspace."
-approach: "Engineered a high-performance Three.js WebGL 3D Airspace Topology rendering 30 mega hubs with vertical taxi-out queuing elevation pillars, 50 great-circle parabolic flight corridors, and real-time animated flow particles, paired with rigorous geodesic Haversine mathematics and client-side GPU lifecycle management."
+approach: "Engineered a high-performance Three.js WebGL 3D Airspace Topology rendering 30 mega hubs with vertical taxi-out queuing elevation pillars, 50 great-circle parabolic flight corridors, and GPU-animated flow particles, paired with structured geodesic Haversine mathematics and client-side GPU lifecycle management."
 impact: "Delivered an interactive client-side 3D visualization isolating critical surface bottlenecks at Chicago O'Hare (23.79m taxi) and LaGuardia (23.46m taxi), visualizing 50 high-density flight corridors, and demonstrating how 40.4% of national delay propagates downstream across high-density inter-hub rotations with 60 FPS GPU performance."
 category: "Data Systems & Aviation Analytics"
 tools:
@@ -48,7 +48,7 @@ evidence:
   - slot: "01"
     kind: "dashboard"
     title: "Interactive 3D WebGL National Airspace Studio"
-    description: "Real-time 60 FPS 3D globe with great-circle flight arcs, animated particle flows, and airport status inspection."
+    description: "Interactive 60 FPS 3D globe with great-circle flight arcs, animated particle flows, and airport status inspection."
     alt: "3D WebGL Airspace visualization of the national flight network."
     image: ""
   - slot: "02"
@@ -133,9 +133,9 @@ Corridors with **Ripple Risk $> 45\%$** (such as ORD–LGA at $53.4\%$ and EWR�
 
 ---
 
-## 04. Top 30 National Mega Hubs: Spatial Telemetry Scorecard {#hub-scorecard}
+## 04. Top 30 National Mega Hubs: Spatial Metrics Scorecard {#hub-scorecard}
 
-The top 30 commercial airports represent over **72% of all domestic departures**. The complete spatial telemetry scorecard synthesizes empirical operational metrics across continental airspace:
+The top 30 commercial airports represent over **72% of all domestic departures**. The complete spatial metrics scorecard synthesizes empirical operational metrics across continental airspace:
 
 | Airport | Code | Metro Region | Lat / Lon | Departures | Mean Taxi | Delay % | Bottleneck Status |
 |:---|:---:|:---|:---:|---:|---:|---:|:---|
@@ -246,8 +246,8 @@ particleGeo.attributes.color.needsUpdate = true;
 The Part 2 architecture pairs a client-side WebGL engine with pre-aggregated spatial coordinates synthesized from the Bureau of Transportation Statistics database:
 
 ```diagram
-WebGL 3D Airspace Engine Architecture | High-Throughput Zero-Overhead Spatial Pipeline
-[01. Pre-Aggregated Spatial Payloads | Top 30 hubs + 50 corridors (38 KB)] ➔ [02. Three.js Scene Graph | BufferGeometry with 1 draw call per stream] ➔ [03. Continental Vector Shorelines | 111-point boundary + Great Lakes loops] ➔ [04. GPU Particle Physics | 90 flight flow particles at 60 FPS] ➔ [05. Interactive Tactical HUD | Raycast tooltip, bottleneck filter & IATA labels]
+WebGL 3D Airspace Engine Architecture | High-Throughput Low-Latency Spatial Pipeline
+[01. Pre-Aggregated Spatial Payloads | Top 30 hubs + 50 corridors (38 KB)] ➔ [02. Three.js Scene Graph | BufferGeometry with 1 draw call per stream] ➔ [03. Continental Vector Shorelines | 111-point boundary + Great Lakes loops] ➔ [04. GPU Particle Physics | 90 flight flow particles at 60 FPS] ➔ [05. Interactive Operations Panel | Raycast tooltip, bottleneck filter & IATA labels]
 ```
 
 ### Architectural Key Metrics

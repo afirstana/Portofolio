@@ -30,7 +30,7 @@ system:
   - label: "04. Macroeconomic Commodity Stress Overlay"
     value: "Applies ESDM HBA price shocks against contractor cashflows with IFRS 9 Expected Loss (EL = PD x LGD x EAD) provisioning."
 lessons:
-  - "Unsupervised Bureau Anomalies Conceal Extreme Risk: Records coded with 96/98 delinquency values suffer a 54.65% default rate (8.3x higher than baseline); flagging them prevents catastrophic mispricing."
+  - "Unsupervised Bureau Anomalies Conceal Extreme Risk: Records coded with 96/98 delinquency values suffer a 54.65% default rate (8.3x higher than baseline); flagging them prevents severe mispricing."
   - "Asset Collateral Mitigates Tail Risk but Requires Depreciation Discipline: Equipment values drop ~15% annually; maintaining positive equity requires aggressive linear principal amortization and Day 0 CCR ≥ 120%."
   - "Commodity Shocks Require Asymmetric Sector Elasticities: Mining contractors exhibit 1.75x higher default elasticity to coal price shocks than agricultural or civil infrastructure debtors."
   - "Explainable Scorecards Outperform Black-Box Models in Committee: Scaling ML probabilities to Basel II points (Base 600 @ 50:1, PDO 20) bridges the gap between predictive power and regulatory auditability."
@@ -150,7 +150,7 @@ Revolving Utilization Distribution:
 
 ## 03. The 5C Credit Appraisal Mathematical Framework
 
-Institutional commercial underwriting synthesizes qualitative business governance with rigorous quantitative ratio analysis across the **Five Cs of Credit**:
+Institutional commercial underwriting synthesizes qualitative business governance with structured quantitative ratio analysis across the **Five Cs of Credit**:
 
 ### A. Character (Biro Kredit & Integritas Rekam Jejak)
 Measures willingness to pay via past delinquency severity. A composite delinquency penalty index isolates repeated short-term arrears from chronic non-performance:

@@ -834,7 +834,7 @@ const PIPELINE_STEPS = [
     title: "Real-Time Slicing",
     artifact: "React 19 useMemo",
     spec: "< 0.5 ms Query Latency",
-    details: "Autonomous 60 FPS in-memory filter engine",
+    details: "Automated 60 FPS in-memory filter engine",
     tag: "CLIENT-SIDE UX",
     isProblem: false,
   },
@@ -869,7 +869,7 @@ const PIPELINE_PARAMS = [
     stage: "Client State Architecture",
     artifact: "React 19 useMemo",
     metric: "In-memory dynamic slicer (<0.5ms)",
-    role: "Autonomous client-side cross-filtering with zero API latency, zero backend dependencies, and 60 FPS responsiveness",
+    role: "Automated client-side cross-filtering with zero API latency, zero backend dependencies, and 60 FPS responsiveness",
   },
 ];
 

@@ -28,13 +28,13 @@ system:
     value: "Simulated annealing resolving electrostatic node repulsion and spring transaction attraction in 3D Euclidean space"
   - label: "03. Real-Time Subgraph Traversal"
     value: "In-memory 1-hop and 2-hop neighborhood expansion with instantaneous background node dimming (<15ms latency)"
-  - label: "04. Holographic Forensics HUD"
-    value: "Interactive orbit camera, live laser particle fund flow pulses, and contextual account dossier slide-overs"
+  - label: "04. Interactive 3D Forensics Panel"
+    value: "Interactive orbit camera, animated laser particle fund flow pulses, and contextual account profile slide-overs"
 lessons:
   - "Graph Topology Unmasks Coordinated Syndicates: Isolated transactions appear harmless in SQL logs, but cluster into unmistakable dense crimson spheres when projected into 3D topological space."
   - "1-Hop Isolation Accelerates Triage: Fading unrelated nodes to 10% opacity reduces cognitive overload for AML compliance officers, cutting initial SAR triage time from 45 minutes to under 60 seconds."
   - "Multi-Device Convergence Signals ATO: When 5+ distinct account nodes converge onto a single shared device node during odd hours (01:00–04:00 UTC), the probability of automated credential stuffing exceeds 98.4%."
-  - "Lightweight Native 3D Preserves Accessibility: Zero-dependency 2D Canvas matrix projection delivers 60 FPS performance without WebGL bundle overhead, ensuring seamless operation on mobile and corporate banking workstations."
+  - "Lightweight Native 3D Preserves Accessibility: Zero-dependency 2D Canvas matrix projection delivers 60 FPS performance without WebGL bundle overhead, ensuring smooth operation on mobile and corporate banking workstations."
 preview:
   eyebrow: "Interactive 3D Graph Studio"
   metrics:
@@ -55,7 +55,7 @@ evidence:
   - slot: "02"
     kind: "dashboard"
     title: "Syndicate Ring Alpha Mule Funnel"
-    description: "Close-up 3D holographic view isolating 5 victim accounts funneling rapid balance drains into accumulator mule ACC-1042."
+    description: "Close-up 3D network view isolating 5 victim accounts funneling rapid balance drains into accumulator mule ACC-1042."
     alt: "3D subgraph highlighting Ring Alpha money mule network."
     image: ""
   - slot: "03"
@@ -113,7 +113,7 @@ By executing simulated annealing over the Coulomb-Hooke formulation, the 3D grap
 | **Ring Gamma: ATM Funnel** `ATM-CGK-01 / ATM-SUB-04` | Geographically Distributed Cash-Out | 4 Accounts + 2 ATMs | \$18,200 | **Dual Emerald Outflow Cones** in separate spatial sectors | Coordinated magnetic stripe cloning cash-outs executed concurrently across Jakarta and Surabaya within an impossible 24-minute window. |
 
 ### Forensic Takeaways for Investigators
-1. **The Mule Funnel Signature (Ring Alpha)**: While individual \$2,800 transfers stay below traditional \$10,000 regulatory reporting thresholds, the 3D graph exposes an undeniable fan-in topology where 5 distinct accounts drain funds into a single accumulator node within 210 seconds.
+1. **The Mule Funnel Signature (Ring Alpha)**: While individual \$2,800 transfers stay below traditional \$10,000 regulatory reporting thresholds, the 3D graph exposes a clear fan-in topology where 5 distinct accounts drain funds into a single accumulator node within 210 seconds.
 2. **Device Hardware Convergence (Ring Beta)**: Relational SQL queries fail to easily flag accounts with different customer names and cities; however, the 3D graph immediately collapses all 5 accounts onto a single purple device node, exposing centralized bot automation.
 3. **Impossible Travel Dislocation (Ring Gamma)**: Physical ATM withdrawals in disparate islands appear as two distinct spatial cones, enabling compliance teams to freeze cloned debit cards before secondary cash-out waves occur.
 
@@ -150,7 +150,7 @@ Standard banking fraud detection architectures rely on relational SQL queries. W
 | **Direct Counterparty Lookup (1-Hop)** | Single `JOIN` on `account_id` (~12 ms) | In-memory adjacency lookup (<0.8 ms) | **15.0x Faster** |
 | **Secondary Mule Ring Traversal (2-Hop)** | Two nested self-joins with CTEs (~88 ms) | Recursive hash set traversal (<2.2 ms) | **40.0x Faster** |
 | **Full Syndicate Fan-In Isolation (3-Hop)** | Three recursive self-joins (~420 ms) | Breadth-First Search (BFS) (<6.5 ms) | **64.6x Faster** |
-| **Visual Cognitive Triage MTTR** | 35–45 minutes cross-referencing tables | **< 60 seconds** via holographic isolation | **42.0x Cycle Time Reduction** |
+| **Visual Cognitive Triage MTTR** | 35–45 minutes cross-referencing tables | **< 60 seconds** via 3D subgraph isolation | **42.0x Cycle Time Reduction** |
 | **Shared Device Takeover Detection** | Complex `GROUP BY device_id HAVING COUNT > 1` | Instantly visible as clustered purple hub | **Zero query overhead** |
 
 ---

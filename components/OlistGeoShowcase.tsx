@@ -92,7 +92,7 @@ export function OlistGeoShowcase() {
         </h3>
       </div>
 
-      {/* Map & Telemetry HUD Grid */}
+      {/* Map & State Metrics Grid */}
       <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 18, alignItems: "start", marginBottom: 18 }}>
         {/* Real Brazil Vector Map */}
         <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px", position: "relative" }}>
@@ -165,11 +165,11 @@ export function OlistGeoShowcase() {
           </div>
         </div>
 
-        {/* Real-Time Telemetry HUD */}
+        {/* Historical State Metrics Panel */}
         <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid var(--line)", paddingBottom: 10, marginBottom: 12 }}>
             <div>
-              <span className="mono" style={{ color: "var(--accent)", fontSize: 9 }}>STATE TELEMETRY</span>
+              <span className="mono" style={{ color: "var(--accent)", fontSize: 9 }}>STATE METRICS</span>
               <h4 style={{ fontSize: 18, color: "var(--ink-heading)", margin: "2px 0 0" }}>
                 {activeState.name} <span className="mono" style={{ fontSize: 12, color: "var(--accent)", border: "1px solid var(--accent)", padding: "1px 4px", borderRadius: 2 }}>[{activeState.uf}]</span>
               </h4>
@@ -234,7 +234,7 @@ export function OlistGeoShowcase() {
           {/* Logistics Insight Banner */}
           <div style={{ backgroundColor: "var(--accent-subtle)", border: "1px solid var(--accent)", padding: "10px 12px", borderRadius: 2 }}>
             <span className="mono" style={{ fontSize: 8, color: "var(--accent)", display: "block", textTransform: "uppercase" }}>
-              SUPPLY CHAIN TELEMETRY INSIGHT:
+              SUPPLY CHAIN LOGISTICS INSIGHT:
             </span>
             <p style={{ margin: "4px 0 0", color: "var(--ink)", fontSize: 11, lineHeight: 1.4 }}>
               {activeState.insight}

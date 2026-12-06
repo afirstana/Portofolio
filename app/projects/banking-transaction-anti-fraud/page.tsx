@@ -208,9 +208,9 @@ export default function BankingAntiFraudProjectPage() {
               <InteractiveSqlEngineViewer />
             </section>
 
-            {/* 09. Live Interactive Anomaly Sandbox & Risk Meter */}
+            {/* 09. Interactive Anomaly Sandbox & Risk Meter */}
             <section id="live-sandbox" className="case-stage payment-body-stage">
-              <p className="mono case-label">09. Live Interactive Anomaly Sandbox &amp; Risk Meter</p>
+              <p className="mono case-label">09. Interactive Anomaly Sandbox &amp; Risk Meter</p>
               <LiveAnomalySandbox />
             </section>
 

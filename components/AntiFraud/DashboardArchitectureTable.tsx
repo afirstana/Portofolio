@@ -34,10 +34,10 @@ const DASHBOARDS_DATA: DashboardRowInfo[] = [
     name: "Geographic Incident (43 Cities)",
     anchor: "dashboard-geographic",
     persona: "Regional Fraud Managers / Spatial Investigators",
-    coreObjective: "Full-width spatial radar projection of Indonesia isolating regional anomaly hotspots and telemetry.",
-    keyVisualizations: "Full-Width SVG Map, Mouse-Tracking Floating HUD, Island Region Slicers, City Dossier",
+    coreObjective: "Full-width spatial map projection of Indonesia isolating regional anomaly hotspots and exposure metrics.",
+    keyVisualizations: "Full-Width SVG Map, Mouse-Tracking City Tooltip, Island Region Slicers, City Summary",
     badge: "SPATIAL RADAR",
-    metricsSummary: "43 Metropolitan Cities • 6 Hotspots • Floating Hover HUD",
+    metricsSummary: "43 Metropolitan Cities • 6 Hotspots • Hover Tooltip",
     wireframeType: "atm-duration"
   },
   {
@@ -164,7 +164,6 @@ export function DashboardArchitectureTable() {
         >
           <div className="sneak-peek-header">
             <div className="sneak-peek-title-group">
-              <span className="pulse-dot" />
               <strong>{hoveredDashboard.number}. {hoveredDashboard.name.toUpperCase()}</strong>
             </div>
             <span className="sneak-peek-badge">{hoveredDashboard.badge}</span>

@@ -246,7 +246,7 @@ export function DrillDownInvestigationView({
                     onClick={() => setSelectedTx(tx)}
                     title="Click row to inspect 5-transaction account history below"
                   >
-                    <td><strong>{tx.transactionId} {isSelected ? "★" : ""}</strong></td>
+                    <td><strong>{tx.transactionId}</strong></td>
                     <td>{tx.accountId}</td>
                     <td className="time-col">{formatDateTime(tx.transactionDate)}</td>
                     <td className="amount-col">${tx.transactionAmount.toFixed(2)}</td>
@@ -310,7 +310,6 @@ export function DrillDownInvestigationView({
         <div className="account-history-context-panel mono">
           <div className="context-header">
             <div className="context-header-left">
-              <span className="pulse-dot" />
               <strong>INVESTIGATION CONTEXT: ACCOUNT {selectedTx.accountId}</strong>
               <span className="occ-tag">[{selectedTx.customerOccupation} • Age {selectedTx.customerAge}]</span>
             </div>
@@ -334,7 +333,6 @@ export function DrillDownInvestigationView({
 
           {auditActionNotice && (
             <div className="action-notice-box">
-              <span className="pulse-dot" />
               <span>{auditActionNotice}</span>
             </div>
           )}
@@ -346,7 +344,7 @@ export function DrillDownInvestigationView({
                 className={`history-card ${hTx.transactionId === selectedTx.transactionId ? "active-target" : ""}`}
               >
                 <div className="h-top">
-                  <span className="h-step">#{idx + 1} {hTx.transactionId === selectedTx.transactionId ? "★ CURRENT TARGET" : ""}</span>
+                  <span className="h-step">#{idx + 1} {hTx.transactionId === selectedTx.transactionId ? "CURRENT TARGET" : ""}</span>
                   <span className={`h-risk ${hTx.riskLevel.toLowerCase()}`}>{hTx.riskLevel} ({hTx.riskScore}/6)</span>
                 </div>
                 <div className="h-details">

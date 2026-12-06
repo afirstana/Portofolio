@@ -63,7 +63,6 @@ export function BankBranchDashboard() {
       <div className="fraud-dashboard-header">
         <div className="fraud-header-top mono">
           <div className="hud-badge">
-            <span className="pulse-dot" />
             <strong>03. BANK BRANCH OPERATIONS &amp; TELLER SURVEILLANCE CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
@@ -218,7 +217,7 @@ export function BankBranchDashboard() {
                   title={`Click to filter by ${occ.occupation}`}
                 >
                   <div className="occ-header">
-                    <strong className="occ-title">{occ.occupation} {isOccSelected ? "★" : ""}</strong>
+                    <strong className="occ-title">{occ.occupation}</strong>
                     <span className="occ-rate-pill red-badge">{occ.fraudRate.toFixed(2)}% Flagged</span>
                   </div>
                   <div className="occ-stats-sub">

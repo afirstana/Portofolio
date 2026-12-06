@@ -164,9 +164,9 @@ export function AtmChannelDashboard({ transactions }: AtmChannelDashboardProps) 
         {/* Visual 1: Specific ATM Anomaly Vector Distribution */}
         <div className="exec-chart-panel">
           <div className="panel-header mono">
-            <span className="panel-tag">ATM TELEMETRY • VECTOR ANALYSIS (CLICKABLE)</span>
+            <span className="panel-tag">ATM ANALYTICS • VECTOR ANALYSIS (CLICKABLE)</span>
             <h4>ATM Anomaly Heuristics Distribution</h4>
-            <p className="panel-sub">Click any vector below to isolate and filter matching ATM transactions in real time.</p>
+            <p className="panel-sub">Click any vector below to isolate and filter matching ATM transactions immediately.</p>
           </div>
 
           <div className="top-flags-list mono">
@@ -231,7 +231,7 @@ export function AtmChannelDashboard({ transactions }: AtmChannelDashboardProps) 
         {/* Visual 2: ATM Terminal Session Latency */}
         <div className="exec-chart-panel">
           <div className="panel-header mono">
-            <span className="panel-tag">ATM TELEMETRY • SESSION DURATION</span>
+            <span className="panel-tag">ATM ANALYTICS • SESSION DURATION</span>
             <h4>Physical ATM Session Latency (Seconds)</h4>
             <p className="panel-sub">Evaluating differences in cardholder interaction duration between legitimate and fraudulent operations.</p>
           </div>
@@ -294,7 +294,7 @@ export function AtmChannelDashboard({ transactions }: AtmChannelDashboardProps) 
               >
                 <div className="merchant-header">
                   <span className="m-idx">#{idx + 1}</span>
-                  <strong className="m-id">{city.city} Terminals {isCityActive ? "★ ACTIVE" : ""}</strong>
+                  <strong className="m-id">{city.city} Terminals {isCityActive ? "(ACTIVE)" : ""}</strong>
                   <span className="m-rate-tag">{city.rate.toFixed(1)}% Incident Rate</span>
                 </div>
                 <div className="m-bar-track">

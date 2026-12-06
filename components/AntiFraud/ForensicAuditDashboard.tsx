@@ -13,7 +13,6 @@ export function ForensicAuditDashboard() {
       <div className="fraud-dashboard-header">
         <div className="fraud-header-top mono">
           <div className="hud-badge">
-            <span className="pulse-dot" />
             <strong>05. FORENSIC TRANSACTION AUDIT &amp; DRILL-DOWN CONSOLE</strong>
           </div>
           <div className="hud-right-tags">

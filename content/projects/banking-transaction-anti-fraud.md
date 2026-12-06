@@ -1,7 +1,7 @@
 ---
 title: "Banking Anti-Fraud Detection & Transaction Surveillance"
 slug: "banking-transaction-anti-fraud"
-one_liner: "A financial crime surveillance architecture and 4-page Power BI dashboard evaluating 2,512 transactions across 495 accounts, powered by an 8-point SQL rule-based anomaly engine and real-time account risk scoring."
+one_liner: "A financial crime surveillance architecture and 4-page Power BI dashboard evaluating 2,512 transactions across 495 accounts, powered by an 8-point SQL rule-based anomaly engine and immediate account risk scoring."
 problem: "Banking transaction datasets in fraud operations frequently lack labeled ground-truth flags, preventing conventional supervised classification while operational compliance teams require immediate, auditable, and rule-governed transaction risk scoring across ATM, Branch, and Online channels."
 approach: "Architected a multi-layer SQL data transformation pipeline computing 8 domain-specific fraud indicators (amount surges >3x, login failures >=3, odd-hour timing, rapid succession <5m, new device/location combinations, and balance drains >70%); materialized 4 relational views and constructed a 4-page Power BI surveillance suite with interactive drill-downs and context history panels."
 impact: "Engineered an explainable, auditable risk scoring model (0–6 score) with automated risk tiering (Low/Medium/High), isolated multi-flag incident clusters with a sub-50ms query latency across 43 metropolitan locations, and provided compliance teams with instantaneous 5-transaction historical account profiling."
@@ -61,7 +61,7 @@ evidence:
   - slot: "03"
     kind: "dashboard"
     title: "Forensic Audit Trail & Case Review Console"
-    description: "Deterministic SAR-ready forensic inspection view with real-time account context and risk scoring."
+    description: "Deterministic SAR-ready forensic inspection view with immediate account context and risk scoring."
     alt: "Forensic audit table and risk assessment UI."
     image: ""
 ---
@@ -84,7 +84,7 @@ flowchart TD
         R1["01. Transaction Event"] --> R2["02. Settlement Batch"] --> R3["03. Customer Dispute"] --> R4["04. 30–90 Day Backlog"]
     end
     subgraph Proactive["Proactive SQL Stream Defense (0ms Latency)"]
-        P1["01. Transaction Event"] --> P2["02. 8-Point SQL Anomaly Flags"] --> P3["03. Real-Time Risk Score (0–6)"] --> P4["04. Instant Triage Surveillance HUD"]
+        P1["01. Transaction Event"] --> P2["02. 8-Point SQL Anomaly Flags"] --> P3["03. Immediate Risk Score (0–6)"] --> P4["04. Instant Triage Monitoring View"]
     end
 ```
 

@@ -462,7 +462,7 @@ export function AmazonDashboard() {
               <tbody>
                 {evaluation.models.map((item) => (
                   <tr className={item.name === evaluation.bestModel ? "amazon-best-model" : ""} key={item.name}>
-                    <td>{item.name}{item.name === evaluation.bestModel && <span className="mono"> ★ best</span>}</td>
+                    <td>{item.name}{item.name === evaluation.bestModel && <span className="mono"> (best)</span>}</td>
                     <td>{percent(item.accuracy)}</td>
                     <td>{percent(item.precision)}</td>
                     <td>{percent(item.recall)}</td>

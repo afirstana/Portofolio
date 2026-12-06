@@ -105,7 +105,7 @@ export default function FlightDelay2024OperationsPage() {
               National Operations Control &amp; Bottleneck Diagnostics
             </h2>
             <p className="fdml-studio-lede">
-              Live telemetry grid profiling 7,079,081 commercial flights across the continental United States. Use the interactive filter bar to drill through 15 major operating airlines, 12 operating months, and top origin hubs to examine cascading delay ripples, runway queuing friction, and diurnal compounding curves in real time.
+              Historical benchmark grid profiling 7,079,081 commercial flights across the continental United States. Use the interactive filter bar to drill through 15 major operating airlines, 12 operating months, and top origin hubs to examine cascading delay ripples, runway queuing friction, and diurnal compounding curves across 2024 BTS records.
             </p>
           </div>
 

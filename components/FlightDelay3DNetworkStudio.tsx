@@ -575,7 +575,7 @@ export function FlightDelay3DNetworkStudio({
         }}
       />
 
-      {/* Top HUD Toolbar — Minimalist & Problem Focused */}
+      {/* Top Control Toolbar — Minimalist & Problem Focused */}
       <div
         style={{
           position: "absolute",
@@ -677,7 +677,7 @@ export function FlightDelay3DNetworkStudio({
         </div>
       </div>
 
-      {/* Bottom Legend Telemetry Strip */}
+      {/* Bottom Legend Summary Strip */}
       <div
         className="mono"
         style={{
@@ -726,7 +726,7 @@ export function FlightDelay3DNetworkStudio({
             <span>STANDARD HUB / CORRIDOR</span>
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#94a3b8" }}>
-            <span>RADAR PINPOINTS &amp; CONTINENTAL BOUNDARY ACTIVE</span>
+            <span>HUB MARKERS &amp; CONTINENTAL BOUNDARY</span>
           </span>
         </div>
         <span>ORBIT: DRAG TO ROTATE • SCROLL TO ZOOM</span>

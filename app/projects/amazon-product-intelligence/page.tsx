@@ -87,7 +87,7 @@ export default function AmazonProductIntelligencePage() {
 
             {/* 03. Comprehensive Case Study Deep-Dive */}
             <section id="case-study" className="case-stage">
-              <p className="mono case-label">Analytical Dossier & Empirical Findings</p>
+              <p className="mono case-label">Empirical Analysis & Findings</p>
               <MarkdownBody source={project.body} />
             </section>
 

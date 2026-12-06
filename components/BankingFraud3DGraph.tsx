@@ -537,7 +537,7 @@ export function BankingFraud3DGraph() {
         </div>
       </div>
 
-      {/* Main Interactive 3D Canvas Area with Absolute HUD Controls */}
+      {/* Main Interactive 3D Canvas Area with Overlay Controls */}
       <div
         style={{
           position: "relative",
@@ -560,7 +560,7 @@ export function BankingFraud3DGraph() {
           style={{ width: "100%", height: "100%", cursor: "grab", display: "block" }}
         />
 
-        {/* HUD Top-Left: Telemetry Overview Badge */}
+        {/* Overlay Top-Left: Graph Overview Badge */}
         <div
           style={{
             position: "absolute",
@@ -578,9 +578,8 @@ export function BankingFraud3DGraph() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span className="pulse-dot" style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", backgroundColor: "#00f0ff", boxShadow: "0 0 6px #00f0ff" }} />
             <span className="mono" style={{ fontSize: 9.5, fontWeight: 700, color: "#00f0ff", letterSpacing: "0.06em" }}>
-              HOLOGRAPHIC SURVEILLANCE ENGINE
+              3D FINANCIAL CRIME GRAPH
             </span>
           </div>
           <span className="mono" style={{ fontSize: 11, color: "#ffffff", fontWeight: 700 }}>
@@ -591,7 +590,7 @@ export function BankingFraud3DGraph() {
           </span>
         </div>
 
-        {/* HUD Top-Right: Camera & Zoom Controls */}
+        {/* Overlay Top-Right: Camera & Zoom Controls */}
         <div
           style={{
             position: "absolute",
@@ -649,7 +648,7 @@ export function BankingFraud3DGraph() {
               style={{
                 fontSize: 9.5,
                 fontWeight: 700,
-                color: "var(--dim)",
+                color: "#94a3b8",
                 padding: "0 8px",
                 userSelect: "none"
               }}
@@ -802,7 +801,7 @@ export function BankingFraud3DGraph() {
           </button>
         </div>
 
-        {/* HUD Bottom-Left: Syndicate Ring Dossier (if selected) */}
+        {/* Overlay Bottom-Left: Syndicate Ring Profile (if selected) */}
         {selectedSyndicate && (
           <div
             style={{
@@ -843,7 +842,7 @@ export function BankingFraud3DGraph() {
           </div>
         )}
 
-        {/* HUD Bottom-Right: Selected Node Forensics Inspector */}
+        {/* Overlay Bottom-Right: Selected Node Inspector */}
         {selectedNode && (
           <div
             style={{

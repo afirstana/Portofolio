@@ -227,7 +227,7 @@ export function OlistPaymentInteractiveShowcase() {
       </div>
 
       {/* ========================================================================= */}
-      {/* TAB 1: INTERACTIVE PIE / DONUT CHART & FLOATING TELEMETRY                 */}
+      {/* TAB 1: INTERACTIVE PIE / DONUT CHART & CHANNEL METRICS                  */}
       {/* ========================================================================= */}
       {activeTab === "methods" && (
         <div>
@@ -248,14 +248,14 @@ export function OlistPaymentInteractiveShowcase() {
             }}
           >
             <span style={{ color: "var(--ink)", fontSize: 13, lineHeight: 1.5 }}>
-              <strong>Credit Cards drive 78.4% of total marketplace GMV</strong> (R$ 12.54M), while <strong>Boleto Bancário</strong> acts as the vital cash-based alternative (17.9% GMV). Hover over any pie slice to inspect live floating telemetry.
+              <strong>Credit Cards drive 78.4% of total marketplace GMV</strong> (R$ 12.54M), while <strong>Boleto Bancário</strong> acts as the vital cash-based alternative (17.9% GMV). Hover over any pie slice to inspect channel metrics.
             </span>
             <span className="mono" style={{ fontSize: 9.5, color: "var(--accent)", border: "1px solid var(--accent)", padding: "3px 8px", borderRadius: 2, whiteSpace: "nowrap" }}>
               N = 103,886 PAYMENTS (R$ 16.01M GMV)
             </span>
           </div>
 
-          {/* Side-by-Side: Interactive SVG Donut & Floating Telemetry Panel */}
+          {/* Side-by-Side: Interactive SVG Donut & Channel Metrics Panel */}
           <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1.3fr", gap: 20, alignItems: "start", marginBottom: 20 }}>
             {/* Left Box: SVG Pie / Donut Chart */}
             <div
@@ -384,7 +384,7 @@ export function OlistPaymentInteractiveShowcase() {
               </div>
             </div>
 
-            {/* Right Box: Floating Interactive Detail HUD Panel */}
+            {/* Right Box: Interactive Channel Detail Panel */}
             <div
               style={{
                 backgroundColor: "var(--surface-secondary)",
@@ -398,7 +398,7 @@ export function OlistPaymentInteractiveShowcase() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12, borderBottom: "1px solid var(--line)", paddingBottom: 10 }}>
                 <div>
                   <span className="mono" style={{ color: activeMethod.color, fontSize: 9.5, letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 700 }}>
-                    CHANNEL TELEMETRY HUD
+                    CHANNEL METRICS
                   </span>
                   <h4 style={{ fontSize: 18, color: "var(--ink-heading)", margin: "4px 0 0", fontWeight: 700 }}>
                     {activeMethod.method}

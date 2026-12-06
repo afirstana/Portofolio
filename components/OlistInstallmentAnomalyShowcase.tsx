@@ -80,7 +80,7 @@ export function OlistInstallmentAnomalyShowcase() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, borderBottom: "1px solid var(--line)", paddingBottom: 14, marginBottom: 18 }}>
         <div>
           <span className="mono" style={{ color: "var(--accent)", fontSize: 9.5, letterSpacing: "0.08em", fontWeight: 700 }}>
-            DIAGNOSTIC TELEMETRY • NON-LINEAR CHECKOUT BEHAVIOR
+            HISTORICAL BENCHMARK • NON-LINEAR CHECKOUT BEHAVIOR
           </span>
           <h3 style={{ fontSize: "clamp(18px, 2vw, 22px)", color: "var(--ink-heading)", letterSpacing: "-0.03em", margin: "3px 0 0", fontWeight: 700 }}>
             The 10x Installment Spike Anomaly Investigation
@@ -217,7 +217,7 @@ export function OlistInstallmentAnomalyShowcase() {
         </div>
       </div>
 
-      {/* Floating Interactive Live Telemetry HUD for Selected Tier */}
+      {/* Interactive Dataset Metrics Panel for Selected Tier */}
       <div
         style={{
           backgroundColor: "var(--surface-secondary)",
@@ -231,7 +231,7 @@ export function OlistInstallmentAnomalyShowcase() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10, borderBottom: "1px solid var(--line)", paddingBottom: 10, marginBottom: 12 }}>
           <div>
             <span className="mono" style={{ color: activeRow.isAnomaly ? "var(--accent)" : "var(--dim)", fontSize: 9.5, fontWeight: 700 }}>
-              SELECTED INSTALLMENT DEPTH TELEMETRY
+              SELECTED INSTALLMENT DEPTH METRICS
             </span>
             <h4 style={{ fontSize: 18, color: "var(--ink-heading)", margin: "2px 0 0", fontWeight: 700 }}>
               {activeRow.depth} Installment Tier

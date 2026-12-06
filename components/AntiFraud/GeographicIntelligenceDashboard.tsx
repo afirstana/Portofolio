@@ -97,7 +97,6 @@ export function GeographicIntelligenceDashboard() {
       <div className="dashboard-top-bar">
         <div className="top-bar-left">
           <div className="dashboard-tag-row">
-            <span className="pulse-dot" />
             <span className="db-tag">STANDALONE CONSOLE 02</span>
             <span className="db-subtag">GEOGRAPHIC SURVEILLANCE &amp; SPATIAL INTELLIGENCE</span>
           </div>
@@ -208,9 +207,8 @@ export function GeographicIntelligenceDashboard() {
       >
         <div className="map-card-header">
           <div className="map-header-left">
-            <span className="pulse-dot" />
             <strong>INTERACTIVE SPATIAL RADAR PROJECTION</strong>
-            <span className="map-view-hint">Hover any node for floating HUD &bull; Click to lock inspection</span>
+            <span className="map-view-hint">Hover any node for city metrics &bull; Click to lock inspection</span>
           </div>
           <div className="map-legend-row">
             <span className="legend-item"><span className="dot red" /> High Risk (&gt;=8 Incidents)</span>
@@ -395,7 +393,7 @@ export function GeographicIntelligenceDashboard() {
             </g>
           </svg>
 
-          {/* Mouse-Tracking Floating Glassmorphism Tooltip HUD */}
+          {/* Mouse-Tracking Floating Glassmorphism Tooltip */}
           {hoveredCity && (
             <div
               className="geo-mouse-floating-hud mono"
@@ -405,7 +403,6 @@ export function GeographicIntelligenceDashboard() {
               }}
             >
               <div className="floating-hud-header">
-                <span className="pulse-dot" />
                 <strong className="floating-hud-city">{hoveredCity.city.toUpperCase()}</strong>
                 <span className="floating-hud-region">{getCityRegion(hoveredCity.city)}</span>
               </div>
@@ -444,8 +441,7 @@ export function GeographicIntelligenceDashboard() {
         <div className="geo-city-inspection-dossier mono">
           <div className="dossier-top-bar">
             <div className="dossier-title-wrap">
-              <span className="pulse-dot" />
-              <strong>METROPOLITAN SURVEILLANCE DOSSIER: {selectedCity.city.toUpperCase()}</strong>
+              <strong>METROPOLITAN RISK SUMMARY: {selectedCity.city.toUpperCase()}</strong>
               <span className="dossier-region-pill">{getCityRegion(selectedCity.city)} Territory</span>
             </div>
             <div className="dossier-coords-wrap">
@@ -500,7 +496,7 @@ export function GeographicIntelligenceDashboard() {
         </div>
       ) : (
         <div className="geo-empty-selection-card mono">
-          <span>Select any city pin or region pill above to isolate local terminal telemetries and recent incident logs.</span>
+          <span>Select any city pin or region pill above to isolate local terminal metrics and recent incident logs.</span>
         </div>
       )}
 

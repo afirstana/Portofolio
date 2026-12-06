@@ -15,10 +15,10 @@ type ParticipantRecord = {
 
 const MOCK_ROSTER: ParticipantRecord[] = [
   { id: "1", name: "Dr. Helena Rossi", role: "Keynote Speaker", event: "International Data Engineering Symposium 2024", date: "November 14, 2024", cert_id: "CERT-2024-8841A" },
-  { id: "2", name: "Alexandre Silva", role: "Participant (Honors)", event: "Advanced Python Automation Masterclass", date: "November 14, 2024", cert_id: "CERT-2024-8842B" },
+  { id: "2", name: "Alexandre Silva", role: "Participant (Honors)", event: "Advanced Python Automation Workshop", date: "November 14, 2024", cert_id: "CERT-2024-8842B" },
   { id: "3", name: "Beatriz Mendonça", role: "Workshop Lead", event: "High-Throughput ETL & Pipeline Architecture", date: "November 14, 2024", cert_id: "CERT-2024-8843C" },
   { id: "4", name: "Gabriel Santos", role: "Participant", event: "Distributed Database & SQL Optimization", date: "November 14, 2024", cert_id: "CERT-2024-8844D" },
-  { id: "5", name: "Mariana Oliveira", role: "Panelist", event: "AI & Autonomous Agentic Workflow Summit", date: "November 14, 2024", cert_id: "CERT-2024-8845E" },
+  { id: "5", name: "Mariana Oliveira", role: "Panelist", event: "Applied Data & Workflow Automation Summit", date: "November 14, 2024", cert_id: "CERT-2024-8845E" },
 ];
 
 export function CertificateInteractiveShowcase() {
@@ -98,7 +98,7 @@ export function CertificateInteractiveShowcase() {
           DESKTOP AUTOMATION ENGINE • PYTHON (CUSTOMTKINTER + REPORTLAB + PILLOW)
         </span>
         <h3 style={{ fontSize: "clamp(18px, 2.2vw, 24px)", color: "var(--ink-heading)", letterSpacing: "-0.03em", margin: "3px 0 0" }}>
-          Interactive Certificate Canvas & Live Batch Compilation Simulator
+          Interactive Certificate Canvas & Batch Compilation Simulator
         </h3>
       </div>
 
@@ -107,7 +107,7 @@ export function CertificateInteractiveShowcase() {
         {/* Left Column: Live Certificate Canvas Preview */}
         <div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-            <span className="mono" style={{ color: "var(--dim)", fontSize: 9 }}>LIVE 300-DPI VECTOR CANVAS PREVIEW</span>
+            <span className="mono" style={{ color: "var(--dim)", fontSize: 9 }}>300-DPI VECTOR CANVAS PREVIEW</span>
             <div style={{ display: "flex", gap: 6 }}>
               {(["obsidian", "gold", "emerald"] as TemplateTheme[]).map((theme) => (
                 <button
@@ -189,7 +189,6 @@ export function CertificateInteractiveShowcase() {
 
                 {/* Digital Verified Seal */}
                 <div style={{ display: "flex", alignItems: "center", gap: 4, backgroundColor: themeStyles.sealBg, border: `1px solid ${themeStyles.sealBorder}`, padding: "2px 6px", borderRadius: 3 }}>
-                  <span style={{ fontSize: 9, color: themeStyles.accentText }}>★</span>
                   <span className="mono" style={{ fontSize: 7, color: "#ffffff", letterSpacing: "0.08em" }}>VERIFIED VECTOR ID</span>
                 </div>
 
@@ -302,7 +301,7 @@ export function CertificateInteractiveShowcase() {
               />
             </div>
 
-            {/* Telemetry Output */}
+            {/* Compilation Output */}
             {generationComplete ? (
               <div style={{ backgroundColor: "var(--accent-subtle)", border: "1px solid var(--accent)", padding: "8px 10px", borderRadius: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>

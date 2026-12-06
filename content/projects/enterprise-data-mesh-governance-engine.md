@@ -1,7 +1,7 @@
 ---
 title: "Enterprise Data Mesh Architecture & Federated Governance Engine"
 slug: "enterprise-data-mesh-governance-engine"
-one_liner: "Decentralized Enterprise Data Mesh blueprint for PT NusaFinance—splitting a central monolith into 5 autonomous domain data products with CI-enforced ODCS contracts, sub-15m Risk 360 queries, and 100% UU PDP No. 27/2022 masking compliance."
+one_liner: "Decentralized Enterprise Data Mesh blueprint for PT NusaFinance—splitting a central monolith into 5 self-managed domain data products with CI-enforced ODCS contracts, sub-15m Risk 360 queries, and 100% UU PDP No. 27/2022 masking compliance."
 problem: "Tim data engineering terpusat di PT NusaFinance mengalami bottleneck parah: backlog laporan risiko pembiayaan alat berat memakan waktu 3–6 minggu, terjadi 14 insiden silent schema breakage per bulan, serta risiko pelanggaran regulasi UU PDP No. 27/2022 dan OJK akibat bocornya NIK dan data sensitif debitur tanpa masking."
 approach: "Menerapkan arsitektur Data Mesh dengan 4 pilar Zhamak Dehghani: membagi ekosistem ke 5 domain bisnis otonom (Leasing, Heavy Equipment, Risk, CRM, Finance) menggunakan Domain-Driven Design (DDD), Open Data Contract Standard (ODCS) sebagai CI build-gate di GitHub Actions, isolasi schema PostgreSQL, dan federasi kueri analitik in-memory Trino."
 impact: "Memangkas lead time analisis risiko lintas domain dari 3–6 minggu menjadi <15 menit (-99.8%), meniadakan insiden schema drift (14/bulan menjadi 0), mencapai 100% kepatuhan masking NIK sesuai UU PDP, menurunkan TCO infrastruktur analitik sebesar 35.9% (hemat $66,000/tahun), dan meningkatkan skor kegunaan DATSIS dari 2.15 menjadi 4.67 / 5.00."
@@ -445,7 +445,7 @@ Zhamak Dehghani menetapkan kriteria **DATSIS** untuk menguji apakah suatu datase
 ```
 HASIL EVALUASI DATSIS KESELURUHAN:
 • Skor Rata-rata Mesh: 4.67 / 5.00 (Meningkat +117% dibandingkan Monolith lama: 2.15 / 5.00)
-• Data Product Terbaik: crm_dp.borrower_directory (4.85 / 5.00 berkat perlindungan UU PDP sempurna)
+• Data Product Terbaik: crm_dp.borrower_directory (4.85 / 5.00 berkat perlindungan UU PDP penuh)
 ```
 
 ---
@@ -543,7 +543,7 @@ Bagian ini dirancang khusus untuk persiapan wawancara tingkat **Senior Data Arch
 
 ### Q05: "Apa perbedaan mendasar antara Data Lakehouse (Databricks/Delta) dan Data Mesh?"
 > **Model Jawaban Arsitek**:
-> **Data Lakehouse adalah tumpukan teknologi (technology stack)**, sedangkan **Data Mesh adalah model operasi organisasi dan model arsitektur operasional (operating model)**. Sebuah perusahaan bisa saja membangun Data Lakehouse canggih namun tetap dikelola oleh satu tim data monolitik yang kewalahan. Bahkan, **Data Mesh bisa dibangun MENGGUNAKAN teknologi Lakehouse**! Di arsitektur kami, PostgreSQL dan Apache Iceberg berfungsi sebagai media penyimpanan (Lakehouse primitives), sementara Data Mesh mengatur bagaimana tim domain mengelola, mengontrak, dan menyajikan data tersebut.
+> **Data Lakehouse adalah tumpukan teknologi (technology stack)**, sedangkan **Data Mesh adalah model operasi organisasi dan model arsitektur operasional (operating model)**. Sebuah perusahaan bisa saja membangun Data Lakehouse yang matang namun tetap dikelola oleh satu tim data monolitik yang kewalahan. Bahkan, **Data Mesh bisa dibangun MENGGUNAKAN teknologi Lakehouse**! Di arsitektur kami, PostgreSQL dan Apache Iceberg berfungsi sebagai media penyimpanan (Lakehouse primitives), sementara Data Mesh mengatur bagaimana tim domain mengelola, mengontrak, dan menyajikan data tersebut.
 
 ### Q06: "Bagaimana cara memotivasi tim pengembang domain agar mau merawat datanya sebagai produk dan tidak menganggapnya beban tambahan?"
 > **Model Jawaban Arsitek**:

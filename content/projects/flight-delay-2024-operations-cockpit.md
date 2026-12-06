@@ -2,8 +2,8 @@
 title: "Flight Delay 2024 — National Airline Operations Control & Bottleneck Dashboard"
 slug: "flight-delay-2024-operations-cockpit"
 one_liner: "An interactive operational control cockpit analyzing 7,079,081 U.S. domestic commercial flights across 15 operating carriers, 348 origin hubs, and 103.8 million minutes of delay attribution."
-problem: "Commercial airline networks operate under hyper-fragile schedule buffers where minor morning disruptions cascade downstream across consecutive flight rotations, generating over 103.8 million minutes of delay annually without transparent operational attribution for dispatchers and travelers."
-approach: "Engineered a client-side interactive operational control cockpit powered by a 65 KB multi-dimensional pre-aggregated JSON cube synthesized from 7.08 million Bureau of Transportation Statistics flight records, featuring real-time multi-slicing across 15 carriers, 12 months, and top 15 hub bottlenecks."
+problem: "Commercial airline networks operate under tightly coupled schedule buffers where minor morning disruptions cascade downstream across consecutive flight rotations, generating over 103.8 million minutes of delay annually without transparent operational attribution for dispatchers and travelers."
+approach: "Engineered a client-side interactive operational control cockpit powered by a 65 KB multi-dimensional pre-aggregated JSON cube synthesized from 7.08 million Bureau of Transportation Statistics flight records, featuring interactive multi-slicing across 15 carriers, 12 months, and top 15 hub bottlenecks."
 impact: "Demonstrated instant multi-dimensional slicing across 7.08M flights, isolating Late Aircraft ripple propagation as the #1 delay driver (40.44% of total delay minutes, 41.97M min), uncovering a 3.3x diurnal delay escalation from morning (8.9%) to evening (29.8%), and pinpointing severe runway taxi-out bottlenecks at Chicago O'Hare (23.79m) and LaGuardia (23.46m)."
 category: "Data Systems & Aviation Analytics"
 tools:
@@ -202,7 +202,7 @@ def build_operational_cube(csv_path: str) -> dict:
     hourly_agg = {h: {'flights': 0, 'delayed': 0, 'taxi_out': 0.0} for h in range(24)}
     
     for chunk in pd.read_csv(csv_path, chunksize=250_000, usecols=['OP_CARRIER', 'DEP_HOUR', 'ARR_DELAY_NEW', 'TAXI_OUT']):
-        # Compute real-time running aggregates across dimensions
+        # Compute running aggregates across dimensions
         pass
         
     return {"macro_kpis": {...}, "carriers": [...], "hourly": [...]}

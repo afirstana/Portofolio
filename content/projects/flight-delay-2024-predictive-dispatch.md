@@ -82,7 +82,7 @@ Reactive Dispatch Paradigm | Post-Pushback Scramble (\$4,200/flight exposure)
 [01. Pushback Event | T-00:00 gate departure] ➔ [02. Delay Realized | +45m unmitigated ground ripple] ➔ [03. Taxiway Metering | Trapped in tarmac queue] ➔ [04. Hub Connection Break | Downstream crew and passenger misconnects]
 
 Proactive ML Dispatch Engine | Pre-Flight Risk Interception (Zero Leakage)
-[01. Pre-Flight Evaluation | T-02:00 prior to boarding] ➔ [02. Dual-Stage Gate | Evaluated against threshold τ* = 0.20] ➔ [03. Tactical Mitigation | Advance departure slot & inject buffer] ➔ [04. Turnaround Protected | Zero downstream ripple propagation]
+[01. Pre-Flight Evaluation | T-02:00 prior to boarding] ➔ [02. Dual-Stage Gate | Evaluated against threshold τ* = 0.20] ➔ [03. Operational Mitigation | Advance departure slot & inject buffer] ➔ [04. Turnaround Protected | Zero downstream ripple propagation]
 ```
 
 The fundamental failure of legacy operations is timing: by the time an aircraft is visibly held in an active taxi-out line at Chicago O'Hare (`ORD`) or Dallas/Fort Worth (`DFW`), ground options have evaporated. Mitigations must be executed **pre-departure** ($T-120$ to $T-60$ minutes), before passengers board, before catering doors seal, and before ATC assigns a metering slot.
@@ -151,9 +151,9 @@ We evaluated three model architectures across the out-of-time test fold: an $L_2
 | **HistGradientBoosting (Calibrated)** | **0.6174** | **0.2350** | 0.1457 | **0.0349** | **0.3256** | **72.8%** | **0.34 ms** |
 
 ### Key Empirical Findings
-1. **The Default Threshold Trap ($\tau = 0.50$)**: Because real-world delay rates hover between $17\text{--}24\%$, evaluating any model at the default symmetric cutoff of $0.50$ produces catastrophic recall ($< 2.0\%$). The models are heavily penalized by standard accuracy metrics.
-2. **Gradient Boosting Supremacy**: Histogram-based gradient boosting captured non-linear interactions between afternoon departure hours and congested origin hubs (e.g. `ORD` and `DFW` during 17:00–19:00), outperforming linear baselines across ROC-AUC and peak F1.
-3. **Sub-Millisecond Inference**: Model parameter quantization enables real-time client-side execution in under $0.5\text{ ms}$, removing all server-side microservice bottlenecks.
+1. **The Default Threshold Trap ($\tau = 0.50$)**: Because real-world delay rates hover between $17\text{--}24\%$, evaluating any model at the default symmetric cutoff of $0.50$ produces severe recall loss ($< 2.0\%$). The models are heavily penalized by standard accuracy metrics.
+2. **Gradient Boosting Benchmark**: Histogram-based gradient boosting captured non-linear interactions between afternoon departure hours and congested origin hubs (e.g. `ORD` and `DFW` during 17:00–19:00), outperforming linear baselines across ROC-AUC and peak F1.
+3. **Sub-Millisecond Inference**: Model parameter quantization enables low-latency client-side execution in under $0.5\text{ ms}$, removing all server-side microservice bottlenecks.
 
 ---
 
@@ -209,7 +209,7 @@ $$\text{Cost}_{\text{fleet}}(\tau) = C_{FN} \times \text{FN}(\tau) + C_{FP} \tim
 | 0.50 | Naive Symmetric | 27.2% | 1.9% | 184 | 492 | 9,676 | \$41.0M | +\$0.4M |
 | *Naive* | *Zero Intervention* | *0.0%* | *0.0%* | *0* | *0* | *9,860* | *\$41.4M* | *Baseline (\$0)* |
 
-At the cost-minimizing threshold of $\mathbf{\tau^* = 0.20}$, total operational expenses drop from **\$41.4M** (naive baseline) to **\$32.9M**, generating a **\$8.5M net cash savings** over the 4-month test window (annualized to **\$25.5M/year**). The interactive threshold curve in Tab 2 allows operations teams to simulate real-time adjustments to asymmetric cost parameters ($C_{FN}$ vs $C_{FP}$).
+At the cost-minimizing threshold of $\mathbf{\tau^* = 0.20}$, total operational expenses drop from **\$41.4M** (naive baseline) to **\$32.9M**, generating a **\$8.5M net cash savings** over the 4-month test window (annualized to **\$25.5M/year**). The interactive threshold curve in Tab 2 allows operations teams to simulate dynamic adjustments to asymmetric cost parameters ($C_{FN}$ vs $C_{FP}$).
 
 ---
 
@@ -219,9 +219,9 @@ To safeguard against degraded operational reliability in live flight dispatch, t
 
 1. **Seasonal Drift Monitoring (Population Stability Index)**:
    - Evaluates PSI across monthly feature distributions. If $\text{PSI} > 0.15$ on origin airport taxi queues or carrier turnaround metrics (common during winter storms), the engine automatically alerts the operations team.
-2. **Real-Time Client-Side Decoupling**:
+2. **Client-Side Inference Decoupling**:
    - The interactive engine runs client-side inside the browser sandbox using quantized linear coefficients and pre-computed risk tensors. Network outages between AOC dispatchers and cloud data warehouses do not disrupt flight decisioning.
 3. **Adversarial Input Sanitization**:
    - Guardrails clip abnormal inputs (e.g. invalid hour values or unrecognized IATA codes) to national fallback baselines, guaranteeing deterministic predictions without runtime exceptions.
 4. **Human-in-the-Loop Override Policy**:
-   - The ML output provides an **advisory directive** (e.g. "Advance slot by 45 min", "Inject 20m ground buffer"), allowing licensed FAA dispatchers to accept, adjust, or override recommendations based on live ATC tactical briefings.
+   - The ML output provides an **advisory directive** (e.g. "Advance slot by 45 min", "Inject 20m ground buffer"), allowing licensed FAA dispatchers to accept, adjust, or override recommendations based on live ATC operational briefings.

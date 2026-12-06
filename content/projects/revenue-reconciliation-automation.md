@@ -30,7 +30,7 @@ system:
   - label: "04. Automated Executive Audit Sheet"
     value: "Generates color-coded Excel dashboards with KPI summaries and drill-down audit tabs via Openpyxl"
 lessons:
-  - "Bi-directional discrepancy classification (identifying both missing-in-system and missing-in-source) is essential for bulletproof audit compliance."
+  - "Bi-directional discrepancy classification (identifying both missing-in-system and missing-in-source) is essential for validated audit compliance."
   - "Decoupling ingestion normalization from reconciliation rules allows the pipeline to adapt quickly to evolving tax regulations and invoice formats."
   - "Automated Excel generation with pre-styled conditional formatting accelerates finance team adoption far more effectively than raw database tables."
 preview:
@@ -162,6 +162,6 @@ The Python engine compiles audit deliverables into an automated Microsoft Excel 
 
 ## 06. Strategic Financial Engineering Lessons
 
-1. **Bi-Directional Discrepancy Classification**: Reconciling both *missing-in-system* and *missing-in-source* is essential for bulletproof tax audit compliance.
+1. **Bi-Directional Discrepancy Classification**: Reconciling both *missing-in-system* and *missing-in-source* is essential for audit-ready tax compliance.
 2. **Decouple Normalization from Rules**: Separating text regex cleaning from tax matching rules allows the engine to adapt swiftly to changing invoice formats.
 3. **Executive-Friendly Output Formats**: Delivering styled, conditional-formatted Excel workbooks drives faster finance team adoption than raw database queries.

@@ -63,7 +63,7 @@ const LESSONS_DATA: LessonCardItem[] = [
     executiveSummary:
       "Monolithic dashboards paralyze operators. Decoupling specialized consoles slashes mean time to incident resolution.",
     rationale:
-      "Combining macro executive portfolios, ATM hardware telemetry, teller slips, and cyber bot logs into one cluttered screen slows down response teams. Structuring 5 independent standalone consoles tailored specifically for CROs, ATM managers, Branch supervisors, and AML investigators accelerates incident triage.",
+      "Combining macro executive portfolios, ATM hardware logs, teller slips, and cyber bot logs into one cluttered screen slows down response teams. Structuring 5 independent standalone consoles tailored specifically for CROs, ATM managers, Branch supervisors, and AML investigators accelerates incident triage.",
     operationalRule: "5 Dedicated Standalone Consoles",
     businessOutcome: "4.2x Faster Mean Time to Resolution (MTTR)"
   }
@@ -76,7 +76,6 @@ export function HighImpactLessonsCards({ lessons }: { lessons?: string[] }) {
       <div className="lessons-readable-header">
         <div className="lessons-readable-title-block">
           <div className="lessons-pill-tag">
-            <span className="live-dot" />
             <span>EXECUTIVE STRATEGY &amp; GOVERNANCE</span>
           </div>
           <h3 className="lessons-readable-h3">09. Strategic Engineering &amp; Governance Lessons</h3>

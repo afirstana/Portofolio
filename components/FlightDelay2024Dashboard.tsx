@@ -993,7 +993,7 @@ export function FlightDelay2024Dashboard() {
           }}
         >
           <span>{sortedCarriers.length} REPORTING CARRIERS • TOP-DOWN SCROLL (STICKY HEADER)</span>
-          <span>↕ SCROLL CONTAINER • CLICK ROW TO FILTER TELEMETRY</span>
+          <span>↕ SCROLL CONTAINER • CLICK ROW TO FILTER METRICS</span>
         </div>
       </section>
 

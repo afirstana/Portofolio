@@ -31,7 +31,7 @@ system:
 lessons:
   - "In Latin American e-commerce, installment financing is an essential AOV growth engine: customers frequently use 7–10x installments to acquire high-ticket items that would otherwise be abandoned."
   - "Abrupt volume spikes at round installment numbers (e.g. 5,328 orders at 10x) reveal checkout UI defaults and psychological anchoring rather than organic consumer preference."
-  - "Boleto Bancário is an irreplaceable cash-based financial lifeline (19.0% volume) serving underbanked demographics and price-sensitive shoppers avoiding credit interest."
+  - "Boleto Bancário is an essential cash-based financial rail (19.0% volume) serving underbanked demographics and price-sensitive shoppers avoiding credit interest."
 preview:
   eyebrow: "Payment & Installment Engine"
   metrics:
@@ -84,7 +84,7 @@ Across 103,886 payment transaction records totaling **R\$ 16,008,872.12 GMV**, t
 | **Total Baseline** | **103,886** | **100.0%** | **R$ 16,008,872.20** | **100.0%** | **R$ 154.10** | **—** |
 
 ### Channel Ecosystem Insights:
-- **Credit Card Dominance (78.4% GMV)**: The only payment rail supporting multi-month installment plans, making it the indispensable conversion vehicle for high-ticket catalog items.
+- **Credit Card Dominance (78.4% GMV)**: The only payment rail supporting multi-month installment plans, making it the primary conversion vehicle for high-ticket catalog items.
 - **Boleto Bancário as Essential Cash Rail (19.0% Volume)**: Capturing nearly a fifth of transactions, Boleto serves unbanked consumers and disciplined shoppers avoiding credit debt.
 - **Vouchers as Secondary Co-Payment Rails (5.6% Volume)**: Low average ticket (R\$ 65.70), reflecting customer service credits and promotional cashbacks paired with primary credit cards.
 
@@ -140,7 +140,7 @@ Analyzing the installment depth curve reveals an abrupt spike at **10x installme
 | **8x** | 4,268 | 4.11% | Minor Secondary Bump | Common merchant promo threshold |
 | **9x** | 644 | 0.62% | Sharp Valley Trough | Steep drop before boundary |
 | **10x** | **5,328** | **5.13%** | **NON-LINEAR SPIKE** | **+727% Surge over 9x (0% Interest Ceiling & UI Default)** |
-| **11–24x** | 326 | 0.31% | Ultra Long-Tail | Interest-bearing debt cliff |
+| **11–24x** | 326 | 0.31% | Extended-Tenor Tail | Interest-bearing debt cliff |
 
 ### Root-Cause Triangulation:
 1. **Merchant 0% Interest (*Sem Juros*) Ceiling**: In Brazilian retail banking, 10 installments is the traditional maximum ceiling for interest-free financing. Beyond 10x, compound interest fees create an acute demand cliff.
@@ -151,7 +151,7 @@ Analyzing the installment depth curve reveals an abrupt spike at **10x installme
 
 ## 05. Category Financing Sensitivity Matrix
 
-High-consideration durable goods exhibit profound dependence on multi-month installment financing:
+High-consideration durable goods exhibit strong dependence on multi-month installment financing:
 
 | Category Name | Credit Orders | Avg Installments | Avg Order Value (R$) | Category Classification |
 | :--- | :---: | :---: | :---: | :--- |

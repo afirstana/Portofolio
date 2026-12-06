@@ -62,7 +62,6 @@ export function ExecutivePortfolioDashboard() {
       <div className="fraud-dashboard-header">
         <div className="fraud-header-top mono">
           <div className="hud-badge">
-            <span className="pulse-dot" />
             <strong>01. EXECUTIVE PORTFOLIO SURVEILLANCE CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
@@ -73,7 +72,7 @@ export function ExecutivePortfolioDashboard() {
 
         <div className="standalone-header-bar">
           <p className="standalone-header-sub">
-            Interactive macro risk surveillance console. Click any <strong>month bar</strong>, <strong>risk tier</strong>, <strong>flag reason</strong>, or <strong>city chip</strong> to dynamically cross-filter all 5 KPI cards and telemetry views.
+            Interactive macro risk surveillance console. Click any <strong>month bar</strong>, <strong>risk tier</strong>, <strong>flag reason</strong>, or <strong>city chip</strong> to dynamically cross-filter all 5 KPI cards and metric views.
           </p>
 
           {/* Interactive Slicer Bar */}
@@ -200,7 +199,7 @@ export function ExecutivePortfolioDashboard() {
           <div className="panel-header mono">
             <div className="panel-header-flex">
               <div>
-                <span className="panel-tag">VISUAL 01 • TEMPORAL TELEMETRY</span>
+                <span className="panel-tag">VISUAL 01 • TEMPORAL TRENDS</span>
                 <h4>Monthly Transaction &amp; Anomaly Trends (2023)</h4>
               </div>
               {selectedMonth && (

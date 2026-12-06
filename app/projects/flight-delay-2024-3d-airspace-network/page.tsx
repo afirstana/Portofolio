@@ -19,7 +19,7 @@ export const dynamicParams = false;
 export const metadata: Metadata = {
   title: "Flight Delay 2024 — 3D National Airspace Delay Topology & Rotational Ripple Manifold — Abimael.Data",
   description:
-    "An interactive 3D WebGL airspace topology mapping 7.08 million commercial flights across the top 30 mega hubs and 50 strategic corridors with taxi elevation pillars and real-time turnaround ripple flow.",
+    "An interactive 3D WebGL airspace topology mapping 7.08 million commercial flights across the top 30 mega hubs and 50 strategic corridors with taxi elevation pillars and animated turnaround ripple flow.",
   alternates: { canonical: `/projects/${slug}/` },
   openGraph: {
     title: "Flight Delay 2024 — 3D National Airspace Delay Topology & Rotational Ripple Manifold — Abimael.Data",
@@ -104,7 +104,7 @@ export default function FlightDelay3DAirspacePage() {
               National Airspace Delay Topology &amp; Great-Circle Ripple Studio
             </h2>
             <p className="fdml-studio-lede">
-              3D WebGL spatial visualization modeling continental flight corridors and surface runway bottlenecks. Vertical cylinder pillars scale directly with empirical taxi-out duration (isolating Chicago ORD at 23.8m and New York LGA at 23.5m), while 50 parabolic great-circle flight arcs illustrate real-time late-aircraft ripple propagation across high-density airline routes.
+              3D WebGL spatial visualization modeling continental flight corridors and surface runway bottlenecks. Vertical cylinder pillars scale directly with empirical taxi-out duration (isolating Chicago ORD at 23.8m and New York LGA at 23.5m), while 50 parabolic great-circle flight arcs illustrate historical late-aircraft ripple propagation across high-density airline routes.
             </p>
           </div>
 

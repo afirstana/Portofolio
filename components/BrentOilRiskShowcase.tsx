@@ -23,7 +23,7 @@ const RISK_TABLE_DATA: RiskMetricRow[] = [
     gaussian: "3.00 (Mesokurtic)",
     delta: "+1,414% Excess Kurtosis",
     status: "danger",
-    takeaway: "Extreme non-Gaussian fat tails; catastrophic black-swan price collapses occur 15x more frequently than normal distributions predict.",
+    takeaway: "Extreme non-Gaussian fat tails; acute black-swan price collapses occur 15x more frequently than normal distributions predict.",
   },
   {
     id: "var_99",
@@ -569,7 +569,7 @@ export function BrentOilRiskShowcase() {
             </div>
           </div>
 
-          {/* Detailed Selected Metric Dossier Box */}
+          {/* Detailed Selected Metric Summary Box */}
           <div style={{ marginTop: 10, backgroundColor: "var(--panel)", border: "1px solid var(--line)", borderRadius: 3, padding: "8px 12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 3 }}>
               <span className="mono" style={{ fontSize: 8.5, color: "var(--accent)", fontWeight: 700 }}>

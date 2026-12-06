@@ -71,7 +71,7 @@ evidence:
 
 ## 01. Empirical Dataset Landscape & Quality Invariants
 
-The snapshot dataset comprises **1,465 catalog records** across **1,351 unique product entities**. The pipeline enforces rigorous schema integrity checks before performing any downstream aggregations:
+The snapshot dataset comprises **1,465 catalog records** across **1,351 unique product entities**. The pipeline enforces systematic schema integrity checks before performing any downstream aggregations:
 
 ```mermaid
 flowchart LR
@@ -145,4 +145,4 @@ To eliminate recurring cloud inference costs and avoid cold-start delays:
 
 1. **Descriptive Rigor Over Speculative Claims**: Portfolio analytics must remain grounded in observed catalog data without fabricating speculative sales volumes or conversion rates.
 2. **Expose Data Quality Limits**: Rather than concealing missing attributes with aggressive synthetic imputation, surfacing data completeness metrics builds greater engineering trust.
-3. **Lightweight Static Delivery**: Complex machine learning workflows can be delivered statically to web clients, providing lightning-fast user experiences with zero server maintenance.
+3. **Lightweight Static Delivery**: Complex machine learning workflows can be delivered statically to web clients, providing low-latency user experiences with zero server maintenance.

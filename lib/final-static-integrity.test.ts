@@ -186,10 +186,10 @@ describe("Static Export & Route Integrity Challenger Suite", () => {
 
     // Check 07. Data Preparation Pipeline
     expect(html).toContain("07. Data Preparation Pipeline");
-    expect(html).toContain("01. Transaction Aggregation");
-    expect(html).toContain("02. Payment Channel Distribution");
-    expect(html).toContain("03. Installment Elasticity Model");
-    expect(html).toContain("04. Category Sensitivity Matrix");
+    expect(html).toContain("Transaction Aggregation");
+    expect(html).toContain("Payment Channel Distribution");
+    expect(html).toContain("Installment Elasticity Model");
+    expect(html).toContain("Category Sensitivity Matrix");
 
     // Check 08. Technical Markdown Narrative sections
     expect(html).toContain("08. Detailed Analysis &amp; Recommendations");

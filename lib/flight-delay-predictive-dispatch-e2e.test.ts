@@ -203,6 +203,7 @@ describe("Flight Delay 2024 (Part 3) — End-to-End Enterprise System Verificati
 
       expect(interactiveCss).toContain("scroll-margin-top: 168px;");
       expect(interactiveCss).toContain("max-width: 840px;");
+      expect(interactiveCss).toContain("text-transform: none;");
     });
   });
 

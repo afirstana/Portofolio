@@ -9019,10 +9019,12 @@ html[data-theme="light"] .fdml-studio {
   background: var(--surface-secondary);
   border: 1px solid var(--line);
   border-radius: 6px;
+  font-family: var(--font-mono), monospace;
   font-size: clamp(14px, 1.35vw, 15.5px);
   font-weight: 600;
   color: var(--ink-heading);
   text-align: center;
+  text-transform: none;
   letter-spacing: 0.02em;
   overflow-x: auto;
   white-space: pre-wrap;

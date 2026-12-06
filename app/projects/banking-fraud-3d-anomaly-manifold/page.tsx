@@ -110,79 +110,59 @@ export default function BankingFraud3DAnomalyPage() {
           </div>
         </div>
 
-        {/* Telemetry Summary Banner */}
+        {/* Telemetry Summary Strip */}
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 1,
-            backgroundColor: "var(--line)",
-            border: "1px solid var(--line)",
-            margin: "0 0 40px",
-            borderRadius: 3,
-            overflow: "hidden",
-          }}
+          className="fdml-kpi-strip"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}
         >
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              ANALYZED TRANSACTIONS
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              2,512 Txns
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Amount, Time &amp; Flags</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">ANALYZED TRANSACTIONS</span>
+            <strong className="fdml-kpi-val mono">2,512 Txns</strong>
+            <span className="fdml-kpi-sub">Amount, Time &amp; Flags</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              FEATURE SPACE
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#00f0ff", display: "block", marginTop: 4 }}>
-              3D Euclidean (R³)
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Amount × Hour × Risk</span>
+          <div className="fdml-kpi-card is-highlighted">
+            <span className="fdml-kpi-label is-accent mono">FEATURE SPACE</span>
+            <strong className="fdml-kpi-val is-accent mono">3D Euclidean (R³)</strong>
+            <span className="fdml-kpi-sub">Amount × Hour × Risk</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              OPTIMAL THRESHOLD
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f43f5e", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">OPTIMAL THRESHOLD</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-danger)" }}>
               τ = 0.45
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Max Harmonic F1 Frontier</span>
+            <span className="fdml-kpi-sub">Max Harmonic F1 Frontier</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              FRAUD RECALL
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#10b981", display: "block", marginTop: 4 }}>
-              88.4%
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>+23.6% vs Static SQL</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">FRAUD RECALL</span>
+            <strong className="fdml-kpi-val is-success mono">88.4%</strong>
+            <span className="fdml-kpi-sub">+23.6% vs Static SQL</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              BLOCKED CAPITAL
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f59e0b", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">BLOCKED CAPITAL</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-warning)" }}>
               $38,940
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Preserved Illicit Volume</span>
+            <span className="fdml-kpi-sub">Preserved Illicit Volume</span>
           </div>
         </div>
 
         {/* 3D Manifold Flagship Showcase */}
-        <section id="manifold-studio" style={{ margin: "40px 0 60px" }} aria-label="3D Transaction Anomaly Feature Manifold">
-          <div style={{ marginBottom: 16 }}>
-            <p className="section-label mono">01. 3D Transaction Anomaly Feature Manifold</p>
-            <h2 style={{ fontSize: "clamp(22px, 3vw, 32px)", letterSpacing: "-0.04em", margin: "0 0 8px", color: "var(--ink-heading)" }}>
+        <section
+          id="manifold-studio"
+          className="fdml-studio-section"
+          aria-label="3D Transaction Anomaly Feature Manifold"
+        >
+          <div className="fdml-studio-intro">
+            <p className="mono case-label">01. 3D Transaction Anomaly Feature Manifold</p>
+            <h2 className="fdml-studio-heading">
               Latent Feature Space Embedding &amp; Real-Time Decision Hyperplane
             </h2>
-            <p style={{ color: "var(--muted)", fontSize: 14.5, lineHeight: 1.65, maxWidth: 840, margin: 0 }}>
-              Direct 3D Euclidean feature projection mapping all 2,512 historical banking transactions across Amount (<code className="mono" style={{ color: "#00f0ff", padding: "2px 6px", backgroundColor: "rgba(0, 240, 255, 0.08)", borderRadius: 3, fontSize: 11 }}>log₁₀</code> scale), Diurnal Time (<code className="mono" style={{ color: "#f59e0b", padding: "2px 6px", backgroundColor: "rgba(245, 158, 11, 0.08)", borderRadius: 3, fontSize: 11 }}>00:00–24:00 UTC</code>), and Anomaly Risk Severity (<code className="mono" style={{ color: "#f43f5e", padding: "2px 6px", backgroundColor: "rgba(244, 63, 94, 0.08)", borderRadius: 3, fontSize: 11 }}>0.0–1.0</code>). Adjust the glowing neon <strong style={{ color: "#f43f5e" }}>3D Decision Hyperplane (τ)</strong> to slice through the point cloud in real time, dynamically optimizing Precision, Recall, and Blocked Capital.
+            <p className="fdml-studio-lede">
+              Direct 3D Euclidean feature projection mapping all 2,512 historical banking transactions across Amount (<code className="mono" style={{ color: "var(--accent)", padding: "2px 6px", backgroundColor: "var(--accent-subtle)", borderRadius: 3, fontSize: 11.5 }}>log₁₀</code> scale), Diurnal Time (<code className="mono" style={{ color: "var(--ink-heading)", padding: "2px 6px", backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 11.5 }}>00:00–24:00 UTC</code>), and Anomaly Risk Severity (<code className="mono" style={{ color: "var(--ink-heading)", padding: "2px 6px", backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 11.5 }}>0.0–1.0</code>). Adjust the glowing <strong style={{ color: "var(--ink-heading)" }}>3D Decision Hyperplane (τ)</strong> to slice through the point cloud in real time, dynamically optimizing Precision, Recall, and Blocked Capital.
             </p>
           </div>
 
@@ -190,21 +170,28 @@ export default function BankingFraud3DAnomalyPage() {
         </section>
 
         {/* System Diagram */}
-        <section id="pipeline" aria-label="Architecture Pipeline">
-          <SystemDiagram nodes={project.system} />
-        </section>
+        {project.system && project.system.length > 0 && (
+          <section id="pipeline" className="fdml-pipeline-section" aria-label="Architecture Pipeline">
+            <p className="mono case-label" style={{ marginBottom: 18 }}>
+              System Architecture • 4-Stage Pipeline
+            </p>
+            <SystemDiagram nodes={project.system} />
+          </section>
+        )}
 
         {/* Case Narrative with TOC */}
         <div className="case-layout">
           <BankingFraud3DAnomalyToc />
 
-          <div className="case-story">
+          <div className="case-story fdml-narrative">
             {/* Deep Technical Markdown Narrative */}
             {project.body && <MarkdownBody source={project.body} />}
 
-            <section id="evidence" aria-label="Visual Evidence">
-              <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
-            </section>
+            {project.evidence && project.evidence.some((e) => Boolean(e.image)) && (
+              <section id="evidence" aria-label="Visual Evidence">
+                <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
+              </section>
+            )}
 
             <section className="case-stage" id="impact">
               <p className="mono case-label">Impact</p>

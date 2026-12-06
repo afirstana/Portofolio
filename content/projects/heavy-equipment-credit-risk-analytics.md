@@ -31,7 +31,7 @@ system:
     value: "Applies ESDM HBA price shocks against contractor cashflows with IFRS 9 Expected Loss (EL = PD x LGD x EAD) provisioning."
 lessons:
   - "Unsupervised Bureau Anomalies Conceal Extreme Risk: Records coded with 96/98 delinquency values suffer a 54.65% default rate (8.3x higher than baseline); flagging them prevents catastrophic mispricing."
-  - "Asset Collateral Mitigates Tail Risk but Requires Depreciation Discipline: Equipment values drop ~15% annually; maintaining positive equity requires aggressive linear principal amortization and Day 0 CCR >= 120%."
+  - "Asset Collateral Mitigates Tail Risk but Requires Depreciation Discipline: Equipment values drop ~15% annually; maintaining positive equity requires aggressive linear principal amortization and Day 0 CCR ≥ 120%."
   - "Commodity Shocks Require Asymmetric Sector Elasticities: Mining contractors exhibit 1.75x higher default elasticity to coal price shocks than agricultural or civil infrastructure debtors."
   - "Explainable Scorecards Outperform Black-Box Models in Committee: Scaling ML probabilities to Basel II points (Base 600 @ 50:1, PDO 20) bridges the gap between predictive power and regulatory auditability."
 preview:

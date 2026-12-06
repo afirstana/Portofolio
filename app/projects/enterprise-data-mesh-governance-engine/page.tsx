@@ -96,7 +96,7 @@ export default function EnterpriseDataMeshMasterclassPage() {
         {/* ================================================================= */}
         {/* UNIFIED INTERACTIVE MASTERCLASS & DATA ARCHITECT SIMULATOR        */}
         {/* ================================================================= */}
-        <section aria-label="Data Architect Interactive Learning Lab" style={{ marginBottom: "40px" }}>
+        <section aria-label="Data Architect Interactive Learning Lab" className="fdml-studio-section">
           <DataArchitectMasterclass />
         </section>
 
@@ -132,7 +132,7 @@ export default function EnterpriseDataMeshMasterclassPage() {
             <span style={{ fontSize: "11px", color: "var(--accent, #60a5fa)" }}>Klik untuk Membaca Selengkapnya ▾</span>
           </summary>
 
-          <div style={{ padding: "24px 28px" }}>
+          <div className="fdml-narrative" style={{ padding: "24px 28px" }}>
             {project.body && <MarkdownBody source={project.body} />}
           </div>
         </details>

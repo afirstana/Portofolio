@@ -63,8 +63,8 @@ export default function BrentOilProjectPage() {
             justifyContent: "space-between",
             alignItems: "center",
             padding: "12px 18px",
-            backgroundColor: "rgba(244, 63, 94, 0.05)",
-            border: "1px solid rgba(244, 63, 94, 0.25)",
+            backgroundColor: "var(--accent-subtle)",
+            border: "1px solid var(--line)",
             borderRadius: 4,
             margin: "24px 0 32px",
             flexWrap: "wrap",
@@ -85,7 +85,7 @@ export default function BrentOilProjectPage() {
               gap: 6,
               fontSize: 11,
               fontWeight: 700,
-              color: "#f43f5e",
+              color: "var(--accent)",
               textDecoration: "none",
               letterSpacing: "0.04em",
             }}
@@ -95,98 +95,80 @@ export default function BrentOilProjectPage() {
           </Link>
         </div>
 
-        {/* Telemetry Summary Banner */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 1,
-            backgroundColor: "var(--line)",
-            border: "1px solid var(--line)",
-            margin: "0 0 40px",
-            borderRadius: 3,
-            overflow: "hidden",
-          }}
-        >
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              SAMPLE DURATION
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              35.5 Years
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>May 1987 — Nov 2024</span>
+        {/* Telemetry Summary Strip */}
+        <div className="fdml-kpi-strip" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">SAMPLE DURATION</span>
+            <strong className="fdml-kpi-val mono">35.5 Years</strong>
+            <span className="fdml-kpi-sub">May 1987 — Nov 2024</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              TRADING OBSERVATIONS
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              9,011 Days
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Zero interpolation gaps</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">TRADING OBSERVATIONS</span>
+            <strong className="fdml-kpi-val mono">9,011 Days</strong>
+            <span className="fdml-kpi-sub">Zero interpolation gaps</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              HISTORIC PRICE SPREAD
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              $9.10 — $143.95
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>15.8x historical spread</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">HISTORIC PRICE SPREAD</span>
+            <strong className="fdml-kpi-val mono">$9.10 — $143.95</strong>
+            <span className="fdml-kpi-sub">15.8x historical spread</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              EXCESS KURTOSIS
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f59e0b", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">EXCESS KURTOSIS</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-warning)" }}>
               45.43
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Severe fat-tail leptokurtosis</span>
+            <span className="fdml-kpi-sub">Severe fat-tail leptokurtosis</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              99% DAILY VaR
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f43f5e", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card is-highlighted">
+            <span className="fdml-kpi-label is-accent mono">99% DAILY VaR</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-danger)" }}>
               -7.12%
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>1-in-100 day downside risk</span>
+            <span className="fdml-kpi-sub">1-in-100 day downside risk</span>
           </div>
         </div>
 
         {/* System Diagram */}
-        <section id="pipeline" aria-label="System Architecture Pipeline">
-          <SystemDiagram nodes={project.system} />
-        </section>
+        {project.system && project.system.length > 0 && (
+          <section id="pipeline" className="fdml-pipeline-section" aria-label="System Architecture Pipeline">
+            <p className="mono case-label" style={{ marginBottom: 18 }}>
+              System Architecture • 4-Stage Pipeline
+            </p>
+            <SystemDiagram nodes={project.system} />
+          </section>
+        )}
 
         <div className="case-layout">
           <BrentOilMarketDynamicsToc />
 
-          <div className="case-story">
+          <div className="case-story fdml-narrative">
             {/* 2D Interactive Shock Engine */}
-            <section id="explorer" aria-label="35-Year Price and Risk Explorer">
+            <section id="explorer" className="fdml-studio-section" aria-label="35-Year Price and Risk Explorer">
               <BrentOilInteractiveShowcase />
             </section>
 
             {/* 4 Decades of Market Regimes */}
-            <section id="regimes" aria-label="Four Decades of Market Regimes">
+            <section id="regimes" className="fdml-studio-section" aria-label="Four Decades of Market Regimes">
               <BrentOilRegimesShowcase />
             </section>
 
             {/* Fat-Tail Risk & VaR Distribution */}
-            <section id="risk" aria-label="Non-Gaussian Fat-Tail Risk and VaR Terminal">
+            <section id="risk" className="fdml-studio-section" aria-label="Non-Gaussian Fat-Tail Risk and VaR Terminal">
               <BrentOilRiskShowcase />
             </section>
 
             {/* Deep Technical Markdown Narrative */}
             {project.body && <MarkdownBody source={project.body} />}
 
-            <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
+            {project.evidence && project.evidence.some((e) => Boolean(e.image)) && (
+              <section id="evidence" aria-label="Visual Evidence">
+                <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
+              </section>
+            )}
 
             <section className="case-stage" id="impact">
               <p className="mono case-label">Impact</p>

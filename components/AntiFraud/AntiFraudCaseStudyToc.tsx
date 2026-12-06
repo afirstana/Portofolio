@@ -48,13 +48,18 @@ export function AntiFraudCaseStudyToc() {
   const activePart = SECTIONS.find((s) => s.id === activeSection)?.part || "dashboards";
 
   return (
-    <nav className="minimal-sticky-toc mono" aria-label="Case Study Navigation">
-      <div className="minimal-toc-container">
+    <nav
+      className="minimal-sticky-toc mono"
+      aria-label="Case Study Navigation"
+      style={{ borderRadius: 6, margin: "0 0 28px", padding: "12px 18px" }}
+    >
+      <div className="minimal-toc-container" style={{ gap: "10px 16px", flexWrap: "nowrap" }}>
         {/* Part Mode Switcher Pills */}
-        <div className="minimal-part-pills">
+        <div className="minimal-part-pills" style={{ flexShrink: 0 }}>
           <a
             href="#part-dashboards"
             className={`part-pill ${activePart === "dashboards" ? "active cyan" : ""}`}
+            style={{ fontSize: 10.5, padding: "5px 10px", whiteSpace: "nowrap" }}
           >
             <span className="dot cyan" />
             Consoles (1–6)
@@ -62,6 +67,7 @@ export function AntiFraudCaseStudyToc() {
           <a
             href="#part-analysis"
             className={`part-pill ${activePart === "analysis" ? "active amber" : ""}`}
+            style={{ fontSize: 10.5, padding: "5px 10px", whiteSpace: "nowrap" }}
           >
             <span className="dot amber" />
             Analysis (7–12)
@@ -69,12 +75,22 @@ export function AntiFraudCaseStudyToc() {
         </div>
 
         {/* Section Links */}
-        <div className="minimal-section-links">
+        <div
+          className="minimal-section-links"
+          style={{
+            flexWrap: "nowrap",
+            overflowX: "auto",
+            scrollbarWidth: "none",
+            gap: 4,
+            minWidth: 0,
+          }}
+        >
           {SECTIONS.map((sec) => (
             <a
               key={sec.id}
               href={`#${sec.id}`}
               className={`minimal-toc-link ${activeSection === sec.id ? "active" : ""}`}
+              style={{ fontSize: 11, padding: "5px 9px", whiteSpace: "nowrap", flexShrink: 0 }}
             >
               {sec.label}
             </a>

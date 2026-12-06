@@ -19,7 +19,7 @@ export function BrentOilMarketDynamicsToc() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 160;
+      const scrollPos = window.scrollY + 180;
       if (window.scrollY < 120) {
         setActiveSection(sections[0].id);
         return;
@@ -37,7 +37,7 @@ export function BrentOilMarketDynamicsToc() {
   }, []);
 
   return (
-    <nav className="case-toc" aria-label="On this page navigation">
+    <nav className="case-toc fdml-toc" aria-label="On this page navigation">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {sections.map((section, index) => (
@@ -46,7 +46,7 @@ export function BrentOilMarketDynamicsToc() {
             href={`#${section.id}`}
             className={activeSection === section.id ? "active" : ""}
           >
-            <span>0{index + 1}</span>
+            <span>{index < 9 ? `0${index + 1}` : index + 1}</span>
             {section.label}
           </a>
         ))}

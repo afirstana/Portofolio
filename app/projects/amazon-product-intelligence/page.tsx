@@ -59,7 +59,7 @@ export default function AmazonProductIntelligencePage() {
         <div className="case-layout">
           <AmazonCaseStudyToc />
 
-          <div className="case-story">
+          <div className="case-story fdml-narrative">
             {/* 01. Overview */}
             <section id="overview" className="case-stage amazon-overview">
               <p className="mono case-label">Executive Overview</p>
@@ -80,7 +80,7 @@ export default function AmazonProductIntelligencePage() {
             </section>
 
             {/* 02. Interactive Data Lab & Live NLP Simulator */}
-            <section id="dashboard" className="case-stage amazon-dashboard-stage">
+            <section id="dashboard" className="case-stage amazon-dashboard-stage fdml-studio-section">
               <p className="mono case-label">Interactive Data Lab & Inference Engine</p>
               <AmazonDashboard />
             </section>
@@ -92,13 +92,26 @@ export default function AmazonProductIntelligencePage() {
             </section>
 
             {/* 04. System Delivery */}
-            <section id="system" className="case-stage" aria-label="Static delivery system">
-              <p className="mono case-label">Static Delivery Architecture</p>
-              <SystemDiagram nodes={project.system} />
-            </section>
+            {project.system && project.system.length > 0 && (
+              <section
+                id="system"
+                className="case-stage fdml-pipeline-section"
+                style={{ borderTop: 0, marginTop: 0 }}
+                aria-label="Static delivery system"
+              >
+                <p className="mono case-label" style={{ marginBottom: 18 }}>
+                  System Architecture • 4-Stage Pipeline
+                </p>
+                <SystemDiagram nodes={project.system} />
+              </section>
+            )}
 
             {/* 05. Visual Evidence */}
-            <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
+            {project.evidence && project.evidence.some((e) => Boolean(e.image)) && (
+              <section id="evidence" aria-label="Visual Evidence">
+                <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
+              </section>
+            )}
 
             {/* 06. Lessons Learned */}
             <section className="case-stage" id="lessons">

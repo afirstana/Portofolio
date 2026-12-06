@@ -40,7 +40,7 @@ export function CaseStudyToc({ hasEvidence = false }: { hasEvidence?: boolean })
   }, [hasEvidence]);
 
   return (
-    <nav className="case-toc" aria-label="On this page navigation">
+    <nav className="case-toc fdml-toc" aria-label="On this page navigation">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {availableSections.map((section, index) => (

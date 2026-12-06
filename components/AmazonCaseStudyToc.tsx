@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const sections = [
   ["overview", "Overview"],
   ["dashboard", "Data Lab"],
-  ["case-study", "Analysis Deep-Dive"],
+  ["case-study", "Analysis"],
   ["system", "Architecture"],
   ["lessons", "Lessons"],
 ] as const;
@@ -15,7 +15,12 @@ export function AmazonCaseStudyToc() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 160;
+      if (window.scrollY < 120) {
+        setActiveSection(sections[0][0]);
+        return;
+      }
+
+      const scrollPos = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i][0]);
         if (el && el.offsetTop <= scrollPos) {
@@ -29,7 +34,7 @@ export function AmazonCaseStudyToc() {
   }, []);
 
   return (
-    <nav className="case-toc amazon-toc" aria-label="Amazon case study sections">
+    <nav className="case-toc fdml-toc" aria-label="Amazon case study sections">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {sections.map(([id, label], index) => (
@@ -38,7 +43,7 @@ export function AmazonCaseStudyToc() {
             key={id}
             className={activeSection === id ? "active" : ""}
           >
-            <span>0{index + 1}</span>
+            <span>{index < 9 ? `0${index + 1}` : index + 1}</span>
             {label}
           </a>
         ))}

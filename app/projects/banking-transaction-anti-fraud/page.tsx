@@ -112,7 +112,7 @@ export default function BankingAntiFraudProjectPage() {
           {/* ========================================================================= */}
           {/* PART I: INTERACTIVE SURVEILLANCE DASHBOARD SUITE (6 STANDALONE CONSOLES)  */}
           {/* ========================================================================= */}
-          <div id="part-dashboards" className="master-division-container dashboards-zone">
+          <div id="part-dashboards" className="master-division-container dashboards-zone fdml-studio-section">
             <div className="minimal-division-divider cyan">
               <div className="division-header-left">
                 <span className="minimal-tag cyan">PART I &bull; OPERATIONAL CONSOLES</span>
@@ -189,12 +189,15 @@ export default function BankingAntiFraudProjectPage() {
               </div>
 
               {project.system && project.system.length > 0 && (
-                <div style={{ marginTop: "24px" }}>
+                <section id="pipeline" className="fdml-pipeline-section" aria-label="Architecture Pipeline">
+                  <p className="mono case-label" style={{ marginBottom: 18 }}>
+                    System Architecture • 4-Stage Pipeline
+                  </p>
                   <SystemDiagram nodes={project.system} />
-                </div>
+                </section>
               )}
 
-              <div className="prose-container" style={{ marginTop: "24px" }}>
+              <div className="prose-container fdml-narrative" style={{ marginTop: "24px" }}>
                 <MarkdownBody source={project.body} />
               </div>
             </section>

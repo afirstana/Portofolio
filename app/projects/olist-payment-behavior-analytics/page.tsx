@@ -110,7 +110,7 @@ export default function OlistPaymentAnalyticsPage() {
           </section>
 
           {/* 06. Comprehensive Interactive Dashboard Console */}
-          <section id="interactive-dashboard" className="case-stage payment-dashboard-stage">
+          <section id="interactive-dashboard" className="case-stage payment-dashboard-stage fdml-studio-section">
             <div className="dashboard-stage-header">
               <div>
                 <p className="mono case-label">06. Interactive Console</p>
@@ -124,13 +124,13 @@ export default function OlistPaymentAnalyticsPage() {
           </section>
 
           {/* 07. Relational System Architecture */}
-          <section id="system" className="case-stage" aria-label="Data preparation and system architecture">
-            <p className="mono case-label">07. Data Preparation Pipeline</p>
+          <section id="system" className="case-stage fdml-pipeline-section" aria-label="Data preparation and system architecture">
+            <p className="mono case-label" style={{ marginBottom: 18 }}>07. Data Preparation Pipeline</p>
             <SystemDiagram nodes={project.system} />
           </section>
 
           {/* 08. Technical Markdown Narrative */}
-          <section id="narrative" className="case-stage payment-narrative-stage">
+          <section id="narrative" className="case-stage payment-narrative-stage fdml-narrative">
             <p className="mono case-label">08. Detailed Analysis & Recommendations</p>
             {project.body && <MarkdownBody source={project.body} />}
           </section>

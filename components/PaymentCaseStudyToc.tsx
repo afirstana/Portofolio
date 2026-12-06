@@ -33,21 +33,39 @@ export function PaymentCaseStudyToc({ hasEvidence = false }: { hasEvidence?: boo
   }, [hasEvidence]);
 
   return (
-    <nav className="payment-top-toc" aria-label="Quick Section Navigation">
-      <div className="toc-inner">
-        <span className="mono toc-label">Jump to Section:</span>
-        <div className="toc-links">
+    <nav className="payment-top-toc" aria-label="Quick Section Navigation" style={{ borderRadius: 6, padding: "12px 18px" }}>
+      <div className="toc-inner" style={{ flexWrap: "nowrap", gap: 14 }}>
+        <span className="mono toc-label" style={{ fontSize: 10.5, whiteSpace: "nowrap", flexShrink: 0 }}>
+          Jump to Section:
+        </span>
+        <div
+          className="toc-links"
+          style={{
+            flexWrap: "nowrap",
+            overflowX: "auto",
+            scrollbarWidth: "none",
+            gap: 4,
+            minWidth: 0,
+          }}
+        >
           {items.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               className={`mono-btn ${activeSection === item.id ? "active" : ""}`}
+              style={{
+                fontSize: 11,
+                padding: "6px 10px",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                textDecoration: "none",
+              }}
             >
               {item.label}
             </a>
           ))}
         </div>
-        <div className="toc-status mono">
+        <div className="toc-status mono" style={{ fontSize: 10.5, whiteSpace: "nowrap", flexShrink: 0 }}>
           <span className="pulse-dot" /> 103.9k Transactions • R$ 16.01M GMV
         </div>
       </div>

@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 
 const sections = [
-  { id: "3d-airspace", label: "3D Airspace Studio" },
-  { id: "geodesic-math", label: "01. Geodesic Math & Spherical 3D" },
-  { id: "surface-elevation", label: "02. Surface Taxi Elevation" },
-  { id: "ripple-propagation", label: "03. 50 Corridors Ripple Flow" },
-  { id: "hub-scorecard", label: "04. Top 30 Hubs Scorecard" },
-  { id: "webgl-engine", label: "05. WebGL Shader & Particle Physics" },
-  { id: "methodology", label: "06. Architecture & 3D Payload" },
-  { id: "takeaways", label: "07. Operational Takeaways" },
+  { id: "3d-airspace", label: "3D Studio" },
+  { id: "geodesic-math", label: "Geodesic" },
+  { id: "surface-elevation", label: "Elevation" },
+  { id: "ripple-propagation", label: "Corridors" },
+  { id: "hub-scorecard", label: "Hubs" },
+  { id: "webgl-engine", label: "WebGL" },
+  { id: "methodology", label: "Architecture" },
+  { id: "takeaways", label: "Takeaways" },
 ];
 
 export function FlightDelay3DToc() {
@@ -23,7 +23,7 @@ export function FlightDelay3DToc() {
         return;
       }
 
-      const scrollPos = window.scrollY + 160;
+      const scrollPos = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i].id);
         if (el && el.offsetTop <= scrollPos) {
@@ -37,7 +37,7 @@ export function FlightDelay3DToc() {
   }, []);
 
   return (
-    <nav className="case-toc" aria-label="On this page navigation">
+    <nav className="case-toc fdml-toc" aria-label="On this page navigation">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {sections.map((section, index) => (

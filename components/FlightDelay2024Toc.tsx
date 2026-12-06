@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 
 const sections = [
-  { id: "operations-cockpit", label: "Cockpit Dashboard" },
-  { id: "macro-telemetry", label: "01. Macro Telemetry" },
-  { id: "afternoon-wave", label: "02. Afternoon Wave" },
-  { id: "carrier-league", label: "03. Carrier League" },
-  { id: "runway-bottlenecks", label: "04. Runway Bottlenecks" },
-  { id: "cause-decomposition", label: "05. Root Cause Attribution" },
-  { id: "methodology", label: "06. Architecture & Physics" },
-  { id: "takeaways", label: "07. Operational Takeaways" },
+  { id: "operations-cockpit", label: "Cockpit" },
+  { id: "macro-telemetry", label: "Telemetry" },
+  { id: "afternoon-wave", label: "Wave" },
+  { id: "carrier-league", label: "Carriers" },
+  { id: "runway-bottlenecks", label: "Bottlenecks" },
+  { id: "cause-decomposition", label: "Causes" },
+  { id: "methodology", label: "Architecture" },
+  { id: "takeaways", label: "Takeaways" },
 ];
 
 export function FlightDelay2024Toc() {
@@ -23,7 +23,7 @@ export function FlightDelay2024Toc() {
         return;
       }
 
-      const scrollPos = window.scrollY + 160;
+      const scrollPos = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i].id);
         if (el && el.offsetTop <= scrollPos) {
@@ -37,7 +37,7 @@ export function FlightDelay2024Toc() {
   }, []);
 
   return (
-    <nav className="case-toc" aria-label="On this page navigation">
+    <nav className="case-toc fdml-toc" aria-label="On this page navigation">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {sections.map((section, index) => (

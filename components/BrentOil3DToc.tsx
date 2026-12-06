@@ -9,7 +9,6 @@ const sections = [
   { id: "topography", label: "Topography" },
   { id: "projection", label: "3D Math" },
   { id: "diagnostics", label: "Diagnostics" },
-  { id: "evidence", label: "Evidence" },
   { id: "impact", label: "Impact" },
   { id: "lessons", label: "Lessons" },
 ];
@@ -19,7 +18,12 @@ export function BrentOil3DToc() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 160;
+      if (window.scrollY < 120) {
+        setActiveSection(sections[0].id);
+        return;
+      }
+
+      const scrollPos = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i].id);
         if (el && el.offsetTop <= scrollPos) {
@@ -33,7 +37,7 @@ export function BrentOil3DToc() {
   }, []);
 
   return (
-    <nav className="case-toc" aria-label="On this page navigation">
+    <nav className="case-toc fdml-toc" aria-label="On this page navigation">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {sections.map((section, index) => (
@@ -42,7 +46,7 @@ export function BrentOil3DToc() {
             href={`#${section.id}`}
             className={activeSection === section.id ? "active" : ""}
           >
-            <span>0{index + 1}</span>
+            <span>{index < 9 ? `0${index + 1}` : index + 1}</span>
             {section.label}
           </a>
         ))}

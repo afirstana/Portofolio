@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 
 const sections = [
-  { id: "manifold-studio", label: "Manifold Studio" },
+  { id: "manifold-studio", label: "Studio" },
   { id: "pipeline", label: "Pipeline" },
-  { id: "formulation", label: "R³ Formulation" },
+  { id: "formulation", label: "Formulation" },
   { id: "hyperplane", label: "Hyperplane" },
   { id: "optimization", label: "Optimization" },
-  { id: "projection", label: "3D Projection" },
+  { id: "projection", label: "Projection" },
   { id: "diagnostics", label: "Diagnostics" },
-  { id: "evidence", label: "Evidence" },
   { id: "impact", label: "Impact" },
   { id: "lessons", label: "Lessons" },
 ];
@@ -25,7 +24,7 @@ export function BankingFraud3DAnomalyToc() {
         return;
       }
 
-      const scrollPos = window.scrollY + 160;
+      const scrollPos = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i].id);
         if (el && el.offsetTop <= scrollPos) {
@@ -39,7 +38,7 @@ export function BankingFraud3DAnomalyToc() {
   }, []);
 
   return (
-    <nav className="case-toc" aria-label="On this page navigation">
+    <nav className="case-toc fdml-toc" aria-label="On this page navigation">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {sections.map((section, index) => (

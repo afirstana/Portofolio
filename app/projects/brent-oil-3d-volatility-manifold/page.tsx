@@ -93,80 +93,53 @@ export default function BrentOil3DProjectPage() {
           </Link>
         </div>
 
-        {/* Telemetry Summary Banner */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 1,
-            backgroundColor: "var(--line)",
-            border: "1px solid var(--line)",
-            margin: "0 0 40px",
-            borderRadius: 3,
-            overflow: "hidden",
-          }}
-        >
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              SAMPLE DURATION
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              35.5 Years
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>May 1987 — Nov 2024</span>
+        {/* Telemetry Summary Strip */}
+        <div className="fdml-kpi-strip" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">SAMPLE DURATION</span>
+            <strong className="fdml-kpi-val mono">35.5 Years</strong>
+            <span className="fdml-kpi-sub">May 1987 — Nov 2024</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              OBSERVATIONS
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              9,011 Days
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>36 Time Epochs</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">OBSERVATIONS</span>
+            <strong className="fdml-kpi-val mono">9,011 Days</strong>
+            <span className="fdml-kpi-sub">36 Time Epochs</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              PRICE SPREAD
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              $9.10 — $143.95
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>15.8x historical envelope</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">PRICE SPREAD</span>
+            <strong className="fdml-kpi-val mono">$9.10 — $143.95</strong>
+            <span className="fdml-kpi-sub">15.8x historical envelope</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              LEPTOKURTOSIS
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f59e0b", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">LEPTOKURTOSIS</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-warning)" }}>
               45.43
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Extreme non-Gaussian fat tails</span>
+            <span className="fdml-kpi-sub">Extreme non-Gaussian fat tails</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              99% DAILY VaR
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f43f5e", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card is-highlighted">
+            <span className="fdml-kpi-label is-accent mono">99% DAILY VaR</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-danger)" }}>
               -7.12%
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>1-in-100 day downside risk</span>
+            <span className="fdml-kpi-sub">1-in-100 day downside risk</span>
           </div>
         </div>
 
         {/* 3D Volatility Manifold Flagship Section */}
-        <section id="manifold-studio" style={{ margin: "40px 0 60px" }} aria-label="3D Interactive Volatility Manifold">
-          <div style={{ marginBottom: 16 }}>
-            <p className="section-label mono">01. 3D Manifold Surface Studio</p>
-            <h2 style={{ fontSize: "clamp(22px, 3vw, 32px)", letterSpacing: "-0.04em", margin: "0 0 8px", color: "var(--ink-heading)" }}>
+        <section id="manifold-studio" className="fdml-studio-section" aria-label="3D Interactive Volatility Manifold">
+          <div className="fdml-studio-intro">
+            <p className="mono case-label">01. 3D Manifold Surface Studio</p>
+            <h2 className="fdml-studio-heading">
               Interactive 3D Volatility &amp; Crisis Manifold
             </h2>
-            <p style={{ color: "var(--muted)", fontSize: 14.5, lineHeight: 1.65, maxWidth: 840, margin: 0 }}>
+            <p className="fdml-studio-lede">
               Topographical manifold surface{" "}
-              <code className="mono" style={{ color: "#00f0ff", padding: "2px 7px", backgroundColor: "rgba(0, 240, 255, 0.08)", border: "1px solid rgba(0, 240, 255, 0.2)", borderRadius: 3, fontSize: 12 }}>
+              <code className="mono" style={{ color: "var(--accent)", padding: "2px 7px", backgroundColor: "var(--accent-subtle)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 12 }}>
                 ℳ(t, r) ⟶ z
               </code>{" "}
               projecting 35.5 years of empirical price shock distributions across 36 annual epochs. Rotate freely in 3D orbit, zoom into specific regimes, and inspect the 7 historical geopolitical crisis beacons.
@@ -177,20 +150,27 @@ export default function BrentOil3DProjectPage() {
         </section>
 
         {/* System Diagram */}
-        <section id="pipeline" aria-label="Architecture Pipeline">
-          <SystemDiagram nodes={project.system} />
-        </section>
+        {project.system && project.system.length > 0 && (
+          <section id="pipeline" className="fdml-pipeline-section" aria-label="Architecture Pipeline">
+            <p className="mono case-label" style={{ marginBottom: 18 }}>
+              System Architecture • 4-Stage Pipeline
+            </p>
+            <SystemDiagram nodes={project.system} />
+          </section>
+        )}
 
         <div className="case-layout">
           <BrentOil3DToc />
 
-          <div className="case-story">
+          <div className="case-story fdml-narrative">
             {/* Deep Technical Markdown Narrative */}
             {project.body && <MarkdownBody source={project.body} />}
 
-            <section id="evidence" aria-label="Visual Evidence">
-              <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
-            </section>
+            {project.evidence && project.evidence.some((e) => Boolean(e.image)) && (
+              <section id="evidence" aria-label="Visual Evidence">
+                <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
+              </section>
+            )}
 
             <section className="case-stage" id="impact">
               <p className="mono case-label">Impact</p>

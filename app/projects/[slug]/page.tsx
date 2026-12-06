@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: RouteProps) {
 
         <div className="case-layout">
           <CaseStudyToc hasEvidence={hasEvidence} />
-          <div className="case-story">
+          <div className="case-story fdml-narrative">
             <section className="case-stage" id="overview">
               <p className="mono case-label">Executive Overview</p>
               {project.preview.metrics.length > 0 && (
@@ -131,13 +131,17 @@ export default async function ProjectPage({ params }: RouteProps) {
               </div>
             </section>
 
-            <section className="case-stage" id="system">
-              <p className="mono case-label">System Architecture</p>
-              <SystemDiagram nodes={project.system} />
-            </section>
+            {project.system && project.system.length > 0 && (
+              <section className="case-stage fdml-pipeline-section" id="system">
+                <p className="mono case-label" style={{ marginBottom: 18 }}>
+                  System Architecture • 4-Stage Pipeline
+                </p>
+                <SystemDiagram nodes={project.system} />
+              </section>
+            )}
 
             {hasInteractive && (
-              <section className="case-stage" id="interactive">
+              <section className="case-stage fdml-studio-section" id="interactive">
                 <p className="mono case-label">Interactive Workbench</p>
                 {isOlist && (
                   <>

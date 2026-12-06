@@ -110,80 +110,60 @@ export default function BankingFraud3DProjectPage() {
           </div>
         </div>
 
-        {/* Telemetry Summary Banner */}
+        {/* Telemetry Summary Strip */}
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 1,
-            backgroundColor: "var(--line)",
-            border: "1px solid var(--line)",
-            margin: "0 0 40px",
-            borderRadius: 3,
-            overflow: "hidden",
-          }}
+          className="fdml-kpi-strip"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}
         >
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              ANALYZED TRANSACTIONS
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              2,512 Txns
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>495 Accounts • 43 Cities</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">ANALYZED TRANSACTIONS</span>
+            <strong className="fdml-kpi-val mono">2,512 Txns</strong>
+            <span className="fdml-kpi-sub">495 Accounts • 43 Cities</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              SYNDICATE RINGS
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f43f5e", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">SYNDICATE RINGS</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-danger)" }}>
               3 Rings Isolated
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Mule, ATO &amp; Skimming Funnels</span>
+            <span className="fdml-kpi-sub">Mule, ATO &amp; Skimming Funnels</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              GRAPH TOPOLOGY
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#00f0ff", display: "block", marginTop: 4 }}>
-              3D Force-Directed
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Coulomb-Hooke Equilibrium</span>
+          <div className="fdml-kpi-card is-highlighted">
+            <span className="fdml-kpi-label is-accent mono">GRAPH TOPOLOGY</span>
+            <strong className="fdml-kpi-val is-accent mono">3D Force-Directed</strong>
+            <span className="fdml-kpi-sub">Coulomb-Hooke Equilibrium</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              TRAVERSAL LATENCY
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#10b981", display: "block", marginTop: 4 }}>
-              &lt; 15 ms
-            </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>In-memory 2-hop neighborhood</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">TRAVERSAL LATENCY</span>
+            <strong className="fdml-kpi-val is-success mono">&lt; 15 ms</strong>
+            <span className="fdml-kpi-sub">In-memory 2-hop neighborhood</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)", display: "block" }}>
-              SAR TRACEABILITY
-            </span>
-            <strong className="mono" style={{ fontSize: 20, color: "#f59e0b", display: "block", marginTop: 4 }}>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">SAR TRACEABILITY</span>
+            <strong className="fdml-kpi-val mono" style={{ color: "var(--fdml-warning)" }}>
               100% Auditable
             </strong>
-            <span style={{ fontSize: 11.5, color: "var(--muted)" }}>Court-admissible bitmasks</span>
+            <span className="fdml-kpi-sub">Court-admissible bitmasks</span>
           </div>
         </div>
 
         {/* 3D Force-Directed Graph Flagship Section */}
-        <section id="graph-studio" style={{ margin: "40px 0 60px" }} aria-label="3D Interactive Financial Crime Graph">
-          <div style={{ marginBottom: 16 }}>
-            <p className="section-label mono">01. 3D Financial Crime Graph Studio</p>
-            <h2 style={{ fontSize: "clamp(22px, 3vw, 32px)", letterSpacing: "-0.04em", margin: "0 0 8px", color: "var(--ink-heading)" }}>
+        <section
+          id="graph-studio"
+          className="fdml-studio-section"
+          aria-label="3D Interactive Financial Crime Graph"
+        >
+          <div className="fdml-studio-intro">
+            <p className="mono case-label">01. 3D Financial Crime Graph Studio</p>
+            <h2 className="fdml-studio-heading">
               Interactive 3D Syndicate &amp; Mule Network Surveillance
             </h2>
-            <p style={{ color: "var(--muted)", fontSize: 14.5, lineHeight: 1.65, maxWidth: 840, margin: 0 }}>
+            <p className="fdml-studio-lede">
               Holographic 3D topological graph{" "}
-              <code className="mono" style={{ color: "#00f0ff", padding: "2px 7px", backgroundColor: "rgba(0, 240, 255, 0.08)", border: "1px solid rgba(0, 240, 255, 0.2)", borderRadius: 3, fontSize: 12 }}>
+              <code className="mono" style={{ color: "var(--accent)", padding: "2px 7px", backgroundColor: "var(--accent-subtle)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 12 }}>
                 G = (V, E)
               </code>{" "}
               modeling financial crime networks across 495 accounts, shared device fingerprints, and automated bot farms. Rotate freely in 3D orbit, trigger 1-hop/2-hop subgraph isolation, inspect live laser fund flow pulses, and track the 3 isolated criminal syndicate rings.
@@ -246,20 +226,27 @@ export default function BankingFraud3DProjectPage() {
         </section>
 
         {/* System Diagram */}
-        <section id="pipeline" aria-label="Architecture Pipeline">
-          <SystemDiagram nodes={project.system} />
-        </section>
+        {project.system && project.system.length > 0 && (
+          <section id="pipeline" className="fdml-pipeline-section" aria-label="Architecture Pipeline">
+            <p className="mono case-label" style={{ marginBottom: 18 }}>
+              System Architecture • 4-Stage Pipeline
+            </p>
+            <SystemDiagram nodes={project.system} />
+          </section>
+        )}
 
         <div className="case-layout">
           <BankingFraud3DToc />
 
-          <div className="case-story">
+          <div className="case-story fdml-narrative">
             {/* Deep Technical Markdown Narrative */}
             {project.body && <MarkdownBody source={project.body} />}
 
-            <section id="evidence" aria-label="Visual Evidence">
-              <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
-            </section>
+            {project.evidence && project.evidence.some((e) => Boolean(e.image)) && (
+              <section id="evidence" aria-label="Visual Evidence">
+                <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
+              </section>
+            )}
 
             <section className="case-stage" id="impact">
               <p className="mono case-label">Impact</p>

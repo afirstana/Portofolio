@@ -54,7 +54,7 @@ evidence:
   - slot: "02"
     kind: "dashboard"
     title: "Confidence Calibration & Review Queue"
-    description: "Confidence triage interface: Scores >=85% auto-sync to ERP Master SKU, 60-85% routed to operator review queue with Top 3 suggestions."
+    description: "Confidence triage interface: Scores ≥85% auto-sync to ERP Master SKU, 60-85% routed to operator review queue with Top 3 suggestions."
     alt: "Interface mockup of confidence calibration and human review queue."
     image: ""
   - slot: "03"

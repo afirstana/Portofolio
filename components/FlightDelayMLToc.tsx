@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 
 const sections = [
-  { id: "predictive-dispatch-studio", label: "Interactive Dispatch Studio" },
-  { id: "operational-crisis", label: "01. The Reactive Dispatch Crisis" },
-  { id: "target-formulation", label: "02. Dual-Stage Target Formulation" },
-  { id: "feature-pipeline", label: "03. Zero-Leakage Feature Pipeline" },
-  { id: "model-tournament", label: "04. Algorithmic Tournament" },
-  { id: "explainable-shap", label: "05. SHAP Factor Attribution" },
-  { id: "threshold-economics", label: "06. Dynamic Threshold Economics" },
-  { id: "production-mlops", label: "07. Production MLOps & Resilience" },
+  { id: "predictive-dispatch-studio", label: "Studio" },
+  { id: "operational-crisis", label: "Crisis" },
+  { id: "target-formulation", label: "Target" },
+  { id: "feature-pipeline", label: "Pipeline" },
+  { id: "model-tournament", label: "Models" },
+  { id: "explainable-shap", label: "SHAP" },
+  { id: "threshold-economics", label: "Economics" },
+  { id: "production-mlops", label: "MLOps" },
 ];
 
 export function FlightDelayMLToc() {
@@ -23,7 +23,7 @@ export function FlightDelayMLToc() {
         return;
       }
 
-      const scrollPos = window.scrollY + 160;
+      const scrollPos = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i].id);
         if (el && el.offsetTop <= scrollPos) {
@@ -37,7 +37,7 @@ export function FlightDelayMLToc() {
   }, []);
 
   return (
-    <nav className="case-toc" aria-label="On this page navigation">
+    <nav className="case-toc fdml-toc" aria-label="On this page navigation">
       <p className="mono">On this page</p>
       <div className="case-toc-links">
         {sections.map((section, index) => (

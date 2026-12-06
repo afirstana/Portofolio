@@ -143,13 +143,17 @@ describe("Flight Delay 2024 (Part 3) — End-to-End Enterprise System Verificati
   });
 
   // =========================================================================
-  // 4. STUDIO COMPONENT INTEGRITY & BRUTALIST DESIGN LANGUAGE
+  // 4. STUDIO COMPONENT INTEGRITY & AIRY EDITORIAL DESIGN INVARIANTS
   // =========================================================================
-  describe("04. Studio Component Brutalist Design Language Integrity", () => {
+  describe("04. Studio Component Airy Editorial & Light-Mode Integrity", () => {
     const studioPath = path.join(rootDir, "components/FlightDelayMLStudio.tsx");
+    const tocPath = path.join(rootDir, "components/FlightDelayMLToc.tsx");
+    const interactiveCssPath = path.join(rootDir, "app/interactive.css");
     const studioContent = fs.readFileSync(studioPath, "utf8");
+    const tocContent = fs.readFileSync(tocPath, "utf8");
+    const interactiveCss = fs.readFileSync(interactiveCssPath, "utf8");
 
-    it("adheres to sharp, brutalist border radii (no bubbly rounded-full or rounded-xl)", () => {
+    it("adheres to sharp, editorial border radii (no bubbly rounded-full or rounded-xl)", () => {
       expect(studioContent).not.toContain("rounded-full");
       expect(studioContent).not.toContain("rounded-xl");
       expect(studioContent).not.toContain("rounded-lg");
@@ -162,8 +166,24 @@ describe("Flight Delay 2024 (Part 3) — End-to-End Enterprise System Verificati
     });
 
     it("supports both Studio modes: Live Dispatch Simulator and Threshold Economics", () => {
-      expect(studioContent).toContain('01. Live Dispatch Simulator');
-      expect(studioContent).toContain('02. Threshold Economics &amp; ROI');
+      expect(studioContent).toContain("01. Live Dispatch Simulator");
+      expect(studioContent).toContain("02. Threshold Economics &amp; ROI");
+    });
+
+    it("prevents duplicate IDs, undefined CSS variables, Light-Mode contrast hazards, and hub truncation", () => {
+      expect(studioContent).not.toContain('id="predictive-dispatch-studio"');
+      expect(studioContent).not.toContain("--surface-sunken");
+      expect(studioContent).not.toMatch(/text-(emerald|amber|red)-(300|400)/);
+      expect(studioContent).not.toContain('.split(" ")[0]');
+      expect(studioContent).toContain("fdml-curve-plot");
+      expect(studioContent).toContain("fdml-curve-bar-wrap");
+      expect(interactiveCss).toContain("html[data-theme=\"light\"] .fdml-studio");
+    });
+
+    it("keeps sticky FlightDelayMLToc labels concise without redundant double numbering", () => {
+      expect(tocContent).toContain("fdml-toc");
+      expect(tocContent).not.toContain('label: "01.');
+      expect(tocContent).not.toContain('label: "02.');
     });
   });
 

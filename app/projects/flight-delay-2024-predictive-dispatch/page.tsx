@@ -60,81 +60,44 @@ export default function FlightDelayMLPage() {
           ))}
         </div>
 
-        {/* Telemetry Summary Banner */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 1,
-            backgroundColor: "var(--line)",
-            border: "1px solid var(--line)",
-            margin: "0 0 40px",
-            borderRadius: 3,
-            overflow: "hidden",
-          }}
-        >
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 11, color: "var(--muted)", display: "block", letterSpacing: "0.06em" }}>
-              VALIDATION ROC-AUC
-            </span>
-            <strong className="mono" style={{ fontSize: 24, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              0.6174
-            </strong>
-            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>Calibrated HistGradientBoosting</span>
+        {/* Telemetry Summary Strip */}
+        <div className="fdml-kpi-strip">
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">VALIDATION ROC-AUC</span>
+            <strong className="fdml-kpi-val mono">0.6174</strong>
+            <span className="fdml-kpi-sub">Calibrated HistGradientBoosting</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 11, color: "var(--muted)", display: "block", letterSpacing: "0.06em" }}>
-              OPTIMAL THRESHOLD
-            </span>
-            <strong className="mono" style={{ fontSize: 24, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              τ* = 0.20
-            </strong>
-            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>72.8% Recall · Max F1</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">OPTIMAL THRESHOLD</span>
+            <strong className="fdml-kpi-val mono">τ* = 0.20</strong>
+            <span className="fdml-kpi-sub">72.8% Recall · Peak F1</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 11, color: "var(--muted)", display: "block", letterSpacing: "0.06em" }}>
-              MODELED NET SAVINGS
-            </span>
-            <strong className="mono" style={{ fontSize: 24, color: "#10b981", display: "block", marginTop: 4 }}>
-              +$8.5M
-            </strong>
-            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>vs Naive ($25.5M/yr Annualized)</span>
+          <div className="fdml-kpi-card">
+            <span className="fdml-kpi-label mono">MODELED NET SAVINGS</span>
+            <strong className="fdml-kpi-val is-success mono">+$8.5M</strong>
+            <span className="fdml-kpi-sub">vs Naive ($25.5M/yr Annualized)</span>
           </div>
 
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px" }}>
-            <span className="mono" style={{ fontSize: 11, color: "var(--muted)", display: "block", letterSpacing: "0.06em" }}>
-              PRE-DEPARTURE PIPELINE
-            </span>
-            <strong className="mono" style={{ fontSize: 24, color: "var(--ink-heading)", display: "block", marginTop: 4 }}>
-              100% Zero-Leakage
-            </strong>
-            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>T-120min Feasible Features</span>
-          </div>
-
-          <div style={{ backgroundColor: "var(--panel)", padding: "16px 20px", borderTop: "3px solid var(--accent)" }}>
-            <span className="mono" style={{ fontSize: 11, color: "var(--accent)", display: "block", letterSpacing: "0.06em", fontWeight: 700 }}>
-              CLIENT INFERENCE
-            </span>
-            <strong className="mono" style={{ fontSize: 24, color: "var(--accent)", display: "block", marginTop: 4 }}>
-              &lt; 0.8 ms
-            </strong>
-            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>Client-Side Browser Runtime</span>
+          <div className="fdml-kpi-card is-highlighted">
+            <span className="fdml-kpi-label is-accent mono">PRE-FLIGHT RUNTIME</span>
+            <strong className="fdml-kpi-val is-accent mono">&lt; 0.8 ms</strong>
+            <span className="fdml-kpi-sub">100% Zero-Leakage T-120m Pipeline</span>
           </div>
         </div>
 
         {/* Interactive Studio Section */}
-        <section id="predictive-dispatch-studio" style={{ margin: "40px 0 60px" }} aria-label="Interactive Dispatch Studio">
-          <div style={{ marginBottom: 20 }}>
-            <p className="mono case-label" style={{ marginBottom: 6 }}>
-              Interactive Studio • Dual-Stage Prediction &amp; Economics
+        <section id="predictive-dispatch-studio" className="fdml-studio-section" aria-label="Interactive Dispatch Studio">
+          <div className="fdml-studio-intro">
+            <p className="mono case-label">
+              Interactive Decision Studio • Dual-Stage ML &amp; Economics
             </p>
-            <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.5vw, 36px)", letterSpacing: "-0.03em", color: "var(--ink-heading)", fontWeight: 700 }}>
+            <h2 className="fdml-studio-heading">
               Pre-Flight Delay Risk &amp; Fleet Economics Studio
             </h2>
-            <p style={{ color: "var(--muted)", fontSize: 14.5, lineHeight: 1.6, maxWidth: 840, margin: "8px 0 0" }}>
-              Interactive decision simulator powered by calibrated gradient boosting and 2024 BTS TranStats data. Tab 1 enables real-time flight risk testing with local SHAP factor attribution and automated dispatch directives. Tab 2 simulates asymmetric airline economics (C_FN vs C_FP) to calculate the exact cost-minimizing operational threshold τ*.
+            <p className="fdml-studio-lede">
+              Simulate pre-departure flight delay probabilities with additive SHAP factor attribution, or calibrate the asymmetric dispatch cutoff τ* against false-negative vs false-positive fleet economics.
             </p>
           </div>
 
@@ -143,7 +106,10 @@ export default function FlightDelayMLPage() {
 
         {/* System Diagram */}
         {project.system && project.system.length > 0 && (
-          <section id="pipeline" aria-label="Architecture Pipeline">
+          <section id="pipeline" className="fdml-pipeline-section" aria-label="Architecture Pipeline">
+            <p className="mono case-label" style={{ marginBottom: 18 }}>
+              System Architecture • 4-Stage Pipeline
+            </p>
             <SystemDiagram nodes={project.system} />
           </section>
         )}
@@ -151,10 +117,10 @@ export default function FlightDelayMLPage() {
         {/* Case Narrative with TOC */}
         <div className="case-layout">
           <FlightDelayMLToc />
-          <div className="case-story">
+          <div className="case-story fdml-narrative">
             {project.body && <MarkdownBody source={project.body} />}
 
-            {project.evidence && project.evidence.length > 0 && (
+            {project.evidence && project.evidence.some((e) => Boolean(e.image)) && (
               <section id="evidence" aria-label="Visual Evidence">
                 <VisualEvidence projectSlug={project.slug} evidence={project.evidence} />
               </section>

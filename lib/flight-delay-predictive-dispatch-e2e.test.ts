@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { getProjects, getProjectBySlug } from "./content";
+import { parseMathToCleanUnicode } from "../components/MarkdownBody";
 import {
   predictFlightDelay,
   calculateThresholdEconomics,
@@ -184,6 +185,24 @@ describe("Flight Delay 2024 (Part 3) — End-to-End Enterprise System Verificati
       expect(tocContent).toContain("fdml-toc");
       expect(tocContent).not.toContain('label: "01.');
       expect(tocContent).not.toContain('label: "02.');
+    });
+
+    it("enforces separated SystemDiagram cards without double numbering and centered 840px Markdown narrative", () => {
+      const systemDiagram = fs.readFileSync(path.join(rootDir, "components/SystemDiagram.tsx"), "utf8");
+      const markdownBody = fs.readFileSync(path.join(rootDir, "components/MarkdownBody.tsx"), "utf8");
+
+      expect(systemDiagram).toContain('.replace(/^\\d{1,2}\\.\\s*/, "")');
+      expect(markdownBody).not.toContain("Mathematical Model • Econometric Formulation");
+      expect(markdownBody).toContain("dataRows.length >= 11");
+      expect(markdownBody).toContain("md-sub-list");
+      expect(markdownBody).toContain('textTransform: "none"');
+
+      expect(parseMathToCleanUnicode("15\\text{--}19\\text{h}")).toBe("15–19h");
+      expect(parseMathToCleanUnicode("10^{-4}")).toBe("10⁻⁴");
+      expect(parseMathToCleanUnicode("\\frac{1}{1 + e^{-f(X)}}")).toBe("1 / (1 + e^(-f(X)))");
+
+      expect(interactiveCss).toContain("scroll-margin-top: 168px;");
+      expect(interactiveCss).toContain("max-width: 840px;");
     });
   });
 

@@ -24,11 +24,11 @@ system:
   - label: "01. Pre-Departure Ingestion & Leakage Guard"
     value: "Extracts strictly pre-flight parameters (schedules, carrier turn rates, rolling 3-hr airport congestion) excluding post-departure telemetry"
   - label: "02. Stage 1 Binary Gatekeeper Classification"
-    value: "Calibrated HistGradientBoosting model computes P(Delay >= 15m) evaluated against cost-minimizing threshold tau* = 0.20"
+    value: "Calibrated HistGradientBoosting model computes P(Delay ≥ 15m) evaluated against cost-minimizing threshold τ* = 0.20"
   - label: "03. Stage 2 Severity Tier Decomposition"
     value: "Multi-class probability distribution estimating Minor (15-30m), Moderate (31-60m), and Severe (>60m) delay tiers"
   - label: "04. Local SHAP Attribution & Mitigation Directives"
-    value: "Decomposes risk probability into additive factor contributions (+24% diurnal wave, -12% carrier buffer) with automated AOC dispatch directives"
+    value: "Decomposes risk probability into additive factor contributions (+13.1% diurnal wave, -4.9% carrier buffer) with automated AOC dispatch directives"
 lessons:
   - "The Default 0.50 Threshold Trap: Standard symmetric classification thresholds produce near-zero recall (<2%) on real-world imbalanced flight delay data; threshold economics is mandatory for business viability."
   - "Strict Zero-Leakage Discipline Protects Production Integrity: Excluding taxi-out, actual departure times, and specific delay causes prevents artificial 95%+ accuracy illusions that collapse in live dispatch."

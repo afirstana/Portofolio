@@ -1,15 +1,18 @@
 import React from "react";
 import { renderVisualFencedBlock } from "./MarkdownVisualBlocks";
 
-function parseMathToCleanUnicode(raw: string): string {
+export function parseMathToCleanUnicode(raw: string): string {
   return raw
     .replace(/\\begin\{aligned\}/g, "")
     .replace(/\\end\{aligned\}/g, "")
-    .replace(/\\text\{([^\}]+)\}/g, "$1")
+    .replace(/\\text\{([^}]*)\}/g, "$1")
     .replace(/\\mathrm\{([^\}]+)\}/g, "$1")
     .replace(/\\mathbf\{([^\}]+)\}/g, "$1")
     .replace(/\\operatorname\{([^\}]+)\}/g, "$1")
     .replace(/\\operatorname/g, "")
+    .replace(/10\^\{?-4\}?/g, "10⁻⁴")
+    .replace(/e\^\{([^}]+)\}/g, "e^($1)")
+    .replace(/--/g, "–")
     .replace(/\\sum_\{i=1\}\^\{?([^\}]+)\}?/g, "∑(i=1..$1)")
     .replace(/\\sum_\{k=1\}\^\{?([^\}]+)\}?/g, "∑(k=1..$1)")
     .replace(/\\sum_\{([^\}]+)\}/g, "∑($1)")
@@ -54,7 +57,11 @@ function parseMathToCleanUnicode(raw: string): string {
     .replace(/\\\\/g, "\n")
     .replace(/\\left\(\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*\\right\)/g, "($1 / $2)")
     .replace(/\\left\[\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*\\right\]/g, "[$1 / $2]")
-    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1 / $2)")
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, (_, num: string, den: string) => {
+      const cleanNum = /[+\-\s]/.test(num) ? `(${num})` : num;
+      const cleanDen = /[+\-\s]/.test(den) ? `(${den})` : den;
+      return `${cleanNum} / ${cleanDen}`;
+    })
     .replace(/\\left\s*[\(\[\{]/g, "(")
     .replace(/\\right\s*[\)\]\}]/g, ")")
     .replace(/\\left/g, "")
@@ -210,6 +217,7 @@ function formatInline(text: string): React.ReactNode[] {
             fontSize: "0.92em",
             fontWeight: 600,
             letterSpacing: "0.01em",
+            textTransform: "none",
           }}
         >
           {cleanInline}
@@ -1226,6 +1234,7 @@ export function MarkdownBody({ source }: { source: string }) {
       nodes.push(
         <div
           key={`code-frame-${i}`}
+          className="md-code-frame"
           style={{
             margin: "28px 0",
             border: "1px solid var(--line)",
@@ -1299,46 +1308,8 @@ export function MarkdownBody({ source }: { source: string }) {
       const cleanMath = parseMathToCleanUnicode(mathContent);
 
       nodes.push(
-        <div
-          key={`math-${i}`}
-          style={{
-            margin: "24px 0",
-            padding: "16px 20px",
-            backgroundColor: "var(--panel)",
-            border: "1px solid var(--line)",
-            borderRadius: 4,
-            display: "flex",
-            flexDirection: "column",
-            gap: "10px",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-            <span className="mono" style={{ fontSize: "10px", fontWeight: 700, color: "var(--ink-heading)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              Mathematical Model • Econometric Formulation
-            </span>
-            <span className="mono" style={{ fontSize: "9.5px", color: "var(--muted)", background: "var(--surface)", padding: "2px 8px", borderRadius: 3, border: "1px solid var(--line)" }}>
-              SPECIFICATION
-            </span>
-          </div>
-          <div
-            style={{
-              padding: "14px 18px",
-              backgroundColor: "var(--surface-secondary)",
-              border: "1px solid var(--line)",
-              borderRadius: 3,
-              fontFamily: "var(--font-mono), monospace",
-              fontSize: "clamp(13px, 1.3vw, 15px)",
-              fontWeight: 600,
-              color: "var(--ink-heading)",
-              textAlign: "center",
-              letterSpacing: "0.02em",
-              overflowX: "auto",
-              whiteSpace: "pre-wrap",
-              lineHeight: 1.6,
-            }}
-          >
-            {cleanMath}
-          </div>
+        <div key={`math-${i}`} className="md-formula mono">
+          {cleanMath}
         </div>
       );
       continue;
@@ -1361,44 +1332,17 @@ export function MarkdownBody({ source }: { source: string }) {
         }
       }
 
+      const cleanQuotes = quoteLines.filter((q) => q.trim().length > 0);
+
       nodes.push(
-        <div
-          key={`quote-${i}`}
-          style={{
-            border: "1px solid var(--line)",
-            borderLeft: "3px solid var(--accent)",
-            padding: "16px 20px",
-            margin: "24px 0",
-            backgroundColor: "var(--surface-secondary)",
-            borderRadius: 4,
-            color: "var(--ink)",
-            fontSize: 13,
-            lineHeight: 1.65,
-          }}
-        >
-          {alertType && (
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                marginBottom: 8,
-                font: "10px/1.2 monospace",
-                fontWeight: 700,
-                color: "var(--accent)",
-                letterSpacing: "0.08em",
-              }}
-            >
-              <span className="pulse-dot" />
-              <span>{alertType}</span>
-            </div>
-          )}
-          {quoteLines.map((qText, qIdx) => (
-            <p key={qIdx} style={{ margin: qIdx === 0 && !alertType ? 0 : "4px 0 0" }}>
+        <aside key={`quote-${i}`} className="md-callout">
+          {alertType && <div className="md-callout-label mono">{alertType}</div>}
+          {cleanQuotes.map((qText, qIdx) => (
+            <p key={qIdx} className="md-callout-p">
               {formatInline(qText)}
             </p>
           ))}
-        </div>
+        </aside>
       );
       continue;
     }
@@ -1421,11 +1365,11 @@ export function MarkdownBody({ source }: { source: string }) {
         });
         const dataRows = tableLines.slice(2).map((row) => row.split("|").slice(1, -1).map((c) => c.trim()));
 
-        const isLongTable = dataRows.length >= 7;
+        const isLongTable = dataRows.length >= 11;
 
         if (isLongTable) {
           nodes.push(
-            <div key={`table-wrapper-${i}`} style={{ margin: "24px 0" }}>
+            <div key={`table-wrapper-${i}`} className="md-table-wrap" style={{ margin: "28px 0" }}>
               <div
                 className="top-down-scroll"
                 style={{
@@ -1433,7 +1377,7 @@ export function MarkdownBody({ source }: { source: string }) {
                   borderRadius: "4px 4px 0 0",
                   backgroundColor: "var(--panel)",
                   overflowX: "auto",
-                  maxHeight: "360px",
+                  maxHeight: "420px",
                   overflowY: "auto",
                   position: "relative",
                 }}
@@ -1456,7 +1400,7 @@ export function MarkdownBody({ source }: { source: string }) {
                             key={thIdx}
                             className="mono"
                             style={{
-                              padding: "12px 18px",
+                              padding: "12px 16px",
                               textAlign: align as any,
                               color: "var(--ink-heading)",
                               fontSize: 11,
@@ -1488,7 +1432,7 @@ export function MarkdownBody({ source }: { source: string }) {
                             <td
                               key={cIdx}
                               style={{
-                                padding: "12px 18px",
+                                padding: "12px 16px",
                                 textAlign: align as any,
                                 color: "var(--ink)",
                                 lineHeight: 1.55,
@@ -1530,11 +1474,11 @@ export function MarkdownBody({ source }: { source: string }) {
           nodes.push(
             <div
               key={`table-${i}`}
-              className="table-scroll"
+              className="md-table-wrap table-scroll"
               style={{
-                margin: "24px 0",
+                margin: "28px 0",
                 border: "1px solid var(--line)",
-                borderRadius: 4,
+                borderRadius: 6,
                 backgroundColor: "var(--panel)",
                 overflowX: "auto",
               }}
@@ -1549,7 +1493,7 @@ export function MarkdownBody({ source }: { source: string }) {
                           key={thIdx}
                           className="mono"
                           style={{
-                            padding: "12px 18px",
+                            padding: "12px 16px",
                             textAlign: align as any,
                             color: "var(--ink-heading)",
                             fontSize: 11,
@@ -1581,7 +1525,7 @@ export function MarkdownBody({ source }: { source: string }) {
                           <td
                             key={cIdx}
                             style={{
-                              padding: "12px 18px",
+                              padding: "12px 16px",
                               textAlign: align as any,
                               color: "var(--ink)",
                               lineHeight: 1.55,
@@ -1628,19 +1572,7 @@ export function MarkdownBody({ source }: { source: string }) {
       }
 
       nodes.push(
-        <h2
-          key={`h2-${i}`}
-          id={sectionId}
-          style={{
-            fontSize: "clamp(20px, 2.2vw, 28px)",
-            color: "var(--ink-heading)",
-            letterSpacing: "-0.04em",
-            marginTop: 48,
-            marginBottom: 16,
-            borderBottom: "1px solid var(--line)",
-            paddingBottom: 10,
-          }}
-        >
+        <h2 key={`h2-${i}`} id={sectionId} className="md-h2">
           {heading}
         </h2>
       );
@@ -1652,17 +1584,7 @@ export function MarkdownBody({ source }: { source: string }) {
     if (line.startsWith("### ")) {
       const heading = line.replace("### ", "");
       nodes.push(
-        <h3
-          key={`h3-${i}`}
-          style={{
-            fontSize: "clamp(16px, 1.6vw, 20px)",
-            color: "var(--ink-heading)",
-            fontWeight: 600,
-            letterSpacing: "-0.03em",
-            marginTop: 32,
-            marginBottom: 12,
-          }}
-        >
+        <h3 key={`h3-${i}`} className="md-h3">
           {formatInline(heading)}
         </h3>
       );
@@ -1674,17 +1596,7 @@ export function MarkdownBody({ source }: { source: string }) {
     if (line.startsWith("#### ")) {
       const heading = line.replace("#### ", "");
       nodes.push(
-        <h4
-          key={`h4-${i}`}
-          style={{
-            fontSize: "14px",
-            color: "var(--ink-heading)",
-            fontWeight: 700,
-            marginTop: 22,
-            marginBottom: 8,
-            letterSpacing: "-0.01em",
-          }}
-        >
+        <h4 key={`h4-${i}`} className="md-h4">
           {formatInline(heading)}
         </h4>
       );
@@ -1694,16 +1606,7 @@ export function MarkdownBody({ source }: { source: string }) {
 
     // Horizontal Rule
     if (line.trim() === "---" || line.trim() === "***") {
-      nodes.push(
-        <hr
-          key={`hr-${i}`}
-          style={{
-            border: "0",
-            borderTop: "1px solid var(--line)",
-            margin: "36px 0",
-          }}
-        />
-      );
+      nodes.push(<hr key={`hr-${i}`} className="md-hr" />);
       i++;
       continue;
     }
@@ -1716,9 +1619,9 @@ export function MarkdownBody({ source }: { source: string }) {
         i++;
       }
       nodes.push(
-        <ul key={`ul-${i}`} style={{ paddingLeft: 20, margin: "14px 0 20px", color: "var(--muted)", lineHeight: 1.65, fontSize: 13 }}>
+        <ul key={`ul-${i}`} className="md-list md-ul">
           {listItems.map((item, lIdx) => (
-            <li key={lIdx} style={{ marginBottom: 6 }}>
+            <li key={lIdx} className="md-li">
               {formatInline(item)}
             </li>
           ))}
@@ -1727,18 +1630,31 @@ export function MarkdownBody({ source }: { source: string }) {
       continue;
     }
 
-    // Ordered List
+    // Ordered List (preserves indented sub-bullets inside same continuous <ol>)
     if (/^\d+\.\s+/.test(line.trim())) {
-      const orderedItems: string[] = [];
+      const orderedItems: Array<{ text: string; subItems: string[] }> = [];
       while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
-        orderedItems.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
+        const mainText = lines[i].trim().replace(/^\d+\.\s+/, "");
         i++;
+        const subItems: string[] = [];
+        while (i < lines.length && /^\s+[-*]\s+/.test(lines[i])) {
+          subItems.push(lines[i].trim().replace(/^[-*]\s*/, ""));
+          i++;
+        }
+        orderedItems.push({ text: mainText, subItems });
       }
       nodes.push(
-        <ol key={`ol-${i}`} style={{ paddingLeft: 22, margin: "14px 0 20px", color: "var(--muted)", lineHeight: 1.65, fontSize: 13 }}>
+        <ol key={`ol-${i}`} className="md-list md-ol">
           {orderedItems.map((item, oIdx) => (
-            <li key={oIdx} style={{ marginBottom: 6 }}>
-              {formatInline(item)}
+            <li key={oIdx} className="md-li">
+              <div className="md-li-main">{formatInline(item.text)}</div>
+              {item.subItems.length > 0 && (
+                <ul className="md-sub-list">
+                  {item.subItems.map((sub, sIdx) => (
+                    <li key={sIdx}>{formatInline(sub)}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>
@@ -1748,12 +1664,12 @@ export function MarkdownBody({ source }: { source: string }) {
 
     // Paragraph
     nodes.push(
-      <p key={`p-${i}`} style={{ color: "var(--muted)", lineHeight: 1.7, fontSize: 14, margin: "14px 0" }}>
+      <p key={`p-${i}`} className="md-p">
         {formatInline(line)}
       </p>
     );
     i++;
   }
 
-  return <div className="case-stage markdown-narrative" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 40 }}>{nodes}</div>;
+  return <div className="case-stage markdown-narrative md-editorial">{nodes}</div>;
 }

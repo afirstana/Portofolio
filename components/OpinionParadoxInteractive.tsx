@@ -19,14 +19,14 @@ export function OpinionParadoxInteractive() {
 
   // Cross-National ASDR Clusters
   const regionalClusters = [
-    { region: "Hungary (Global Highest #1)", asdr: 208.5, driver: "High Tobacco + Alcohol Synergy", color: "#f43f5e", pct: 100 },
-    { region: "Serbia (Rank #2)", asdr: 198.9, driver: "Heavy Smoking + Late Stage Diagnosis", color: "#f43f5e", pct: 95.4 },
-    { region: "Slovakia (Rank #3)", asdr: 191.5, driver: "High Colorectal / Lung Neoplasm Burden", color: "#f43f5e", pct: 91.8 },
-    { region: "Eastern European Mean", asdr: 182.4, driver: "Post-Soviet Healthcare Infrastructure", color: "#f59e0b", pct: 87.5 },
+    { region: "Hungary (Global Highest #1)", asdr: 208.5, driver: "High Tobacco & Alcohol Exposure", color: "var(--paradox-rose)", pct: 100 },
+    { region: "Serbia (Rank #2)", asdr: 198.9, driver: "Heavy Smoking + Late Stage Diagnosis", color: "var(--paradox-rose)", pct: 95.4 },
+    { region: "Slovakia (Rank #3)", asdr: 191.5, driver: "High Colorectal / Lung Neoplasm Burden", color: "var(--paradox-rose)", pct: 91.8 },
+    { region: "Eastern European Mean", asdr: 182.4, driver: "Post-Soviet Healthcare Infrastructure", color: "var(--paradox-amber)", pct: 87.5 },
     { region: "Global Baseline Mean", asdr: 125.4, driver: "Standard WHO World Baseline Benchmark", color: "var(--accent)", pct: 60.1 },
-    { region: "Western European Mean", asdr: 121.2, driver: "Universal Screening + Adjuvant Access", color: "#38bdf8", pct: 58.1 },
-    { region: "East Asia (Japan / S. Korea)", asdr: 98.6, driver: "Universal Endoscopic Gastric Screens", color: "#10b981", pct: 47.3 },
-    { region: "Sub-Saharan Africa (Reported)", asdr: 84.2, driver: "Severe Pathology & Registry Latency", color: "#64748b", pct: 40.4 },
+    { region: "Western European Mean", asdr: 121.2, driver: "Universal Screening + Adjuvant Access", color: "var(--paradox-sky)", pct: 58.1 },
+    { region: "East Asia (Japan / S. Korea)", asdr: 98.6, driver: "Universal Endoscopic Gastric Screens", color: "var(--paradox-emerald)", pct: 47.3 },
+    { region: "Sub-Saharan Africa (Reported)", asdr: 84.2, driver: "Severe Pathology & Registry Latency", color: "var(--paradox-slate)", pct: 40.4 },
   ];
 
   const current = milestones.find((m) => m.year === selectedYear) || milestones[milestones.length - 1];
@@ -56,6 +56,7 @@ export function OpinionParadoxInteractive() {
 
   return (
     <div
+      className="opinion-paradox-shell"
       style={{
         margin: "32px 0 36px",
         background: "var(--panel)",
@@ -145,10 +146,10 @@ export function OpinionParadoxInteractive() {
             {/* Metric 1: Absolute Deaths */}
             <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px 14px", borderRadius: "4px" }}>
               <span className="mono" style={{ fontSize: "8.5px", color: "var(--dim)" }}>GLOBAL CANCER FATALITIES</span>
-              <strong style={{ display: "block", fontSize: "20px", color: "#f43f5e", fontFamily: "monospace", margin: "3px 0" }}>
+              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-rose)", fontFamily: "monospace", margin: "3px 0" }}>
                 {current.deaths} Million
               </strong>
-              <span className="mono" style={{ fontSize: "9.5px", color: "#f43f5e" }}>
+              <span className="mono" style={{ fontSize: "9.5px", color: "var(--paradox-rose)" }}>
                 {Number(deathsDelta) >= 0 ? `▲ +${deathsDelta}%` : `▼ ${deathsDelta}%`} vs 1990
               </span>
             </div>
@@ -156,21 +157,21 @@ export function OpinionParadoxInteractive() {
             {/* Metric 2: Elderly Population (≥65) */}
             <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px 14px", borderRadius: "4px" }}>
               <span className="mono" style={{ fontSize: "8.5px", color: "var(--dim)" }}>SENIOR POPULATION (≥65)</span>
-              <strong style={{ display: "block", fontSize: "20px", color: "#f59e0b", fontFamily: "monospace", margin: "3px 0" }}>
+              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-amber)", fontFamily: "monospace", margin: "3px 0" }}>
                 {current.elderlyPop} Million
               </strong>
-              <span className="mono" style={{ fontSize: "9.5px", color: "#f59e0b" }}>
+              <span className="mono" style={{ fontSize: "9.5px", color: "var(--paradox-amber)" }}>
                 {Number(elderlyDelta) >= 0 ? `▲ +${elderlyDelta}%` : `▼ ${elderlyDelta}%`} vs 1990
               </span>
             </div>
 
             {/* Metric 3: Age-Standardized Death Rate */}
-            <div style={{ background: "rgba(16, 185, 129, 0.08)", border: "1px solid rgba(16, 185, 129, 0.3)", padding: "12px 14px", borderRadius: "4px" }}>
-              <span className="mono" style={{ fontSize: "8.5px", color: "#10b981" }}>AGE-STANDARDIZED RATE (ASDR)</span>
-              <strong style={{ display: "block", fontSize: "20px", color: "#10b981", fontFamily: "monospace", margin: "3px 0" }}>
+            <div style={{ background: "var(--paradox-emerald-bg)", border: "1px solid var(--paradox-emerald-border)", padding: "12px 14px", borderRadius: "4px" }}>
+              <span className="mono" style={{ fontSize: "8.5px", color: "var(--paradox-emerald)" }}>AGE-STANDARDIZED RATE (ASDR)</span>
+              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-emerald)", fontFamily: "monospace", margin: "3px 0" }}>
                 {current.asdr} / 100k
               </strong>
-              <span className="mono" style={{ fontSize: "9.5px", color: "#10b981", fontWeight: "bold" }}>
+              <span className="mono" style={{ fontSize: "9.5px", color: "var(--paradox-emerald)", fontWeight: "bold" }}>
                 {Number(asdrDelta) <= 0 ? `▼ ${asdrDelta}%` : `▲ +${asdrDelta}%`} vs 1990 (Risk Dropping)
               </span>
             </div>
@@ -178,14 +179,14 @@ export function OpinionParadoxInteractive() {
 
           {/* Interactive Dual-Trajectory SVG Chart */}
           <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px", padding: "14px 16px", marginBottom: "14px", position: "relative" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-              <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-                <span style={{ fontSize: "9.5px", fontFamily: "monospace", color: "#10b981", display: "flex", alignItems: "center", gap: "5px" }}>
-                  <span style={{ width: "8px", height: "8px", background: "#10b981", borderRadius: "50%", display: "inline-block" }} />
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", marginBottom: "8px" }}>
+              <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap" }}>
+                <span style={{ fontSize: "9.5px", fontFamily: "monospace", color: "var(--paradox-emerald)", display: "flex", alignItems: "center", gap: "5px" }}>
+                  <span style={{ width: "8px", height: "8px", background: "var(--paradox-emerald)", borderRadius: "50%", display: "inline-block" }} />
                   Biological Risk ASDR (-15.2%)
                 </span>
-                <span style={{ fontSize: "9.5px", fontFamily: "monospace", color: "#f43f5e", display: "flex", alignItems: "center", gap: "5px" }}>
-                  <span style={{ width: "8px", height: "8px", background: "#f43f5e", borderRadius: "50%", display: "inline-block" }} />
+                <span style={{ fontSize: "9.5px", fontFamily: "monospace", color: "var(--paradox-rose)", display: "flex", alignItems: "center", gap: "5px" }}>
+                  <span style={{ width: "8px", height: "8px", background: "var(--paradox-rose)", borderRadius: "50%", display: "inline-block" }} />
                   Absolute Deaths (+75.3%)
                 </span>
               </div>
@@ -201,10 +202,10 @@ export function OpinionParadoxInteractive() {
               <line x1={padX} y1={chartH - padY} x2={chartW - padX} y2={chartH - padY} stroke="var(--line)" strokeDasharray="2 2" strokeWidth="0.8" />
 
               {/* ASDR Falling Line (Green) */}
-              <path d={asdrPath} fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={asdrPath} fill="none" stroke="var(--paradox-emerald)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
 
               {/* Deaths Rising Line (Red) */}
-              <path d={deathsPath} fill="none" stroke="#f43f5e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={deathsPath} fill="none" stroke="var(--paradox-rose)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
 
               {/* Active Tracking Crosshair */}
               <line x1={activePt.x} y1={padY} x2={activePt.x} y2={chartH - padY} stroke="var(--accent)" strokeDasharray="3 3" strokeWidth="1" />
@@ -215,9 +216,9 @@ export function OpinionParadoxInteractive() {
                 return (
                   <g key={pt.year} onClick={() => setSelectedYear(pt.year)} style={{ cursor: "pointer" }}>
                     {/* ASDR Dot */}
-                    <circle cx={pt.x} cy={pt.asdrY} r={isActive ? 6 : 3.5} fill="#10b981" stroke={isActive ? "#fff" : "none"} strokeWidth="1.5" />
+                    <circle cx={pt.x} cy={pt.asdrY} r={isActive ? 6 : 3.5} fill="var(--paradox-emerald)" stroke={isActive ? "#fff" : "none"} strokeWidth="1.5" />
                     {/* Deaths Dot */}
-                    <circle cx={pt.x} cy={pt.deathsY} r={isActive ? 6 : 3.5} fill="#f43f5e" stroke={isActive ? "#fff" : "none"} strokeWidth="1.5" />
+                    <circle cx={pt.x} cy={pt.deathsY} r={isActive ? 6 : 3.5} fill="var(--paradox-rose)" stroke={isActive ? "#fff" : "none"} strokeWidth="1.5" />
 
                     {/* X-Axis Year Labels */}
                     <text x={pt.x} y={chartH - 2} fill={isActive ? "var(--accent)" : "var(--dim)"} fontSize="9" textAnchor="middle" fontFamily="monospace" fontWeight={isActive ? "bold" : "normal"}>
@@ -239,7 +240,7 @@ export function OpinionParadoxInteractive() {
       ) : (
         /* Cross-National Disparity Breakdown View */
         <div style={{ display: "grid", gap: "8px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
+          <div className="opinion-paradox-cluster-header">
             <span className="mono" style={{ fontSize: "9.5px", color: "var(--dim)" }}>
               COUNTRY / REGIONAL CLUSTER
             </span>
@@ -251,25 +252,14 @@ export function OpinionParadoxInteractive() {
           {regionalClusters.map((cluster) => (
             <div
               key={cluster.region}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "220px 1fr 80px",
-                gap: "12px",
-                alignItems: "center",
-                padding: "7px 12px",
-                background: "var(--surface-secondary)",
-                border: "1px solid var(--line)",
-                borderRadius: "3px",
-                fontFamily: "monospace",
-                fontSize: "11px",
-              }}
+              className="opinion-paradox-cluster-row"
             >
-              <div>
+              <div className="opinion-paradox-cluster-meta">
                 <span style={{ color: "var(--ink)", display: "block", fontWeight: "bold" }}>{cluster.region}</span>
                 <span style={{ fontSize: "9px", color: "var(--dim)" }}>{cluster.driver}</span>
               </div>
 
-              <div style={{ height: "9px", background: "var(--line)", borderRadius: "2px", overflow: "hidden" }}>
+              <div className="opinion-paradox-cluster-bar">
                 <div
                   style={{
                     height: "100%",
@@ -280,14 +270,14 @@ export function OpinionParadoxInteractive() {
                 />
               </div>
 
-              <strong style={{ textAlign: "right", color: cluster.color }}>
+              <strong className="opinion-paradox-cluster-val" style={{ color: cluster.color }}>
                 {cluster.asdr} / 100k
               </strong>
             </div>
           ))}
 
-          <div style={{ marginTop: "10px", padding: "8px 12px", background: "rgba(244, 63, 94, 0.06)", border: "1px solid rgba(244, 63, 94, 0.2)", borderRadius: "3px" }}>
-            <span className="mono" style={{ fontSize: "10px", color: "#f43f5e" }}>
+          <div style={{ marginTop: "10px", padding: "8px 12px", background: "var(--paradox-rose-bg)", border: "1px solid var(--paradox-rose-border)", borderRadius: "3px" }}>
+            <span className="mono" style={{ fontSize: "10px", color: "var(--paradox-rose)" }}>
               Eastern Europe (208.5/100k) suffers 2.5x higher mortality than East Asia (98.6/100k), reflecting tobacco exposure and screening gaps rather than genetic divergence.
             </span>
           </div>

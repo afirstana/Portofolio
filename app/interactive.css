@@ -1269,6 +1269,198 @@ button, input { font: inherit; }
   box-shadow: 0 12px 32px rgba(2, 132, 199, 0.12);
 }
 
+.opinion-row-ref-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 7px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-subtle);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+/* ========================================================================= */
+/* OPINION PEER-REVIEWED REFERENCES (PUBMED)                                 */
+/* ========================================================================= */
+.opinion-references {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.opinion-ref-header {
+  margin-bottom: 20px;
+}
+.opinion-ref-header h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: var(--ink-heading);
+  letter-spacing: -0.03em;
+}
+.opinion-ref-subtitle {
+  margin: 0;
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+}
+.opinion-ref-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.opinion-ref-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.opinion-ref-index {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.opinion-ref-content {
+  min-width: 0;
+}
+.opinion-ref-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-heading);
+  font-weight: 600;
+}
+.opinion-ref-meta {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+.opinion-ref-relevance {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.opinion-ref-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+}
+.opinion-ref-link {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 3px 8px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.opinion-ref-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+[data-theme="light"] .opinion-ref-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+[data-theme="light"] .opinion-ref-link {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+[data-theme="light"] .opinion-ref-link:hover {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.08);
+}
+
+/* ========================================================================= */
+/* OPINION PARADOX INTERACTIVE TOKENS & RESPONSIVE CLUSTER LAYOUT            */
+/* ========================================================================= */
+.opinion-paradox-shell {
+  --paradox-emerald: #10b981;
+  --paradox-emerald-bg: rgba(16, 185, 129, 0.08);
+  --paradox-emerald-border: rgba(16, 185, 129, 0.3);
+  --paradox-amber: #f59e0b;
+  --paradox-rose: #f43f5e;
+  --paradox-rose-bg: rgba(244, 63, 94, 0.06);
+  --paradox-rose-border: rgba(244, 63, 94, 0.2);
+  --paradox-sky: #38bdf8;
+  --paradox-slate: #94a3b8;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+[data-theme="light"] .opinion-paradox-shell {
+  --paradox-emerald: #047857;
+  --paradox-emerald-bg: rgba(4, 120, 87, 0.08);
+  --paradox-emerald-border: rgba(4, 120, 87, 0.28);
+  --paradox-amber: #b45309;
+  --paradox-rose: #be123c;
+  --paradox-rose-bg: rgba(190, 18, 60, 0.06);
+  --paradox-rose-border: rgba(190, 18, 60, 0.24);
+  --paradox-sky: #0369a1;
+  --paradox-slate: #475569;
+}
+.opinion-paradox-cluster-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.opinion-paradox-cluster-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 80px;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 12px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 11px;
+}
+.opinion-paradox-cluster-meta {
+  min-width: 0;
+}
+.opinion-paradox-cluster-bar {
+  height: 9px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.opinion-paradox-cluster-val {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .opinion-paradox-shell {
+    padding: 16px !important;
+  }
+  .opinion-paradox-cluster-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .opinion-paradox-cluster-val {
+    text-align: left;
+  }
+  .opinion-ref-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+}
+
 /* ========================================================================= */
 /* ONGOING LEARNING & CERTIFICATION TRACK READER STYLES                      */
 /* ========================================================================= */

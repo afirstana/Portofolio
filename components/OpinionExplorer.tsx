@@ -9,6 +9,7 @@ export function OpinionExplorer({ opinions }: { opinions: OpinionArticle[] }) {
   const [category, setCategory] = useState("All");
 
   const categories = ["All", ...Array.from(new Set(opinions.map((o) => o.category)))];
+  const totalRefs = opinions.reduce((acc, o) => acc + (o.references?.length ?? 0), 0);
 
   const filtered = useMemo(() => {
     return opinions.filter((item) => {
@@ -34,13 +35,13 @@ export function OpinionExplorer({ opinions }: { opinions: OpinionArticle[] }) {
         </div>
         <div className="cert-stat-divider" />
         <div className="cert-stat-item">
-          <span className="cert-stat-label">STATUS</span>
-          <strong className="cert-stat-val">PUBLISHED &amp; LIVE</strong>
+          <span className="cert-stat-label">CITATIONS</span>
+          <strong className="cert-stat-val">{totalRefs} PUBMED JOURNALS</strong>
         </div>
         <div className="cert-stat-divider" />
         <div className="cert-stat-item">
-          <span className="cert-stat-label">FOCUS</span>
-          <strong className="cert-stat-val">SYSTEMS, DATA &amp; DECISION ENGINES</strong>
+          <span className="cert-stat-label">GROUNDING</span>
+          <strong className="cert-stat-val">PEER-REVIEWED LITERATURE</strong>
         </div>
       </div>
 
@@ -111,6 +112,11 @@ export function OpinionExplorer({ opinions }: { opinions: OpinionArticle[] }) {
                   </span>
                   <span className="progress-pct">{article.date}</span>
                 </div>
+                {article.references && article.references.length > 0 && (
+                  <span className="opinion-row-ref-badge mono">
+                    {article.references.length} PubMed Refs
+                  </span>
+                )}
               </div>
 
               <div className="col-action mono">
@@ -142,7 +148,7 @@ export function OpinionExplorer({ opinions }: { opinions: OpinionArticle[] }) {
 
       {/* Editorial Footnote */}
       <div className="cert-catalog-footnote mono">
-        <span>EDITORIAL INTEGRITY — Unfiltered production retrospectives, system trade-offs, and software economics.</span>
+        <span>EDITORIAL STANDARDS — Engineering retrospectives and analytical trade-offs paired with PubMed-indexed peer-reviewed literature.</span>
       </div>
     </div>
   );

@@ -35,8 +35,7 @@ export default function OpinionIndexPage() {
           <p className="section-label mono">Perspectives &amp; Essays</p>
           <h1 className="section-title">Opinions on Systems, Data & Software.</h1>
           <p className="body-copy">
-            Essays on the intersection of data analysis, operational decision engines, and pragmatic toolmaking. 
-            Reflecting on real production lessons beyond sanitized case studies.
+            Production lessons on decision systems, unit economics, and pragmatic data engineering, grounded in peer-reviewed literature.
           </p>
         </header>
 

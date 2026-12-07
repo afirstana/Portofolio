@@ -86,16 +86,15 @@ export default async function OpinionArticlePage({ params }: RouteProps) {
               alt={`Editorial technical visualization for ${article.title}`}
             />
             <figcaption className="mono">
-              Fig. 01 / Architectural Concept Visualization • {article.title}
+              Fig. 01 / Visual Summary • {article.title}
             </figcaption>
           </figure>
         )}
 
-        {/* Executive Thesis TL;DR Callout */}
-        <div className="opinion-thesis-box" role="region" aria-label="Executive Thesis">
+        {/* Core Argument Callout */}
+        <div className="opinion-thesis-box" role="region" aria-label="Core Argument">
           <div className="thesis-box-header">
-            <span className="mono">EXECUTIVE THESIS / CORE ARGUMENT</span>
-            <span className="thesis-dot" />
+            <span className="mono">CORE ARGUMENT</span>
           </div>
           <p className="thesis-content">"{article.thesis}"</p>
         </div>
@@ -109,6 +108,53 @@ export default async function OpinionArticlePage({ params }: RouteProps) {
         <div className="opinion-body-container">
           <MarkdownBody source={article.body} />
         </div>
+
+        {/* Peer-Reviewed References (PubMed) */}
+        {article.references && article.references.length > 0 && (
+          <section className="opinion-references" aria-labelledby="references-heading">
+            <div className="opinion-ref-header">
+              <h2 id="references-heading">Peer-Reviewed References (PubMed)</h2>
+              <p className="opinion-ref-subtitle mono">
+                Indexed literature retrieved via NCBI PubMed E-utilities
+              </p>
+            </div>
+
+            <ol className="opinion-ref-list">
+              {article.references.map((ref, idx) => (
+                <li key={ref.pmid} className="opinion-ref-card">
+                  <span className="opinion-ref-index mono">[{idx + 1}]</span>
+                  <div className="opinion-ref-content">
+                    <h3 className="opinion-ref-title">{ref.title}</h3>
+                    <p className="opinion-ref-meta mono">
+                      {ref.authors} • {ref.journal} ({ref.year})
+                    </p>
+                    <p className="opinion-ref-relevance">{ref.relevance}</p>
+                    <div className="opinion-ref-links mono">
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="opinion-ref-link"
+                      >
+                        PubMed PMID: {ref.pmid} ↗
+                      </a>
+                      {ref.doi && (
+                        <a
+                          href={`https://doi.org/${ref.doi}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="opinion-ref-link"
+                        >
+                          DOI ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         {/* Adjacent Opinion Pager */}
         <nav className="opinion-pager" aria-label="Adjacent essays navigation">

@@ -4,6 +4,17 @@ import matter from "gray-matter";
 
 const contentRoot = path.join(process.cwd(), "content", "opinions");
 
+export type OpinionReference = {
+  pmid: string;
+  title: string;
+  authors: string;
+  journal: string;
+  year: number;
+  doi?: string;
+  url: string;
+  relevance: string;
+};
+
 export type OpinionArticle = {
   title: string;
   subtitle: string;
@@ -14,6 +25,7 @@ export type OpinionArticle = {
   tags: string[];
   thesis: string;
   coverImage?: string;
+  references?: OpinionReference[];
   body: string;
 };
 

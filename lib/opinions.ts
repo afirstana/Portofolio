@@ -34,6 +34,27 @@ export type OpinionTocItem = {
   label: string;
 };
 
+const COMPACT_TOC_LABELS: Record<string, string> = {
+  "headline-panic": "Panic",
+  "demographic-longevity": "Aging",
+  "asdr-decomposition": "ASDR",
+  "regional-disparity": "Disparity",
+  "five-principles": "Principles",
+  conclusion: "Conclusion",
+  "the-illusion-of-operational-control": "Control",
+  "the-observation-trap-information-without-commitment": "Observation",
+  "designing-decision-systems-that-trigger-action": "Decisions",
+  "conclusion-fewer-charts-clearer-triggers": "Conclusion",
+  "why-top-line-gmv-masks-margin-decay": "GMV",
+  "repeat-purchase-concentration-vs-uniform-acquisition": "Retention",
+  "payment-elasticity-and-digital-credit-risk": "Elasticity",
+  "operational-metrics-for-unit-economic-control": "Metrics",
+  summary: "Summary",
+  "mistaking-stack-size-for-engineering-quality": "Complexity",
+  "three-principles-of-pragmatic-systems": "Principles",
+  "conclusion-prefer-small-systems-you-completely-understand": "Conclusion",
+};
+
 export function extractOpinionHeadings(body: string): OpinionTocItem[] {
   const items: OpinionTocItem[] = [];
   let inFence = false;
@@ -73,7 +94,8 @@ export function extractOpinionHeadings(body: string): OpinionTocItem[] {
     const beforeColon = stripped.split(":")[0].trim();
     const compact = beforeColon.replace(/^The\s+/i, "");
     const words = compact.split(/\s+/);
-    const label = words.length > 3 ? words.slice(0, 3).join(" ") : compact;
+    const fallbackLabel = words.length > 2 ? words.slice(0, 2).join(" ") : compact;
+    const label = COMPACT_TOC_LABELS[sectionId] ?? fallbackLabel;
 
     if (sectionId && label) {
       items.push({ id: sectionId, label });

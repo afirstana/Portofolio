@@ -60,11 +60,11 @@ export default async function OpinionArticlePage({ params }: RouteProps) {
 
   const tocItems: OpinionTocItem[] = [
     ...(article.slug === "the-epidemiological-paradox-cancer-aging-vs-survival"
-      ? [{ id: "interactive-lab", label: "Interactive Lab" }]
+      ? [{ id: "interactive-lab", label: "Lab" }]
       : []),
     ...extractOpinionHeadings(article.body),
     ...(article.references && article.references.length > 0
-      ? [{ id: "references-heading", label: "PubMed Refs" }]
+      ? [{ id: "references-heading", label: "PubMed" }]
       : []),
   ];
 

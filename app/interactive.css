@@ -2087,6 +2087,31 @@ button, input { font: inherit; }
   border-color: rgba(15, 23, 42, 0.12);
 }
 
+[data-theme="light"] .square-snippet-box {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-theme="light"] .square-snippet-box .snippet-top {
+  color: #475569;
+  border-bottom-color: #cbd5e1;
+}
+
+[data-theme="light"] .minimal-sim-bar {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-theme="light"] .sim-bar-left {
+  color: #334155;
+}
+
+[data-theme="light"] .sim-status-text {
+  color: #047857;
+}
+
 [data-theme="light"] .card-floating-square-popover,
 [data-theme="light"] .arch-floating-tooltip {
   background: rgba(255, 255, 255, 0.96);
@@ -3509,15 +3534,25 @@ button, input { font: inherit; }
   border: 1px solid var(--accent);
   border-radius: 4px;
   padding: 6px 10px;
-  color: #ffffff;
+  color: #f8fafc;
   font-size: 8px;
   white-space: nowrap;
   z-index: 50;
   box-shadow: 0 6px 16px rgba(0,0,0,0.4);
   pointer-events: none;
 }
+.bar-floating-tooltip strong {
+  color: #f8fafc;
+}
+.bar-floating-tooltip div {
+  color: #cbd5e1;
+}
+.bar-floating-tooltip .red-highlight {
+  color: #fca5a5;
+}
+.bar-floating-tooltip .tooltip-action-hint,
 .tooltip-action-hint {
-  color: var(--accent);
+  color: #38bdf8;
   font-weight: 700;
   margin-top: 2px;
 }
@@ -7119,6 +7154,22 @@ html[data-theme="light"] .ed-diagram {
 [data-theme="light"] .geo-standalone-map-card {
   background: #f1f5f9;
   box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.06);
+}
+[data-theme="light"] .map-card-header {
+  background: #e2e8f0;
+  border-bottom: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+[data-theme="light"] .map-card-header strong {
+  color: #0f172a;
+}
+[data-theme="light"] .map-legend-row {
+  color: #334155;
+}
+[data-theme="light"] .map-view-hint {
+  background: #ffffff;
+  color: #475569;
+  border-color: #cbd5e1;
 }
 [data-theme="light"] .island-shape {
   fill: #cbd5e1;

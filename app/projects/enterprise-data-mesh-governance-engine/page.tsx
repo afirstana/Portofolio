@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MarkdownBody } from "@/components/MarkdownBody";
+import { DataMeshToc } from "@/components/DataMeshToc";
 import { DataArchitectMasterclass } from "@/components/DataArchitectMasterclass";
 import { getAdjacentProjects, getProjectBySlug, getRelatedProjects } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
@@ -15,21 +16,21 @@ export const dynamicParams = false;
 export const metadata: Metadata = {
   title: "Enterprise Data Mesh Architecture & Federated Governance Guide — Abimael.Data",
   description:
-    "Panduan belajar visual dan simulator interaktif Data Architect: Data Mesh, Data as a Product, kontrak data ODCS, kepatuhan UU PDP No. 27/2022, dan persiapan wawancara Data Architect.",
+    "Enterprise Data Mesh architecture case study and interactive simulator: splitting a central monolith into 5 autonomous domain data products with CI-enforced ODCS contracts, Risk 360 federated queries, and UU PDP No. 27/2022 compliance.",
   alternates: { canonical: `/projects/${slug}/` },
   openGraph: {
     title: "Enterprise Data Mesh Architecture & Federated Governance Guide — Abimael.Data",
     description:
-      "Panduan belajar dan simulator interaktif Data Architect: memecah data monolith ke 5 domain otonom dengan kontrak ODCS, simulasi insiden krisis arsitek, grafik visual, dan kepatuhan UU PDP.",
+      "Decentralized Enterprise Data Mesh blueprint: 5 bounded domains, CI-enforced ODCS data contracts, interactive architecture simulator, Risk 360 federation, and UU PDP compliance.",
     url: `/projects/${slug}/`,
     siteName: siteConfig.name,
     type: "article",
   },
   twitter: {
     card: "summary",
-    title: "Enterprise Data Mesh Architecture Guide & Simulator — Abimael.Data",
+    title: "Enterprise Data Mesh Architecture & Federated Governance Guide — Abimael.Data",
     description:
-      "Panduan belajar arsitektur Data Mesh terdesentralisasi dengan simulator Data Architect dan persiapan interview.",
+      "Decentralized Enterprise Data Mesh blueprint with an interactive architecture lab, ODCS contracts, and Principal Data Architect Q&A.",
   },
 };
 
@@ -45,12 +46,12 @@ export default function EnterpriseDataMeshPage() {
       <SiteHeader />
       <article className="project-detail page-width-wide">
         <Link className="back-link mono" href="/#work">
-          ← Kembali ke Semua Proyek
+          ← Back to All Projects
         </Link>
 
-        {/* Architecture Guide Visual Hero Header */}
+        {/* Architecture Case Study Hero Header */}
         <div style={{ marginTop: "16px", marginBottom: "28px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px", flexWrap: "wrap" }}>
             <span
               className="mono"
               style={{
@@ -59,12 +60,12 @@ export default function EnterpriseDataMeshPage() {
                 letterSpacing: "0.08em",
                 padding: "3px 8px",
                 borderRadius: "3px",
-                backgroundColor: "rgba(96, 165, 250, 0.12)",
-                color: "var(--accent, #60a5fa)",
+                backgroundColor: "var(--accent-subtle)",
+                color: "var(--accent)",
                 textTransform: "uppercase",
               }}
             >
-              STUDY GUIDE &amp; SIMULATOR
+              ARCHITECTURE CASE STUDY
             </span>
             <span
               className="mono"
@@ -77,11 +78,17 @@ export default function EnterpriseDataMeshPage() {
             </span>
           </div>
 
-          <h1 className="payment-hero-title" style={{ fontSize: "clamp(26px, 4vw, 36px)", lineHeight: 1.25, marginBottom: "16px" }}>
+          <h1
+            className="payment-hero-title"
+            style={{ fontSize: "clamp(26px, 4vw, 36px)", lineHeight: 1.25, marginBottom: "16px" }}
+          >
             {project.title}
           </h1>
 
-          <p className="detail-lede payment-lede" style={{ maxWidth: "860px", fontSize: "16px", lineHeight: 1.6, color: "var(--ink)" }}>
+          <p
+            className="detail-lede payment-lede"
+            style={{ maxWidth: "860px", fontSize: "16px", lineHeight: 1.6, color: "var(--ink)" }}
+          >
             {project.one_liner}
           </p>
 
@@ -93,53 +100,32 @@ export default function EnterpriseDataMeshPage() {
           </div>
         </div>
 
-        {/* ================================================================= */}
-        {/* UNIFIED INTERACTIVE ARCHITECTURE GUIDE & DATA ARCHITECT SIMULATOR */}
-        {/* ================================================================= */}
-        <section aria-label="Data Architect Interactive Learning Lab" className="fdml-studio-section">
+        {/* Sticky Single-Row Section Navigator */}
+        <DataMeshToc />
+
+        {/* Interactive Data Architect Lab */}
+        <section
+          id="simulator"
+          aria-label="Data Architect Interactive Lab"
+          className="fdml-studio-section"
+          style={{ scrollMarginTop: "168px" }}
+        >
           <DataArchitectMasterclass />
         </section>
 
-        {/* ================================================================= */}
-        {/* MODUL 3: DOKUMENTASI TEKNIS & SPESIFIKASI LENGKAP (COLLAPSIBLE)   */}
-        {/* ================================================================= */}
-        <details
-          style={{
-            marginTop: "32px",
-            marginBottom: "48px",
-            border: "1px solid var(--line)",
-            borderRadius: "6px",
-            backgroundColor: "var(--panel)",
-            overflow: "hidden",
-          }}
+        {/* Full Architecture Specification */}
+        <section
+          id="specification"
+          aria-label="Full Architecture Specification"
+          className="fdml-narrative"
+          style={{ marginTop: "32px", marginBottom: "48px" }}
         >
-          <summary
-            style={{
-              padding: "16px 20px",
-              cursor: "pointer",
-              fontFamily: "var(--font-mono), monospace",
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "var(--ink-heading)",
-              backgroundColor: "var(--surface)",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              userSelect: "none",
-            }}
-          >
-            <span>Buka Naskah &amp; Spesifikasi Arsitektur Lengkap (SQL DDL, ODCS YAML &amp; ADR 001–008)</span>
-            <span style={{ fontSize: "11px", color: "var(--accent, #60a5fa)" }}>Klik untuk Membaca Selengkapnya ▾</span>
-          </summary>
-
-          <div className="fdml-narrative" style={{ padding: "24px 28px" }}>
-            {project.body && <MarkdownBody source={project.body} />}
-          </div>
-        </details>
+          {project.body && <MarkdownBody source={project.body} />}
+        </section>
 
         {/* Related Systems Navigation */}
         <section className="related-projects">
-          <p className="mono">Sistem &amp; Kasus Terkait Lainnya</p>
+          <p className="mono">Related Systems &amp; Architecture</p>
           <div>
             {related.map((item) => (
               <Link href={`/projects/${item.slug}/`} key={item.slug}>
@@ -153,18 +139,22 @@ export default function EnterpriseDataMeshPage() {
 
         {/* Adjacent Navigation Pager */}
         <nav className="project-pager" aria-label="Project navigation">
-          <Link href={`/projects/${adjacent.previous.slug}/`}>
-            <span className="mono">Sebelumnya</span>
-            <strong>{adjacent.previous.title}</strong>
-          </Link>
-          <Link href={`/projects/${adjacent.next.slug}/`}>
-            <span className="mono">Selanjutnya</span>
-            <strong>{adjacent.next.title}</strong>
-          </Link>
+          {adjacent.previous && (
+            <Link href={`/projects/${adjacent.previous.slug}/`}>
+              <span className="mono">Previous</span>
+              <strong>{adjacent.previous.title}</strong>
+            </Link>
+          )}
+          {adjacent.next && (
+            <Link href={`/projects/${adjacent.next.slug}/`}>
+              <span className="mono">Next</span>
+              <strong>{adjacent.next.title}</strong>
+            </Link>
+          )}
         </nav>
       </article>
 
-      <SiteFooter backHref="/" backLabel="Kembali ke Beranda ↑" />
+      <SiteFooter backHref="/" backLabel="Back to Home ↑" />
     </main>
   );
 }

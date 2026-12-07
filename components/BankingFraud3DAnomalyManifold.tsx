@@ -585,9 +585,9 @@ export function BankingFraud3DAnomalyManifold() {
                 borderRadius: 3,
                 cursor: "pointer",
                 transition: "all 0.15s ease",
-                backgroundColor: filterMode === tab.id ? "rgba(0, 240, 255, 0.15)" : "rgba(255, 255, 255, 0.03)",
-                color: filterMode === tab.id ? "#00f0ff" : "var(--dim)",
-                border: filterMode === tab.id ? "1px solid #00f0ff" : "1px solid var(--line)",
+                backgroundColor: filterMode === tab.id ? "var(--accent-subtle)" : "var(--surface-secondary)",
+                color: filterMode === tab.id ? "var(--ink-heading)" : "var(--muted)",
+                border: filterMode === tab.id ? "1px solid var(--accent)" : "1px solid var(--line)",
               }}
             >
               {tab.label}
@@ -612,7 +612,7 @@ export function BankingFraud3DAnomalyManifold() {
               type="checkbox"
               checked={showDensityGrid}
               onChange={(e) => setShowDensityGrid(e.target.checked)}
-              style={{ accentColor: "#00f0ff" }}
+              style={{ accentColor: "var(--accent)" }}
             />
             <span className="mono">FLOOR GRID</span>
           </label>
@@ -955,7 +955,7 @@ export function BankingFraud3DAnomalyManifold() {
             padding: "10px 14px",
             backgroundColor: "rgba(10, 12, 18, 0.9)",
             backdropFilter: "blur(8px)",
-            border: "1px solid var(--line)",
+            border: "1px solid rgba(255, 255, 255, 0.14)",
             borderRadius: 4,
             display: "flex",
             gap: 16,

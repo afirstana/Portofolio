@@ -18,7 +18,7 @@ export function CancerTrendAsdrShowcase() {
     return cancerData.asdr_trend.map((at, idx) => {
       const gts = cancerData.global_time_series[idx] || ({} as any);
       const yr = at.year;
-      const x = 50 + ((yr - minYear) / (maxYear - minYear)) * 640;
+      const x = 64 + ((yr - minYear) / (maxYear - minYear)) * 626;
 
       // Rate calculations
       const rateVal = at.rate_per_100k;
@@ -79,7 +79,7 @@ export function CancerTrendAsdrShowcase() {
             Interactive dual-metric trajectory simulator. Decoupling the <strong>-15.22% biological risk decline</strong> (Age-Standardized Death Rate per 100k) from the <strong>+75.32% absolute mortality surge</strong> driven by demographic senior cohort expansion.
           </p>
         </div>
-        <span className="mono" style={{ fontSize: "10px", color: "var(--dim)", background: "rgba(255,255,255,0.03)", padding: "4px 8px", borderRadius: "3px", border: "1px solid var(--line)" }}>
+        <span className="mono" style={{ fontSize: "10px", color: "var(--muted)", background: "var(--surface-secondary)", padding: "4px 8px", borderRadius: "3px", border: "1px solid var(--line)" }}>
           SPAN: 30 YEARS (1990–2019)
         </span>
       </div>
@@ -87,7 +87,7 @@ export function CancerTrendAsdrShowcase() {
       {/* 4 KPI Summary Cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "10px", marginBottom: "20px" }}>
         <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>1990 BASELINE ASDR</span>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>1990 BASELINE ASDR</span>
           <strong style={{ display: "block", fontSize: "20px", color: "var(--ink-heading)", fontFamily: "monospace", margin: "3px 0" }}>
             147.93 / 100k
           </strong>
@@ -96,18 +96,18 @@ export function CancerTrendAsdrShowcase() {
           </span>
         </div>
 
-        <div style={{ background: "rgba(16, 185, 129, 0.08)", border: "1px solid rgba(16, 185, 129, 0.3)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "#10b981" }}>2019 ASDR TRAJECTORY</span>
-          <strong style={{ display: "block", fontSize: "20px", color: "#10b981", fontFamily: "monospace", margin: "3px 0" }}>
+        <div style={{ background: "var(--c-success-bg, rgba(16, 185, 129, 0.14))", border: "1px solid var(--c-success-border, rgba(16, 185, 129, 0.34))", padding: "12px", borderRadius: "4px" }}>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--c-success, #34d399)" }}>2019 ASDR TRAJECTORY</span>
+          <strong style={{ display: "block", fontSize: "20px", color: "var(--c-success, #34d399)", fontFamily: "monospace", margin: "3px 0" }}>
             125.41 / 100k
           </strong>
-          <span className="mono" style={{ fontSize: "10px", color: "#10b981", fontWeight: "bold" }}>
+          <span className="mono" style={{ fontSize: "10px", color: "var(--c-success, #34d399)", fontWeight: "bold" }}>
             ▼ -15.22% Biological Risk Falling
           </span>
         </div>
 
         <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>1990 ABSOLUTE DEATHS</span>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>1990 ABSOLUTE DEATHS</span>
           <strong style={{ display: "block", fontSize: "20px", color: "var(--ink-heading)", fontFamily: "monospace", margin: "3px 0" }}>
             5.52 Million
           </strong>
@@ -116,12 +116,12 @@ export function CancerTrendAsdrShowcase() {
           </span>
         </div>
 
-        <div style={{ background: "rgba(244, 63, 94, 0.08)", border: "1px solid rgba(244, 63, 94, 0.3)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "#f43f5e" }}>2019 ABSOLUTE SURGE</span>
-          <strong style={{ display: "block", fontSize: "20px", color: "#f43f5e", fontFamily: "monospace", margin: "3px 0" }}>
+        <div style={{ background: "var(--c-danger-bg, rgba(244, 63, 94, 0.14))", border: "1px solid var(--c-danger-border, rgba(244, 63, 94, 0.34))", padding: "12px", borderRadius: "4px" }}>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--c-danger, #fb7185)" }}>2019 ABSOLUTE SURGE</span>
+          <strong style={{ display: "block", fontSize: "20px", color: "var(--c-danger, #fb7185)", fontFamily: "monospace", margin: "3px 0" }}>
             9.67 Million
           </strong>
-          <span className="mono" style={{ fontSize: "10px", color: "#f43f5e", fontWeight: "bold" }}>
+          <span className="mono" style={{ fontSize: "10px", color: "var(--c-danger, #fb7185)", fontWeight: "bold" }}>
             ▲ +75.32% Demographic Longevity
           </span>
         </div>
@@ -207,8 +207,8 @@ export function CancerTrendAsdrShowcase() {
 
               return (
                 <g key={i}>
-                  <line x1="50" y1={y} x2="690" y2={y} stroke="var(--line)" strokeDasharray="2 2" strokeWidth="0.7" />
-                  <text x="44" y={y + 3} fill="var(--dim)" fontSize="8" textAnchor="end" fontFamily="monospace">
+                  <line x1="64" y1={y} x2="690" y2={y} stroke="var(--line)" strokeDasharray="2 2" strokeWidth="0.7" />
+                  <text x="58" y={y + 3} fill="var(--muted)" fontSize="8" textAnchor="end" fontFamily="monospace">
                     {valLabel}
                   </text>
                 </g>
@@ -217,9 +217,9 @@ export function CancerTrendAsdrShowcase() {
 
             {/* X Axis Years */}
             {[1990, 1995, 2000, 2005, 2010, 2015, 2019].map((yr) => {
-              const x = 50 + ((yr - minYear) / (maxYear - minYear)) * 640;
+              const x = 64 + ((yr - minYear) / (maxYear - minYear)) * 626;
               return (
-                <text key={yr} x={x} y="200" fill="var(--dim)" fontSize="8.5" textAnchor="middle" fontFamily="monospace">
+                <text key={yr} x={x} y="200" fill="var(--muted)" fontSize="8.5" textAnchor="middle" fontFamily="monospace">
                   {yr}
                 </text>
               );
@@ -229,7 +229,7 @@ export function CancerTrendAsdrShowcase() {
             {trendMetric === "rate" ? (
               <polyline
                 fill="none"
-                stroke="#10b981"
+                stroke="var(--c-success, #34d399)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -272,17 +272,17 @@ export function CancerTrendAsdrShowcase() {
                   cx={activeHoverPoint.x}
                   cy={trendMetric === "rate" ? activeHoverPoint.rateY : activeHoverPoint.countY}
                   r="3.5"
-                  fill={trendMetric === "rate" ? "#10b981" : "var(--accent)"}
-                  stroke="#fff"
+                  fill={trendMetric === "rate" ? "var(--c-success, #34d399)" : "var(--accent)"}
+                  stroke="var(--panel)"
                   strokeWidth="1.5"
                 />
 
                 {/* Floating Year Tooltip Box */}
                 {(() => {
                   const curY = trendMetric === "rate" ? activeHoverPoint.rateY : activeHoverPoint.countY;
-                  const tooltipW = 154;
+                  const tooltipW = 160;
                   const tooltipH = 50;
-                  const tooltipX = activeHoverPoint.x > 530 ? activeHoverPoint.x - tooltipW - 10 : activeHoverPoint.x + 12;
+                  const tooltipX = activeHoverPoint.x > 520 ? activeHoverPoint.x - tooltipW - 10 : activeHoverPoint.x + 12;
                   const tooltipY = Math.max(20, Math.min(135, curY - 24));
 
                   const valDisplay =
@@ -292,7 +292,7 @@ export function CancerTrendAsdrShowcase() {
 
                   const deltaVal = trendMetric === "rate" ? activeHoverPoint.rateDelta : activeHoverPoint.countDelta;
                   const deltaFormatted = deltaVal > 0 ? `+${deltaVal.toFixed(1)}%` : `${deltaVal.toFixed(1)}%`;
-                  const deltaColor = trendMetric === "rate" ? (deltaVal <= 0 ? "#10b981" : "#f43f5e") : "var(--accent)";
+                  const deltaColor = trendMetric === "rate" ? (deltaVal <= 0 ? "var(--c-success, #34d399)" : "var(--c-danger, #fb7185)") : "var(--accent)";
 
                   return (
                     <g style={{ pointerEvents: "none" }}>
@@ -306,7 +306,7 @@ export function CancerTrendAsdrShowcase() {
                         stroke="var(--accent)"
                         strokeWidth="1"
                       />
-                      <text x={tooltipX + 10} y={tooltipY + 16} fill="var(--dim)" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+                      <text x={tooltipX + 10} y={tooltipY + 16} fill="var(--muted)" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
                         YEAR {activeHoverPoint.year} SNAPSHOT
                       </text>
                       <text x={tooltipX + 10} y={tooltipY + 31} fill="var(--ink-heading)" fontSize="11" fontFamily="monospace" fontWeight="bold">
@@ -323,7 +323,7 @@ export function CancerTrendAsdrShowcase() {
 
             {/* Invisible Hover Hitbox Columns for smooth cursor tracking */}
             {trendPointData.map((p) => {
-              const stepWidth = 640 / (trendPointData.length - 1);
+              const stepWidth = 626 / (trendPointData.length - 1);
               return (
                 <rect
                   key={p.year}
@@ -365,12 +365,17 @@ export function CancerTrendAsdrShowcase() {
                 borderRadius: "2px",
                 background:
                   (trendMetric === "rate" ? activeHoverPoint.rateDelta <= 0 : activeHoverPoint.countDelta <= 0)
-                    ? "rgba(16, 185, 129, 0.2)"
-                    : "rgba(244, 63, 94, 0.2)",
+                    ? "var(--c-success-bg, rgba(16, 185, 129, 0.14))"
+                    : "var(--c-danger-bg, rgba(244, 63, 94, 0.14))",
                 color:
                   (trendMetric === "rate" ? activeHoverPoint.rateDelta <= 0 : activeHoverPoint.countDelta <= 0)
-                    ? "#10b981"
-                    : "#f43f5e",
+                    ? "var(--c-success, #34d399)"
+                    : "var(--c-danger, #fb7185)",
+                border:
+                  (trendMetric === "rate" ? activeHoverPoint.rateDelta <= 0 : activeHoverPoint.countDelta <= 0)
+                    ? "1px solid var(--c-success-border, rgba(16, 185, 129, 0.34))"
+                    : "1px solid var(--c-danger-border, rgba(244, 63, 94, 0.34))",
+                fontWeight: 600,
                 fontFamily: "monospace",
               }}
             >

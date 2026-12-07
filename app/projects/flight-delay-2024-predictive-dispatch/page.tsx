@@ -70,8 +70,8 @@ export default function FlightDelayMLPage() {
 
           <div className="fdml-kpi-card">
             <span className="fdml-kpi-label mono">OPTIMAL THRESHOLD</span>
-            <strong className="fdml-kpi-val mono">τ* = 0.20</strong>
-            <span className="fdml-kpi-sub">72.8% Recall · Peak F1</span>
+            <strong className="fdml-kpi-val mono" style={{ textTransform: "none" }}>τ* = 0.20</strong>
+            <span className="fdml-kpi-sub">72.8% Recall · 0.325 Peak F1</span>
           </div>
 
           <div className="fdml-kpi-card">
@@ -82,8 +82,8 @@ export default function FlightDelayMLPage() {
 
           <div className="fdml-kpi-card is-highlighted">
             <span className="fdml-kpi-label is-accent mono">PRE-FLIGHT RUNTIME</span>
-            <strong className="fdml-kpi-val is-accent mono">&lt; 0.8 ms</strong>
-            <span className="fdml-kpi-sub">100% Zero-Leakage T-120m Pipeline</span>
+            <strong className="fdml-kpi-val is-accent mono" style={{ textTransform: "none" }}>0.34 ms</strong>
+            <span className="fdml-kpi-sub">Zero-Leakage T-120m Feature Pipeline</span>
           </div>
         </div>
 

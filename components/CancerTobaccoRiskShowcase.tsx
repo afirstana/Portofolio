@@ -13,7 +13,7 @@ export function CancerTobaccoRiskShowcase() {
   // SVG Chart Dimensions
   const width = 800;
   const height = 260;
-  const padLeft = 65;
+  const padLeft = 72;
   const padRight = 35;
   const padTop = 30;
   const padBottom = 35;
@@ -71,11 +71,11 @@ export function CancerTobaccoRiskShowcase() {
 
   // Organ sites vulnerability
   const tobaccoVulnerableSites = [
-    { site: "Lung & Bronchus", fraction: 84.5, color: "#38bdf8", deaths2019: "2.04M", desc: "Direct inhalation toxicity & PM2.5 particulates" },
-    { site: "Larynx & Pharynx", fraction: 71.2, color: "#f43f5e", deaths2019: "312k", desc: "Direct mucosal exposure to combustion carcinogens" },
-    { site: "Esophageal Cancer", fraction: 52.8, color: "#f59e0b", deaths2019: "498k", desc: "Compounding cytotoxicity with alcohol & thermal irritation" },
-    { site: "Bladder & Urinary", fraction: 46.3, color: "#ec4899", deaths2019: "228k", desc: "Renal excretion of filtered aromatic amine metabolites" },
-    { site: "Stomach & Pancreas", fraction: 26.5, color: "#a855f7", deaths2019: "1.49M", desc: "Systemic vascular absorption & chronic mucosal inflammation" },
+    { site: "Lung & Bronchus", fraction: 84.5, color: "var(--c-info, #38bdf8)", deaths2019: "2.04M", desc: "Direct inhalation toxicity & PM2.5 particulates" },
+    { site: "Larynx & Pharynx", fraction: 71.2, color: "var(--c-danger, #fb7185)", deaths2019: "312k", desc: "Direct mucosal exposure to combustion carcinogens" },
+    { site: "Esophageal Cancer", fraction: 52.8, color: "var(--c-warning, #fbbf24)", deaths2019: "498k", desc: "Compounding cytotoxicity with alcohol & thermal irritation" },
+    { site: "Bladder & Urinary", fraction: 46.3, color: "var(--c-pink, #f472b6)", deaths2019: "228k", desc: "Renal excretion of filtered aromatic amine metabolites" },
+    { site: "Stomach & Pancreas", fraction: 26.5, color: "var(--c-purple, #c084fc)", deaths2019: "1.49M", desc: "Systemic vascular absorption & chronic mucosal inflammation" },
   ];
 
   return (
@@ -93,7 +93,7 @@ export function CancerTobaccoRiskShowcase() {
             Decoupling behavioral smoking-attributable cancer deaths (+60.2% surge to 2.49M) from total global cancer mortality (+75.3% to 9.67M) and primary lung neoplasms (+91.8% to 2.04M) across three decades of demographic expansion.
           </p>
         </div>
-        <span className="mono" style={{ fontSize: "10px", color: "var(--dim)", background: "rgba(255,255,255,0.04)", padding: "4px 8px", borderRadius: 3, border: "1px solid var(--line)" }}>
+        <span className="mono" style={{ fontSize: "10px", color: "var(--muted)", background: "var(--surface-secondary)", padding: "4px 8px", borderRadius: 3, border: "1px solid var(--line)" }}>
           LONGITUDINAL ATTRIBUTION ENGINE
         </span>
       </div>
@@ -103,8 +103,8 @@ export function CancerTobaccoRiskShowcase() {
         {/* KPI Strip */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px", marginBottom: "20px" }}>
           <div style={{ padding: "12px 14px", background: "var(--panel)", border: "1px solid var(--line)", borderRadius: "4px" }}>
-            <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>1990 TOBACCO CANCER DEATHS</span>
-            <strong style={{ display: "block", fontSize: "21px", color: "#f59e0b", fontFamily: "monospace", margin: "4px 0" }}>
+            <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>1990 TOBACCO CANCER DEATHS</span>
+            <strong style={{ display: "block", fontSize: "21px", color: "var(--c-warning, #fbbf24)", fontFamily: "monospace", margin: "4px 0" }}>
               1.55 Million
             </strong>
             <span className="mono" style={{ fontSize: "9.5px", color: "var(--muted)" }}>
@@ -113,8 +113,8 @@ export function CancerTobaccoRiskShowcase() {
           </div>
 
           <div style={{ padding: "12px 14px", background: "var(--panel)", border: "1px solid var(--line)", borderRadius: "4px" }}>
-            <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>2019 TOBACCO CANCER DEATHS</span>
-            <strong style={{ display: "block", fontSize: "21px", color: "#f43f5e", fontFamily: "monospace", margin: "4px 0" }}>
+            <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>2019 TOBACCO CANCER DEATHS</span>
+            <strong style={{ display: "block", fontSize: "21px", color: "var(--c-danger, #fb7185)", fontFamily: "monospace", margin: "4px 0" }}>
               2.49 Million
             </strong>
             <span className="mono" style={{ fontSize: "9.5px", color: "var(--muted)" }}>
@@ -123,7 +123,7 @@ export function CancerTobaccoRiskShowcase() {
           </div>
 
           <div style={{ padding: "12px 14px", background: "var(--panel)", border: "1px solid var(--line)", borderRadius: "4px" }}>
-            <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>NET 30-YEAR SURGE</span>
+            <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>NET 30-YEAR SURGE</span>
             <strong style={{ display: "block", fontSize: "21px", color: "var(--accent)", fontFamily: "monospace", margin: "4px 0" }}>
               +60.16% ▲
             </strong>
@@ -133,8 +133,8 @@ export function CancerTobaccoRiskShowcase() {
           </div>
 
           <div style={{ padding: "12px 14px", background: "var(--panel)", border: "1px solid var(--line)", borderRadius: "4px" }}>
-            <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>LUNG ATTRIBUTION FRACTION</span>
-            <strong style={{ display: "block", fontSize: "21px", color: "#38bdf8", fontFamily: "monospace", margin: "4px 0" }}>
+            <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>LUNG ATTRIBUTION FRACTION</span>
+            <strong style={{ display: "block", fontSize: "21px", color: "var(--c-info, #38bdf8)", fontFamily: "monospace", margin: "4px 0" }}>
               84.5%
             </strong>
             <span className="mono" style={{ fontSize: "9.5px", color: "var(--muted)" }}>
@@ -209,12 +209,12 @@ export function CancerTobaccoRiskShowcase() {
               <span className="mono" style={{ color: "var(--ink-heading)" }}>Total Cancer</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-              <span style={{ width: 10, height: 3, backgroundColor: "#f43f5e", borderRadius: 1 }} />
-              <span className="mono" style={{ color: "#f43f5e" }}>Tobacco-Attributed</span>
+              <span style={{ width: 10, height: 3, backgroundColor: "var(--c-danger, #fb7185)", borderRadius: 1 }} />
+              <span className="mono" style={{ color: "var(--c-danger, #fb7185)" }}>Tobacco-Attributed</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-              <span style={{ width: 10, height: 3, backgroundColor: "#38bdf8", borderRadius: 1 }} />
-              <span className="mono" style={{ color: "#38bdf8" }}>Lung & Bronchus</span>
+              <span style={{ width: 10, height: 3, backgroundColor: "var(--c-info, #38bdf8)", borderRadius: 1 }} />
+              <span className="mono" style={{ color: "var(--c-info, #38bdf8)" }}>Lung & Bronchus</span>
             </div>
           </div>
         </div>
@@ -250,7 +250,7 @@ export function CancerTobaccoRiskShowcase() {
                   return (
                     <g key={millions}>
                       <line x1={padLeft} y1={y} x2={padLeft + chartW} y2={y} stroke="var(--line)" strokeDasharray="3 3" />
-                      <text x={padLeft - 8} y={y + 3} fill="var(--dim)" fontSize="9" fontFamily="monospace" textAnchor="end">
+                      <text x={padLeft - 8} y={y + 3} fill="var(--muted)" fontSize="9" fontFamily="monospace" textAnchor="end">
                         {millions === 0 ? "0" : `${millions}M`}
                       </text>
                     </g>
@@ -266,7 +266,7 @@ export function CancerTobaccoRiskShowcase() {
                   return (
                     <g key={idxVal}>
                       <line x1={padLeft} y1={y} x2={padLeft + chartW} y2={y} stroke="var(--line)" strokeDasharray="3 3" />
-                      <text x={padLeft - 8} y={y + 3} fill="var(--dim)" fontSize="9" fontFamily="monospace" textAnchor="end">
+                      <text x={padLeft - 8} y={y + 3} fill="var(--muted)" fontSize="9" fontFamily="monospace" textAnchor="end">
                         {idxVal === 100 ? "100 (Base)" : `+${idxVal - 100}%`}
                       </text>
                     </g>
@@ -282,7 +282,7 @@ export function CancerTobaccoRiskShowcase() {
                   return (
                     <g key={pct}>
                       <line x1={padLeft} y1={y} x2={padLeft + chartW} y2={y} stroke="var(--line)" strokeDasharray="3 3" />
-                      <text x={padLeft - 8} y={y + 3} fill="var(--dim)" fontSize="9" fontFamily="monospace" textAnchor="end">
+                      <text x={padLeft - 8} y={y + 3} fill="var(--muted)" fontSize="9" fontFamily="monospace" textAnchor="end">
                         {pct}%
                       </text>
                     </g>
@@ -297,7 +297,7 @@ export function CancerTobaccoRiskShowcase() {
               return (
                 <g key={yr}>
                   <line x1={x} y1={padTop + chartH} x2={x} y2={padTop + chartH + 4} stroke="var(--line)" />
-                  <text x={x} y={padTop + chartH + 16} fill="var(--dim)" fontSize="9" fontFamily="monospace" textAnchor="middle">
+                  <text x={x} y={padTop + chartH + 16} fill="var(--muted)" fontSize="9" fontFamily="monospace" textAnchor="middle">
                     {yr}
                   </text>
                 </g>
@@ -309,16 +309,16 @@ export function CancerTobaccoRiskShowcase() {
               <>
                 <path d={areaTobaccoAbsolute} fill="url(#tobaccoGrad)" />
                 <path d={pathTotalAbsolute} fill="none" stroke="var(--ink-heading)" strokeWidth="2.5" strokeLinecap="round" />
-                <path d={pathTobaccoAbsolute} fill="none" stroke="#f43f5e" strokeWidth="2.5" strokeLinecap="round" />
-                <path d={pathLungAbsolute} fill="none" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" strokeLinecap="round" />
+                <path d={pathTobaccoAbsolute} fill="none" stroke="var(--c-danger, #fb7185)" strokeWidth="2.5" strokeLinecap="round" />
+                <path d={pathLungAbsolute} fill="none" stroke="var(--c-info, #38bdf8)" strokeWidth="2" strokeDasharray="4 3" strokeLinecap="round" />
               </>
             )}
 
             {activeMode === "indexed" && (
               <>
-                <path d={pathLungIndexed} fill="none" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
+                <path d={pathLungIndexed} fill="none" stroke="var(--c-info, #38bdf8)" strokeWidth="2.2" strokeLinecap="round" />
                 <path d={pathTotalIndexed} fill="none" stroke="var(--ink-heading)" strokeWidth="2.5" strokeLinecap="round" />
-                <path d={pathTobaccoIndexed} fill="none" stroke="#f43f5e" strokeWidth="2.5" strokeLinecap="round" />
+                <path d={pathTobaccoIndexed} fill="none" stroke="var(--c-danger, #fb7185)" strokeWidth="2.5" strokeLinecap="round" />
               </>
             )}
 
@@ -337,7 +337,7 @@ export function CancerTobaccoRiskShowcase() {
                       y={y}
                       width={barW}
                       height={barH}
-                      fill={activeData?.year === d.year ? "#f43f5e" : "rgba(244, 63, 94, 0.45)"}
+                      fill={activeData?.year === d.year ? "var(--c-danger, #fb7185)" : "rgba(244, 63, 94, 0.45)"}
                       rx={2}
                     />
                   );
@@ -361,16 +361,16 @@ export function CancerTobaccoRiskShowcase() {
                 {activeMode === "absolute" && (
                   <>
                     <circle cx={getX(activeData.year)} cy={getYAbsolute(activeData.total_cancer_deaths)} r="5" fill="var(--ink-heading)" stroke="var(--panel)" strokeWidth="2" />
-                    <circle cx={getX(activeData.year)} cy={getYAbsolute(activeData.tobacco_cancer_deaths)} r="5" fill="#f43f5e" stroke="var(--panel)" strokeWidth="2" />
-                    <circle cx={getX(activeData.year)} cy={getYAbsolute(activeData.lung_cancer_deaths)} r="4" fill="#38bdf8" stroke="var(--panel)" strokeWidth="2" />
+                    <circle cx={getX(activeData.year)} cy={getYAbsolute(activeData.tobacco_cancer_deaths)} r="5" fill="var(--c-danger, #fb7185)" stroke="var(--panel)" strokeWidth="2" />
+                    <circle cx={getX(activeData.year)} cy={getYAbsolute(activeData.lung_cancer_deaths)} r="4" fill="var(--c-info, #38bdf8)" stroke="var(--panel)" strokeWidth="2" />
                   </>
                 )}
 
                 {activeMode === "indexed" && (
                   <>
-                    <circle cx={getX(activeData.year)} cy={getYIndexed(activeData.lung_indexed_1990)} r="4" fill="#38bdf8" stroke="var(--panel)" strokeWidth="2" />
+                    <circle cx={getX(activeData.year)} cy={getYIndexed(activeData.lung_indexed_1990)} r="4" fill="var(--c-info, #38bdf8)" stroke="var(--panel)" strokeWidth="2" />
                     <circle cx={getX(activeData.year)} cy={getYIndexed(activeData.total_indexed_1990)} r="5" fill="var(--ink-heading)" stroke="var(--panel)" strokeWidth="2" />
-                    <circle cx={getX(activeData.year)} cy={getYIndexed(activeData.tobacco_indexed_1990)} r="5" fill="#f43f5e" stroke="var(--panel)" strokeWidth="2" />
+                    <circle cx={getX(activeData.year)} cy={getYIndexed(activeData.tobacco_indexed_1990)} r="5" fill="var(--c-danger, #fb7185)" stroke="var(--panel)" strokeWidth="2" />
                   </>
                 )}
               </g>
@@ -415,17 +415,17 @@ export function CancerTobaccoRiskShowcase() {
 
                 <div>
                   <span className="mono" style={{ color: "var(--dim)", fontSize: "9.5px" }}>TOBACCO ATTRIBUTED: </span>
-                  <strong className="mono" style={{ color: "#f43f5e" }}>
+                  <strong className="mono" style={{ color: "var(--c-danger, #fb7185)" }}>
                     {activeData.tobacco_cancer_deaths.toLocaleString()}
                   </strong>
-                  <span className="mono" style={{ fontSize: "9px", color: "#f59e0b", marginLeft: "4px" }}>
+                  <span className="mono" style={{ fontSize: "9px", color: "var(--c-warning, #fbbf24)", marginLeft: "4px" }}>
                     ({activeData.tobacco_share_pct}% share)
                   </span>
                 </div>
 
                 <div>
                   <span className="mono" style={{ color: "var(--dim)", fontSize: "9.5px" }}>LUNG CANCER: </span>
-                  <strong className="mono" style={{ color: "#38bdf8" }}>
+                  <strong className="mono" style={{ color: "var(--c-info, #38bdf8)" }}>
                     {activeData.lung_cancer_deaths.toLocaleString()}
                   </strong>
                 </div>

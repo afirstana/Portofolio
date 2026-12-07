@@ -109,7 +109,7 @@ By executing simulated annealing over the Coulomb-Hooke formulation, the 3D grap
 | Syndicate Ring & Entity Anchor | Ring Typology | Target Accounts | Estimated Exposure | Distinct Topological Geometry | Governing Crime Mechanism & Forensic Signature |
 |---|---|---|---|---|---|
 | **Ring Alpha: Mule Funnel** `ACC-1042` | Multi-Source Fan-In Money Laundering | 5 Victims + 1 Accumulator | \$14,820 | **Dense Crimson Inflow Star** centered on core mule | Simultaneous balance drains (>70% balance) funneled into accumulator account ACC-1042 within 3.5 minutes. |
-| **Ring Beta: Device Farm** `DEV-HIJACK-99` | Distributed Account Takeover (ATO) | 5 Accounts + 1 Device | \$9,450 | **Purple Hexagonal Hub** with radiating crimson links | Automated bot farm (DEV-HIJACK-99) executing brute-force credential stuffing (>=3 failed logins) during odd hours (01:00–03:00 UTC). |
+| **Ring Beta: Device Farm** `DEV-HIJACK-99` | Distributed Account Takeover (ATO) | 5 Accounts + 1 Device | \$9,450 | **Purple Hexagonal Hub** with radiating crimson links | Automated bot farm (DEV-HIJACK-99) executing brute-force credential stuffing (≥ 3 failed logins) during odd hours (01:00–03:00 UTC). |
 | **Ring Gamma: ATM Funnel** `ATM-CGK-01 / ATM-SUB-04` | Geographically Distributed Cash-Out | 4 Accounts + 2 ATMs | \$18,200 | **Dual Emerald Outflow Cones** in separate spatial sectors | Coordinated magnetic stripe cloning cash-outs executed concurrently across Jakarta and Surabaya within an impossible 24-minute window. |
 
 ### Forensic Takeaways for Investigators

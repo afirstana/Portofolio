@@ -231,7 +231,7 @@ export function GeographicIntelligenceDashboard() {
                 <stop offset="100%" stopColor="#ef4444" stopOpacity="0" />
               </radialGradient>
               <pattern id="standalone-geo-grid" width="50" height="50" patternUnits="userSpaceOnUse">
-                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255, 255, 255, 0.03)" strokeWidth="0.5" />
+                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(148, 163, 184, 0.14)" strokeWidth="0.5" />
               </pattern>
             </defs>
 
@@ -239,17 +239,18 @@ export function GeographicIntelligenceDashboard() {
             <rect width="100%" height="100%" fill="url(#standalone-geo-grid)" />
 
             {/* Equator & Reference Lines */}
-            <g className="geo-gridlines" opacity="0.4">
+            <g className="geo-gridlines">
               <line
                 x1="20"
                 y1={projectCoords(0, 95).y}
                 x2={SVG_WIDTH - 20}
                 y2={projectCoords(0, 141).y}
                 stroke="var(--accent)"
+                strokeOpacity="0.45"
                 strokeDasharray="4 4"
                 strokeWidth="0.8"
               />
-              <text x="25" y={projectCoords(0, 95).y - 4} fill="var(--dim)" fontSize="7">
+              <text x="25" y={projectCoords(0, 95).y - 4} fill="#64748b" fontSize="7" fontWeight="600">
                 0° EQUATOR
               </text>
 
@@ -257,8 +258,8 @@ export function GeographicIntelligenceDashboard() {
                 const px = projectCoords(0, lng).x;
                 return (
                   <g key={lng}>
-                    <line x1={px} y1="15" x2={px} y2={SVG_HEIGHT - 15} stroke="rgba(255,255,255,0.05)" strokeDasharray="2 4" />
-                    <text x={px + 2} y={SVG_HEIGHT - 8} fill="var(--dim)" fontSize="6.5">
+                    <line x1={px} y1="15" x2={px} y2={SVG_HEIGHT - 15} stroke="rgba(148,163,184,0.18)" strokeDasharray="2 4" />
+                    <text x={px + 2} y={SVG_HEIGHT - 8} fill="#64748b" fontSize="6.5" fontWeight="600">
                       {lng}°E
                     </text>
                   </g>
@@ -364,29 +365,37 @@ export function GeographicIntelligenceDashboard() {
                     />
 
                     {/* City Label Badge */}
-                    {(isTopHotspot || isSelected || isHovered || filteredCities.length <= 15) && (
-                      <g className="city-svg-label">
-                        <rect
-                          x={baseRadius + 4}
-                          y="-9"
-                          width={c.city.length * 6.5 + 24}
-                          height="18"
-                          rx="3"
-                          fill="rgba(15, 23, 42, 0.92)"
-                          stroke={isSelected ? "var(--accent)" : "rgba(255,255,255,0.18)"}
-                          strokeWidth="0.8"
-                        />
-                        <text
-                          x={baseRadius + 8}
-                          y="3.5"
-                          fill={isSelected ? "var(--accent)" : "#ffffff"}
-                          fontSize="8"
-                          fontWeight="800"
-                        >
-                          {c.city} ({c.flaggedTransactions})
-                        </text>
-                      </g>
-                    )}
+                    {(isTopHotspot || isSelected || isHovered || filteredCities.length <= 15) && (() => {
+                      const labelText = `${c.city} (${c.flaggedTransactions})`;
+                      const pillWidth = Math.max(68, labelText.length * 5.6 + 14);
+                      const flipLeft = pt.x + baseRadius + 4 + pillWidth > SVG_WIDTH - 8;
+                      const rectX = flipLeft ? -(baseRadius + 4 + pillWidth) : baseRadius + 4;
+
+                      return (
+                        <g className="city-svg-label">
+                          <rect
+                            x={rectX}
+                            y="-9"
+                            width={pillWidth}
+                            height="18"
+                            rx="3"
+                            fill="rgba(15, 23, 42, 0.92)"
+                            stroke={isSelected ? "#38bdf8" : "rgba(255,255,255,0.22)"}
+                            strokeWidth="0.8"
+                          />
+                          <text
+                            x={rectX + 6}
+                            y="3.5"
+                            fill={isSelected ? "#38bdf8" : "#ffffff"}
+                            fontSize="8"
+                            fontWeight="800"
+                            style={{ letterSpacing: "0.03em" }}
+                          >
+                            {labelText}
+                          </text>
+                        </g>
+                      );
+                    })()}
                   </g>
                 );
               })}
@@ -398,7 +407,10 @@ export function GeographicIntelligenceDashboard() {
             <div
               className="geo-mouse-floating-hud mono"
               style={{
-                left: Math.min(mousePos.x + 15, SVG_WIDTH - 240),
+                left: Math.min(
+                  mousePos.x + 15,
+                  Math.max(10, (mapContainerRef.current?.clientWidth || SVG_WIDTH) - 240)
+                ),
                 top: Math.max(mousePos.y - 110, 10)
               }}
             >

@@ -56,7 +56,31 @@ function ScatterPlot({ rows, label, xLabel, yLabel, getX, getY, xLog = false }: 
   const convertedX = points.map((point) => xLog ? Math.log10(point.x + 1) : point.x); const valuesY = points.map((point) => point.y);
   const minX = Math.min(...convertedX, 0); const maxX = Math.max(...convertedX, 1); const minY = Math.min(...valuesY, 0); const maxY = Math.max(...valuesY, 1);
   const scaled = (value: number, min: number, max: number, start: number, size: number) => start + ((value - min) / Math.max(max - min, 1)) * size;
-  return <><svg className="amazon-scatter" viewBox="0 0 440 235" role="img" aria-label={label}><path d="M42 190H416M42 126H416M42 62H416M42 30V190" />{points.map((point, index) => { const x = scaled(xLog ? Math.log10(point.x + 1) : point.x, minX, maxX, 42, 374); const y = 190 - scaled(point.y, minY, maxY, 0, 160); return <circle key={`${point.row.id}-${index}`} cx={x} cy={y} r="2.7"><title>{`${point.row.name} — ${xLabel}: ${number(point.x)}; ${yLabel}: ${number(point.y)}`}</title></circle>; })}</svg><div className="chart-axis"><span>{xLabel}</span><span>{yLabel}</span><span>{`${points.length} points shown`}</span></div></>;
+  const formatXTick = (val: number) => {
+    const raw = xLog ? Math.max(0, Math.round(10 ** val - 1)) : val;
+    return xLog ? compact.format(raw) : `${Math.round(raw)}%`;
+  };
+  const midX = (minX + maxX) / 2;
+  const midY = (minY + maxY) / 2;
+  return (
+    <>
+      <svg className="amazon-scatter" viewBox="0 0 440 235" role="img" aria-label={label}>
+        <path d="M42 190H416M42 126H416M42 62H416M42 30V190" style={{ stroke: "var(--line-strong)" }} />
+        <text x={36} y={34} textAnchor="end" fill="var(--muted)" fontSize={9} fontFamily="var(--font-mono)">{decimals.format(maxY)}</text>
+        <text x={36} y={113} textAnchor="end" fill="var(--muted)" fontSize={9} fontFamily="var(--font-mono)">{decimals.format(midY)}</text>
+        <text x={36} y={193} textAnchor="end" fill="var(--muted)" fontSize={9} fontFamily="var(--font-mono)">{decimals.format(minY)}</text>
+        <text x={42} y={208} textAnchor="start" fill="var(--muted)" fontSize={9} fontFamily="var(--font-mono)">{formatXTick(minX)}</text>
+        <text x={229} y={208} textAnchor="middle" fill="var(--muted)" fontSize={9} fontFamily="var(--font-mono)">{formatXTick(midX)}</text>
+        <text x={416} y={208} textAnchor="end" fill="var(--muted)" fontSize={9} fontFamily="var(--font-mono)">{formatXTick(maxX)}</text>
+        {points.map((point, index) => {
+          const x = scaled(xLog ? Math.log10(point.x + 1) : point.x, minX, maxX, 42, 374);
+          const y = 190 - scaled(point.y, minY, maxY, 0, 160);
+          return <circle key={`${point.row.id}-${index}`} cx={x} cy={y} r="2.7"><title>{`${point.row.name} — ${xLabel}: ${number(point.x)}; ${yLabel}: ${number(point.y)}`}</title></circle>;
+        })}
+      </svg>
+      <div className="chart-axis"><span>{xLabel}</span><span>{yLabel}</span><span>{`${points.length} points shown`}</span></div>
+    </>
+  );
 }
 
 function TermList({ title, terms, tone }: { title: string; terms: Term[]; tone: "positive" | "negative" }) {
@@ -205,12 +229,12 @@ export function AmazonDashboard() {
 
       {/* Quick Filter Presets */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", margin: "18px 0 8px", alignItems: "center" }}>
-        <span className="mono" style={{ fontSize: "9px", color: "var(--dim)", marginRight: "4px" }}>Quick Presets:</span>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: ratingRange === "high" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: ratingRange === "high" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setRatingRange(ratingRange === "high" ? "all" : "high")}>Top Rated (≥4.2★)</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: discountRange === "fiftyPlus" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: discountRange === "fiftyPlus" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setDiscountRange(discountRange === "fiftyPlus" ? "all" : "fiftyPlus")}>Deep Discounts (≥50%)</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: priceRange === "under500" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: priceRange === "under500" ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => setPriceRange(priceRange === "under500" ? "all" : "under500")}>Budget (≤₹500)</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: category.includes("Computers") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Computers") ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => { const comp = categories.find(c => c.includes("Computers")) || "All categories"; setCategory(category === comp ? "All categories" : comp); }}>Computers</button>
-        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: "1px solid var(--line)", background: category.includes("Electronics") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Electronics") ? "var(--accent)" : "var(--muted)", cursor: "pointer", borderRadius: "3px" }} onClick={() => { const elec = categories.find(c => c.includes("Electronics")) || "All categories"; setCategory(category === elec ? "All categories" : elec); }}>Electronics</button>
+        <span className="mono" style={{ fontSize: "9px", color: "var(--muted)", marginRight: "4px" }}>Quick Presets:</span>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: `1px solid ${ratingRange === "high" ? "var(--accent)" : "var(--line)"}`, background: ratingRange === "high" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: ratingRange === "high" ? "var(--accent)" : "var(--ink)", fontWeight: ratingRange === "high" ? 600 : 400, cursor: "pointer", borderRadius: "3px" }} onClick={() => setRatingRange(ratingRange === "high" ? "all" : "high")}>Top Rated (≥4.2★)</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: `1px solid ${discountRange === "fiftyPlus" ? "var(--accent)" : "var(--line)"}`, background: discountRange === "fiftyPlus" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: discountRange === "fiftyPlus" ? "var(--accent)" : "var(--ink)", fontWeight: discountRange === "fiftyPlus" ? 600 : 400, cursor: "pointer", borderRadius: "3px" }} onClick={() => setDiscountRange(discountRange === "fiftyPlus" ? "all" : "fiftyPlus")}>Deep Discounts (≥50%)</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: `1px solid ${priceRange === "under500" ? "var(--accent)" : "var(--line)"}`, background: priceRange === "under500" ? "var(--accent-subtle)" : "var(--surface-secondary)", color: priceRange === "under500" ? "var(--accent)" : "var(--ink)", fontWeight: priceRange === "under500" ? 600 : 400, cursor: "pointer", borderRadius: "3px" }} onClick={() => setPriceRange(priceRange === "under500" ? "all" : "under500")}>Budget (≤₹500)</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: `1px solid ${category.includes("Computers") ? "var(--accent)" : "var(--line)"}`, background: category.includes("Computers") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Computers") ? "var(--accent)" : "var(--ink)", fontWeight: category.includes("Computers") ? 600 : 400, cursor: "pointer", borderRadius: "3px" }} onClick={() => { const comp = categories.find(c => c.includes("Computers")) || "All categories"; setCategory(category === comp ? "All categories" : comp); }}>Computers</button>
+        <button type="button" className="mono" style={{ fontSize: "10px", padding: "4px 10px", border: `1px solid ${category.includes("Electronics") ? "var(--accent)" : "var(--line)"}`, background: category.includes("Electronics") ? "var(--accent-subtle)" : "var(--surface-secondary)", color: category.includes("Electronics") ? "var(--accent)" : "var(--ink)", fontWeight: category.includes("Electronics") ? 600 : 400, cursor: "pointer", borderRadius: "3px" }} onClick={() => { const elec = categories.find(c => c.includes("Electronics")) || "All categories"; setCategory(category === elec ? "All categories" : elec); }}>Electronics</button>
       </div>
 
       <div className="amazon-filter-rack">
@@ -318,7 +342,7 @@ export function AmazonDashboard() {
       </section>
 
       <section className="amazon-section-grid" aria-labelledby="amazon-category-title">
-        <div className="chart-panel">
+        <div className="chart-panel" style={{ height: "auto", minHeight: "380px", maxHeight: "none" }}>
           <div className="chart-heading">
             <p id="amazon-category-title" className="mono">Most frequent category paths</p>
             <span>Top 10 / active view</span>
@@ -475,7 +499,7 @@ export function AmazonDashboard() {
           </div>
         </div>
         <div className="amazon-model-lower">
-          <div className="chart-panel">
+          <div className="chart-panel" style={{ height: "auto", minHeight: "380px", maxHeight: "none" }}>
             <div className="chart-heading">
               <p className="mono">Best model confusion matrix</p>
               <span>Actual / predicted</span>
@@ -492,7 +516,7 @@ export function AmazonDashboard() {
               <strong>{evaluation.confusionMatrix.trueNegative}<small>TN</small></strong>
             </div>
           </div>
-          <div className="chart-panel">
+          <div className="chart-panel" style={{ height: "auto", minHeight: "380px", maxHeight: "none" }}>
             <div className="chart-heading">
               <p className="mono">Coefficient evidence</p>
               <span>{evaluation.explainability.model}</span>
@@ -515,7 +539,7 @@ export function AmazonDashboard() {
 
         {/* 1-Click Sample Reviews */}
         <div style={{ margin: "20px 0 12px", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>Try Sample Reviews:</span>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>Try Sample Reviews:</span>
           {sampleReviews.map((sample) => (
             <button
               key={sample.label}
@@ -582,7 +606,7 @@ export function AmazonDashboard() {
                   {prediction.matches.map((match) => (
                     <span key={match.term}>
                       {match.term}
-                      <i style={{ color: match.contribution >= 0 ? "var(--accent)" : "#ef4444" }}>
+                      <i style={{ color: match.contribution >= 0 ? "var(--accent)" : "#dc2626", fontWeight: 600 }}>
                         {match.contribution >= 0 ? "+" : ""}{match.contribution.toFixed(3)}
                       </i>
                     </span>

@@ -75,13 +75,13 @@ evidence:
 
 Across 103,886 payment transaction records totaling **R\$ 16,008,872.12 GMV**, transaction volumes and values divide across four distinct payment rails:
 
-| Payment Method Rail | Transaction Count | Volume Share (%) | Total Value (R$) | GMV Share (%) | Average Ticket (R$) | Avg Installment Tenor |
+| Payment Method Rail | Transaction Count | Volume Share (%) | Total Value (R\$) | GMV Share (%) | Average Ticket (R\$) | Avg Installment Tenor |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Credit Card** | 76,795 | **73.9%** | **R$ 12,542,084.20** | **78.4%** | **R$ 163.32** | **3.51x** |
-| **Boleto Bancário** | 19,784 | **19.0%** | **R$ 2,869,361.30** | **17.9%** | **R$ 145.03** | **1.00x** |
-| **Voucher** | 5,775 | **5.6%** | **R$ 379,436.90** | **2.4%** | **R$ 65.70** | **1.00x** |
-| **Debit Card** | 1,529 | **1.5%** | **R$ 217,989.80** | **1.4%** | **R$ 142.57** | **1.00x** |
-| **Total Baseline** | **103,886** | **100.0%** | **R$ 16,008,872.20** | **100.0%** | **R$ 154.10** | **—** |
+| **Credit Card** | 76,795 | **73.9%** | **R\$ 12,542,084.20** | **78.4%** | **R\$ 163.32** | **3.51x** |
+| **Boleto Bancário** | 19,784 | **19.0%** | **R\$ 2,869,361.30** | **17.9%** | **R\$ 145.03** | **1.00x** |
+| **Voucher** | 5,775 | **5.6%** | **R\$ 379,436.90** | **2.4%** | **R\$ 65.70** | **1.00x** |
+| **Debit Card** | 1,529 | **1.5%** | **R\$ 217,989.80** | **1.4%** | **R\$ 142.57** | **1.00x** |
+| **Total Baseline** | **103,886** | **100.0%** | **R\$ 16,008,872.20** | **100.0%** | **R\$ 154.10** | **—** |
 
 ### Channel Ecosystem Insights:
 - **Credit Card Dominance (78.4% GMV)**: The only payment rail supporting multi-month installment plans, making it the primary conversion vehicle for high-ticket catalog items.
@@ -103,7 +103,7 @@ flowchart TD
 In Brazilian e-commerce, customers frequently combine promotional vouchers with secondary credit cards. The data pipeline executes three normalization rules:
 
 1. **Multi-Payment Sequential Aggregation (`payment_sequential > 1`)**:
-   $$\text{Order Total Value} = \sum_{i=1}^k \text{payment\_value}_i, \quad \text{Order Max Installments} = \max(\text{payment\_installments}_1, \dots, \text{payment\_installments}_k)$$
+   $$\text{Order Total Value} = \sum_{i=1}^{k} \text{payment\_value}_i, \quad \text{Order Max Installments} = \max(\text{payment\_installments}_1, \dots, \text{payment\_installments}_k)$$
 2. **Dominant Payment Type Assignment**:
    $$\text{Dominant Method} = \arg\max(\text{payment\_value}_{\text{type}})$$
 3. **Category Attribution**:
@@ -115,7 +115,7 @@ In Brazilian e-commerce, customers frequently combine promotional vouchers with 
 
 Across the cohort of **74,975 credit card dominant orders**, we model the relationship between installment depth ($X$) and total order value ($Y$). The empirical data reveals a statistically significant correlation of **$r = 0.37$**:
 
-| Installment Length Tier | Dominant Order Count | Volume Share (%) | Mean AOV (R$) | Median AOV (R$) | Multiplier vs 1x | Growth Surge Interpretation |
+| Installment Length Tier | Dominant Order Count | Volume Share (%) | Mean AOV (R\$) | Median AOV (R\$) | Multiplier vs 1x | Growth Surge Interpretation |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **1x (Full Payment)** | 24,004 | 32.0% | `R$ 100.91` | `R$ 71.62` | `1.00x` | Baseline reference basket |
 | **2–3x Installments** | 22,649 | 30.2% | `R$ 135.58` | `R$ 111.38` | `1.34x` | **+34.4%** Basket expansion |
@@ -153,16 +153,16 @@ Analyzing the installment depth curve reveals an abrupt spike at **10x installme
 
 High-consideration durable goods exhibit strong dependence on multi-month installment financing:
 
-| Category Name | Credit Orders | Avg Installments | Avg Order Value (R$) | Category Classification |
+| Category Name | Credit Orders | Avg Installments | Avg Order Value (R\$) | Category Classification |
 | :--- | :---: | :---: | :---: | :--- |
-| **Computers** | 149 | **7.41x** | **R$ 1,288.65** | High-ticket tech & hardware |
-| **Home Appliances (Major)** | 179 | **5.55x** | **R$ 609.51** | Major household appliances |
-| **Home Comfort** | 293 | **5.18x** | R$ 183.53 | Home improvement durables |
-| **Office Furniture** | 873 | **4.78x** | R$ 276.90 | Commercial & workspace equipment |
-| **Musical Instruments** | 455 | **4.49x** | R$ 363.37 | Specialty durable assets |
-| **Watches & Gifts** | **4,485** | **4.46x** | **R$ 243.97** | **High-volume revenue anchor** |
-| **Bed, Bath & Table** | **7,265** | **4.31x** | R$ 137.18 | High-volume home textile |
-| **Drinks (Consumables)** | 230 | **1.95x** | R$ 91.15 | Fast-moving consumable |
+| **Computers** | 149 | **7.41x** | **R\$ 1,288.65** | High-ticket tech & hardware |
+| **Home Appliances (Major)** | 179 | **5.55x** | **R\$ 609.51** | Major household appliances |
+| **Home Comfort** | 293 | **5.18x** | R\$ 183.53 | Home improvement durables |
+| **Office Furniture** | 873 | **4.78x** | R\$ 276.90 | Commercial & workspace equipment |
+| **Musical Instruments** | 455 | **4.49x** | R\$ 363.37 | Specialty durable assets |
+| **Watches & Gifts** | **4,485** | **4.46x** | **R\$ 243.97** | **High-volume revenue anchor** |
+| **Bed, Bath & Table** | **7,265** | **4.31x** | R\$ 137.18 | High-volume home textile |
+| **Drinks (Consumables)** | 230 | **1.95x** | R\$ 91.15 | Fast-moving consumable |
 
 ---
 
@@ -173,7 +173,7 @@ The **Watches & Gifts** category uniquely combines massive transaction velocity 
 | Performance Dimension | Watches & Gifts Benchmark | Marketplace Overall Mean | Variance vs Baseline |
 | :--- | :---: | :---: | :---: |
 | **Credit Card Share** | **80.1%** | 73.9% | **+6.2%** |
-| **Average Order Value (AOV)** | **R$ 243.97** | R$ 161.04 | **+51.5%** |
+| **Average Order Value (AOV)** | **R\$ 243.97** | R\$ 161.04 | **+51.5%** |
 | **Average Installment Tenor** | **4.46x** | 3.51x | **+27.1%** |
 | **Boleto Cash Share** | **16.4%** | 19.0% | **-2.6%** |
 

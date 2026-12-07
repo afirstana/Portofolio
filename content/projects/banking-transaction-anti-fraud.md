@@ -115,8 +115,8 @@ The SQL transformation layer evaluates 8 orthogonal behavioral risk rules:
 | **Flag 02** | `FAILED_LOGIN_SPIKE` | $\text{Login Retries} \ge 3$ within 10 minutes | +1.25 |
 | **Flag 03** | `ODD_HOUR_ACTIVITY` | $\text{Transaction Hour} \in [02:00, 05:00]$ | +1.00 |
 | **Flag 04** | `RAPID_SUCCESSION` | $\Delta t < 5.0\text{ minutes}$ since prior transaction | +1.25 |
-| **Flag 05** | `FOREIGN_CROSS_BORDER` | $\text{Transaction Country} \ne \text{Home Jurisdiction}$ | +1.50 |
-| **Flag 06** | `NEW_UNRECOGNIZED_DEVICE`| $\text{Device ID} \notin \text{Historical Registered Devices}$ | +1.00 |
+| **Flag 05** | `FOREIGN_CROSS_BORDER` | $\text{Transaction Country} \neq \text{Home Jurisdiction}$ | +1.50 |
+| **Flag 06** | `NEW_UNRECOGNIZED_DEVICE` | $\text{Device ID} \notin \text{Historical Registered Devices}$ | +1.00 |
 | **Flag 07** | `BALANCE_DRAIN_SURGE` | $\frac{\text{Amount}}{\text{Pre-Txn Balance}} > 0.70$ | +1.75 |
 | **Flag 08** | `HIGH_RISK_MERCHANT` | $\text{Merchant Category Code (MCC)} \in \text{High Risk List}$ | +1.25 |
 

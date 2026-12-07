@@ -74,7 +74,7 @@ evidence:
 
 ---
 
-## 01. Latent Feature Space Formulation: Euclidean Geometry in $\mathbb{R}^3$ {#formulation}
+## 01. Latent Feature Space Formulation: Euclidean Geometry in ℝ³ {#formulation}
 
 To understand transaction distributions beyond isolated database columns, each transaction $i$ is represented as a feature vector $\mathbf{x}_i \in \mathbb{R}^3$ mapped into normalized 3D Euclidean coordinates:
 
@@ -116,7 +116,7 @@ $$\text{Decision}(\mathbf{x}_i) = \begin{cases} \text{BLOCKED ANOMALY } (\text{C
 
 ## 03. Confusion Matrix Optimization: Precision, Recall & Blocked Capital {#optimization}
 
-Moving the threshold slider $\tau$ dynamically alters the classification of all 2,512 transactions in real time, calculating real-time performance against ground-truth anomaly criteria ($\text{isFlagged}_i \iff \text{RiskScore}_i \ge 2$):
+Moving the threshold slider $\tau$ dynamically updates the classification of all 2,512 transactions, computing confusion matrix metrics against ground-truth anomaly criteria ($\text{isFlagged}_i \iff \text{RiskScore}_i \ge 2$):
 
 | Confusion Metric | Mathematical Formulation | Operational Significance in Banking |
 |---|---|---|

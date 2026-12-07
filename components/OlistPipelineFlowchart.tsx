@@ -21,7 +21,7 @@ export function OlistPipelineFlowchart() {
       step: "02",
       title: "Order-Level Analytical Entity",
       tag: "CORE ANALYTICAL GRAIN",
-      color: "#38bdf8",
+      color: "#0284c7",
       inputs: ["orders + payments merged (99,440 delivered orders)"],
       operations: [
         "Filter on order_status = 'delivered' (R$ 16.01M total marketplace GMV)",
@@ -34,7 +34,7 @@ export function OlistPipelineFlowchart() {
       step: "03",
       title: "First-Item Category & Econometric Attribution",
       tag: "TAXONOMY & SENSITIVITY MAPPING",
-      color: "#10b981",
+      color: "#059669",
       inputs: ["order_items (min order_item_id) + product_category_name_translation"],
       operations: [
         "Attribute primary basket category via min(order_item_id)",
@@ -86,7 +86,7 @@ export function OlistPipelineFlowchart() {
                 borderRadius: 4,
                 padding: "16px 20px",
                 transition: "all 0.15s ease",
-                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.12)",
               }}
             >
               {/* Card Top: Stage Badge & Title */}
@@ -98,7 +98,8 @@ export function OlistPipelineFlowchart() {
                       fontSize: 11,
                       fontWeight: 800,
                       color: "#ffffff",
-                      backgroundColor: item.color,
+                      backgroundColor: "#0f172a",
+                      border: `1px solid ${item.color}`,
                       padding: "2px 7px",
                       borderRadius: 3,
                     }}
@@ -107,7 +108,7 @@ export function OlistPipelineFlowchart() {
                   </span>
                   <strong style={{ fontSize: 16, color: "var(--ink-heading)" }}>{item.title}</strong>
                 </div>
-                <span className="mono" style={{ fontSize: 9, color: item.color, border: `1px solid ${item.color}`, padding: "2px 6px", borderRadius: 2 }}>
+                <span className="mono" style={{ fontSize: 9, color: item.color, backgroundColor: "var(--panel)", border: `1px solid ${item.color}`, padding: "2px 6px", borderRadius: 2 }}>
                   {item.tag}
                 </span>
               </div>

@@ -19,7 +19,15 @@ export function CancerSiteMixShowcase() {
     const otherShare = Math.max(0, 100 - top6Share);
     const otherDeaths = meta.global_deaths_2019 - top6Deaths;
 
-    const colors = ["#38bdf8", "var(--accent)", "#f59e0b", "#10b981", "#a855f7", "#ec4899", "var(--dim)"];
+    const colors = [
+      "var(--c-info, #38bdf8)",
+      "var(--accent)",
+      "var(--c-warning, #fbbf24)",
+      "var(--c-success, #34d399)",
+      "var(--c-purple, #c084fc)",
+      "var(--c-pink, #f472b6)",
+      "var(--muted)",
+    ];
 
     return [
       ...top6.map((item, idx) => ({ ...item, color: colors[idx % colors.length] })),
@@ -107,7 +115,7 @@ export function CancerSiteMixShowcase() {
             Decomposing <strong>9.67 Million fatalities</strong> across 29 malignancy classifications. Interactive dynamic Donut Slice Analyzer and 29-Neoplasm Taxonomy Distribution Bar Graph with direct hover inspection.
           </p>
         </div>
-        <span className="mono" style={{ fontSize: "10px", color: "var(--dim)", background: "rgba(255,255,255,0.03)", padding: "4px 8px", borderRadius: "3px", border: "1px solid var(--line)" }}>
+        <span className="mono" style={{ fontSize: "10px", color: "var(--muted)", background: "var(--surface-secondary)", padding: "4px 8px", borderRadius: "3px", border: "1px solid var(--line)" }}>
           PANEL: 29 MALIGNANCY SITES
         </span>
       </div>
@@ -115,7 +123,7 @@ export function CancerSiteMixShowcase() {
       {/* 4 KPI Summary Cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "10px", marginBottom: "22px" }}>
         <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>TOP 3 COMBINED SHARE</span>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>TOP 3 COMBINED SHARE</span>
           <strong style={{ display: "block", fontSize: "20px", color: "var(--ink-heading)", fontFamily: "monospace", margin: "3px 0" }}>
             42.2%
           </strong>
@@ -124,39 +132,39 @@ export function CancerSiteMixShowcase() {
           </span>
         </div>
 
-        <div style={{ background: "rgba(56, 189, 248, 0.08)", border: "1px solid rgba(56, 189, 248, 0.3)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "#38bdf8" }}>#1 DOMINANT MALIGNANCY</span>
-          <strong style={{ display: "block", fontSize: "20px", color: "#38bdf8", fontFamily: "monospace", margin: "3px 0" }}>
+        <div style={{ background: "var(--c-info-bg, rgba(56, 189, 248, 0.14))", border: "1px solid var(--c-info-border, rgba(56, 189, 248, 0.34))", padding: "12px", borderRadius: "4px" }}>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--c-info, #38bdf8)" }}>#1 DOMINANT MALIGNANCY</span>
+          <strong style={{ display: "block", fontSize: "20px", color: "var(--c-info, #38bdf8)", fontFamily: "monospace", margin: "3px 0" }}>
             2.04M
           </strong>
-          <span className="mono" style={{ fontSize: "10px", color: "#38bdf8" }}>
+          <span className="mono" style={{ fontSize: "10px", color: "var(--c-info, #38bdf8)" }}>
             Lung & Bronchus (21.1% Global Share)
           </span>
         </div>
 
         <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "var(--dim)" }}>DIGESTIVE SYSTEM SITES</span>
-          <strong style={{ display: "block", fontSize: "20px", color: "#f59e0b", fontFamily: "monospace", margin: "3px 0" }}>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--muted)" }}>DIGESTIVE SYSTEM SITES</span>
+          <strong style={{ display: "block", fontSize: "20px", color: "var(--c-warning, #fbbf24)", fontFamily: "monospace", margin: "3px 0" }}>
             3.32M
           </strong>
-          <span className="mono" style={{ fontSize: "10px", color: "#f59e0b" }}>
+          <span className="mono" style={{ fontSize: "10px", color: "var(--c-warning, #fbbf24)" }}>
             34.3% Total (5 Major Organs)
           </span>
         </div>
 
-        <div style={{ background: "rgba(244, 63, 94, 0.08)", border: "1px solid rgba(244, 63, 94, 0.3)", padding: "12px", borderRadius: "4px" }}>
-          <span className="mono" style={{ fontSize: "9px", color: "#f43f5e" }}>FASTEST 30-YR SURGE</span>
-          <strong style={{ display: "block", fontSize: "20px", color: "#f43f5e", fontFamily: "monospace", margin: "3px 0" }}>
+        <div style={{ background: "var(--c-danger-bg, rgba(244, 63, 94, 0.14))", border: "1px solid var(--c-danger-border, rgba(244, 63, 94, 0.34))", padding: "12px", borderRadius: "4px" }}>
+          <span className="mono" style={{ fontSize: "9px", color: "var(--c-danger, #fb7185)" }}>FASTEST 30-YR SURGE</span>
+          <strong style={{ display: "block", fontSize: "20px", color: "var(--c-danger, #fb7185)", fontFamily: "monospace", margin: "3px 0" }}>
             +168.2%
           </strong>
-          <span className="mono" style={{ fontSize: "10px", color: "#f43f5e" }}>
+          <span className="mono" style={{ fontSize: "10px", color: "var(--c-danger, #fb7185)" }}>
             Pancreatic (198k ➔ 531k Deaths)
           </span>
         </div>
       </div>
 
       {/* Top Graphic Section: Donut + Synchronized Proportional Bar Graph */}
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(250px, 320px) 1fr", gap: "24px", alignItems: "center", marginBottom: "24px", background: "var(--surface-secondary)", padding: "16px", borderRadius: "4px", border: "1px solid var(--line)" }}>
+      <div className="cancer-sitemix-grid" style={{ marginBottom: "24px", background: "var(--surface-secondary)", padding: "16px", borderRadius: "4px", border: "1px solid var(--line)" }}>
         {/* Donut Graphic with Dynamic Center Display */}
         <div style={{ display: "flex", justifyContent: "center", position: "relative" }}>
           <svg viewBox="0 0 200 200" style={{ width: "230px", height: "230px", overflow: "visible" }}>
@@ -167,7 +175,7 @@ export function CancerSiteMixShowcase() {
                   key={`${slice.type}-${idx}`}
                   d={slice.pathData}
                   fill={slice.color}
-                  stroke={isHovered ? "#fff" : "var(--surface-secondary)"}
+                  stroke={isHovered ? "var(--ink-heading)" : "var(--surface-secondary)"}
                   strokeWidth={isHovered ? "2.5" : "1.5"}
                   style={{
                     cursor: "pointer",
@@ -265,7 +273,7 @@ export function CancerSiteMixShowcase() {
                   fontFamily: "monospace",
                   padding: "5px 9px",
                   borderRadius: "3px",
-                  backgroundColor: isHovered ? "rgba(255, 255, 255, 0.05)" : "transparent",
+                  backgroundColor: isHovered ? "var(--surface-hover)" : "transparent",
                   border: isHovered ? `1px solid ${d.color}` : "1px solid transparent",
                   cursor: "pointer",
                   transition: "all 0.15s ease",
@@ -282,7 +290,7 @@ export function CancerSiteMixShowcase() {
                 >
                   {d.type}
                 </span>
-                <div style={{ height: "9px", background: "rgba(255, 255, 255, 0.05)", borderRadius: "2px", overflow: "hidden" }}>
+                <div style={{ height: "9px", background: "var(--line)", borderRadius: "2px", overflow: "hidden" }}>
                   <div
                     style={{
                       height: "100%",
@@ -432,7 +440,7 @@ export function CancerSiteMixShowcase() {
                     style={{
                       height: "100%",
                       width: `${barPct}%`,
-                      background: rankNum === 1 ? "#38bdf8" : rankNum <= 5 ? "var(--accent)" : "var(--line-strong)",
+                      background: rankNum === 1 ? "var(--c-info, #38bdf8)" : rankNum <= 5 ? "var(--accent)" : "var(--dim)",
                       borderRadius: "2px",
                       boxShadow: isHovered ? "0 0 10px var(--accent)" : "none",
                       transition: "width 0.3s ease",

@@ -31,6 +31,52 @@ export function CancerDashboardSuite() {
 
   return (
     <div className="cancer-suite-shell" aria-label="Cancer Surveillance Interactive Suite">
+      <style>{`
+        .cancer-suite-shell {
+          --c-success: #34d399;
+          --c-success-bg: rgba(16, 185, 129, 0.14);
+          --c-success-border: rgba(16, 185, 129, 0.34);
+          --c-danger: #fb7185;
+          --c-danger-bg: rgba(244, 63, 94, 0.14);
+          --c-danger-border: rgba(244, 63, 94, 0.34);
+          --c-info: #38bdf8;
+          --c-info-bg: rgba(56, 189, 248, 0.14);
+          --c-info-border: rgba(56, 189, 248, 0.34);
+          --c-warning: #fbbf24;
+          --c-warning-bg: rgba(245, 158, 11, 0.14);
+          --c-warning-border: rgba(245, 158, 11, 0.34);
+          --c-purple: #c084fc;
+          --c-pink: #f472b6;
+        }
+        html[data-theme="light"] .cancer-suite-shell,
+        [data-theme="light"] .cancer-suite-shell {
+          --c-success: #047857;
+          --c-success-bg: rgba(4, 120, 87, 0.10);
+          --c-success-border: rgba(4, 120, 87, 0.30);
+          --c-danger: #be123c;
+          --c-danger-bg: rgba(190, 18, 60, 0.09);
+          --c-danger-border: rgba(190, 18, 60, 0.28);
+          --c-info: #0369a1;
+          --c-info-bg: rgba(3, 105, 161, 0.09);
+          --c-info-border: rgba(3, 105, 161, 0.28);
+          --c-warning: #b45309;
+          --c-warning-bg: rgba(180, 83, 9, 0.09);
+          --c-warning-border: rgba(180, 83, 9, 0.28);
+          --c-purple: #7e22ce;
+          --c-pink: #be185d;
+        }
+        .cancer-sitemix-grid {
+          display: grid;
+          grid-template-columns: minmax(250px, 320px) 1fr;
+          gap: 24px;
+          align-items: center;
+        }
+        @media (max-width: 768px) {
+          .cancer-sitemix-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
       <div className="cancer-suite-header">
         <div className="cancer-suite-tabs" role="tablist" aria-label="Select cancer surveillance view">
           {TABS.map((tab) => (

@@ -100,7 +100,7 @@ export default function BankingFraud3DProjectPage() {
                 gap: 4,
                 fontSize: 11,
                 fontWeight: 700,
-                color: "#f43f5e",
+                color: "var(--accent)",
                 textDecoration: "none",
               }}
             >
@@ -189,7 +189,7 @@ export default function BankingFraud3DProjectPage() {
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
             <div>
-              <p className="section-label mono" style={{ color: "#f43f5e", margin: "0 0 6px" }}>
+              <p className="section-label mono" style={{ color: "var(--accent)", margin: "0 0 6px" }}>
                 COMPLEMENTARY SHOWCASE — PART 3 OF ANTI-FRAUD TRIAD
               </p>
               <h3 style={{ fontSize: 20, color: "var(--ink-heading)", margin: "0 0 8px", letterSpacing: "-0.03em" }}>
@@ -207,10 +207,10 @@ export default function BankingFraud3DProjectPage() {
                 alignItems: "center",
                 gap: 8,
                 padding: "10px 18px",
-                backgroundColor: "rgba(244, 63, 94, 0.12)",
-                border: "1px solid rgba(244, 63, 94, 0.4)",
+                backgroundColor: "#be123c",
+                border: "1px solid #be123c",
                 borderRadius: 3,
-                color: "#f43f5e",
+                color: "#ffffff",
                 textDecoration: "none",
                 fontSize: 12,
                 fontWeight: 700,

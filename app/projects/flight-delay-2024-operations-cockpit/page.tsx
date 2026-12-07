@@ -105,7 +105,7 @@ export default function FlightDelay2024OperationsPage() {
               National Operations Control &amp; Bottleneck Diagnostics
             </h2>
             <p className="fdml-studio-lede">
-              Historical benchmark grid profiling 7,079,081 commercial flights across the continental United States. Use the interactive filter bar to drill through 15 major operating airlines, 12 operating months, and top origin hubs to examine cascading delay ripples, runway queuing friction, and diurnal compounding curves across 2024 BTS records.
+              Pre-aggregated 60 KB OLAP cube synthesized from 7,079,081 U.S. domestic flights for sub-millisecond client-side slicing with zero backend database. Filter by 15 carriers, 12 operating months, and top origin hubs to isolate late-aircraft ripple propagation, surface taxi-out bottlenecks, and diurnal compounding across 2024 BTS records.
             </p>
           </div>
 

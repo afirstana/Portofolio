@@ -158,20 +158,20 @@ export function CancerEpidemiologyDashboard() {
             </strong>
           </div>
           <div style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", padding: "10px 14px", borderRadius: "3px" }}>
-            <span className="mono" style={{ fontSize: "8px", color: "var(--dim)" }}>2019 GLOBAL DEATHS</span>
+            <span className="mono" style={{ fontSize: "8px", color: "var(--muted)" }}>2019 GLOBAL DEATHS</span>
             <strong style={{ fontSize: "17px", color: "var(--accent)", fontFamily: "monospace", display: "block", marginTop: "3px" }}>
-              {(meta.global_deaths_2019 / 1e6).toFixed(2)}M <span style={{ fontSize: "10px", color: "#f43f5e" }}>(+{meta.global_deaths_growth_pct}%)</span>
+              {(meta.global_deaths_2019 / 1e6).toFixed(2)}M <span style={{ fontSize: "10px", color: "var(--c-danger, #fb7185)" }}>(+{meta.global_deaths_growth_pct}%)</span>
             </strong>
           </div>
           <div style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", padding: "10px 14px", borderRadius: "3px" }}>
-            <span className="mono" style={{ fontSize: "8px", color: "var(--dim)" }}>AGE-STANDARDIZED RATE</span>
-            <strong style={{ fontSize: "17px", color: "#10b981", fontFamily: "monospace", display: "block", marginTop: "3px" }}>
-              125.4/100k <span style={{ fontSize: "10px", color: "#10b981" }}>({meta.global_asdr_decline_pct}%)</span>
+            <span className="mono" style={{ fontSize: "8px", color: "var(--muted)" }}>AGE-STANDARDIZED RATE</span>
+            <strong style={{ fontSize: "17px", color: "var(--c-success, #34d399)", fontFamily: "monospace", display: "block", marginTop: "3px" }}>
+              125.4/100k <span style={{ fontSize: "10px", color: "var(--c-success, #34d399)" }}>({meta.global_asdr_decline_pct}%)</span>
             </strong>
           </div>
           <div style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", padding: "10px 14px", borderRadius: "3px" }}>
-            <span className="mono" style={{ fontSize: "8px", color: "var(--dim)" }}>SURVIVAL REGISTRIES</span>
-            <strong style={{ fontSize: "17px", color: "#38bdf8", fontFamily: "monospace", display: "block", marginTop: "3px" }}>
+            <span className="mono" style={{ fontSize: "8px", color: "var(--muted)" }}>SURVIVAL REGISTRIES</span>
+            <strong style={{ fontSize: "17px", color: "var(--c-info, #38bdf8)", fontFamily: "monospace", display: "block", marginTop: "3px" }}>
               59 Sovereign Nations
             </strong>
           </div>
@@ -280,7 +280,7 @@ export function CancerEpidemiologyDashboard() {
                           cursor: "pointer",
                           minWidth: "75px",
                           color: survivalSortKey === k ? "var(--accent)" : "var(--dim)",
-                          background: survivalSortKey === k ? "rgba(255, 77, 28, 0.08)" : "transparent",
+                          background: survivalSortKey === k ? "var(--accent-subtle)" : "transparent",
                           borderRight: "1px solid var(--line)",
                         }}
                       >
@@ -313,19 +313,19 @@ export function CancerEpidemiologyDashboard() {
                           : isHovered
                           ? "var(--accent)"
                           : isHigh
-                          ? "rgba(16, 185, 129, 0.16)"
+                          ? "var(--c-success-bg, rgba(16, 185, 129, 0.14))"
                           : isLow
-                          ? "rgba(244, 63, 94, 0.16)"
-                          : "rgba(56, 189, 248, 0.10)";
+                          ? "var(--c-danger-bg, rgba(244, 63, 94, 0.14))"
+                          : "var(--c-info-bg, rgba(56, 189, 248, 0.14))";
 
                         const textCol = !val
                           ? "var(--dim)"
                           : isHovered
                           ? "#ffffff"
                           : isHigh
-                          ? "#10b981"
+                          ? "var(--c-success, #34d399)"
                           : isLow
-                          ? "#f43f5e"
+                          ? "var(--c-danger, #fb7185)"
                           : "var(--ink)";
 
                         return (
@@ -361,14 +361,14 @@ export function CancerEpidemiologyDashboard() {
                   <div>
                     <span className="mono" style={{ fontSize: "9px", color: "var(--accent)" }}>INTERACTIVE REGISTRY INSPECTION</span>
                     <p style={{ margin: "2px 0 0", fontSize: "12px", color: "var(--ink)" }}>
-                      <strong>{hoveredCell.country} ({hoveredCell.code})</strong> • {hoveredCell.cancer} Cancer: <strong style={{ color: hoveredCell.rate >= 75 ? "#10b981" : hoveredCell.rate < 25 ? "#f43f5e" : "var(--accent)" }}>{hoveredCell.rate}% 5-Yr Survival</strong>
+                      <strong>{hoveredCell.country} ({hoveredCell.code})</strong> • {hoveredCell.cancer} Cancer: <strong style={{ color: hoveredCell.rate >= 75 ? "var(--c-success, #34d399)" : hoveredCell.rate < 25 ? "var(--c-danger, #fb7185)" : "var(--accent)" }}>{hoveredCell.rate}% 5-Yr Survival</strong>
                     </p>
                   </div>
                   <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
                     <span className="mono" style={{ fontSize: "10px", color: "var(--dim)" }}>
                       Global Benchmark: <strong>{survivalBenchmarks[hoveredCell.cancer] || 50}%</strong> ({hoveredCell.rate >= (survivalBenchmarks[hoveredCell.cancer] || 50) ? `+${(hoveredCell.rate - (survivalBenchmarks[hoveredCell.cancer] || 50)).toFixed(1)}%` : `${(hoveredCell.rate - (survivalBenchmarks[hoveredCell.cancer] || 50)).toFixed(1)}%`})
                     </span>
-                    <span style={{ fontSize: "9px", padding: "3px 8px", borderRadius: "2px", background: hoveredCell.rate >= 75 ? "rgba(16, 185, 129, 0.2)" : hoveredCell.rate < 25 ? "rgba(244, 63, 94, 0.2)" : "rgba(56, 189, 248, 0.2)", color: hoveredCell.rate >= 75 ? "#10b981" : hoveredCell.rate < 25 ? "#f43f5e" : "#38bdf8", fontFamily: "monospace" }}>
+                    <span style={{ fontSize: "9px", padding: "3px 8px", borderRadius: "2px", fontWeight: 600, background: hoveredCell.rate >= 75 ? "var(--c-success-bg, rgba(16, 185, 129, 0.14))" : hoveredCell.rate < 25 ? "var(--c-danger-bg, rgba(244, 63, 94, 0.14))" : "var(--c-info-bg, rgba(56, 189, 248, 0.14))", color: hoveredCell.rate >= 75 ? "var(--c-success, #34d399)" : hoveredCell.rate < 25 ? "var(--c-danger, #fb7185)" : "var(--c-info, #38bdf8)", fontFamily: "monospace" }}>
                       {hoveredCell.rate >= 80 ? "HIGH PROGNOSIS" : hoveredCell.rate < 25 ? "CRITICAL LETHALITY" : "MODERATE PROGNOSIS"}
                     </span>
                   </div>
@@ -508,12 +508,12 @@ export function CancerEpidemiologyDashboard() {
                           style={{
                             height: "100%",
                             width: `${pctWidth}%`,
-                            background: isEasternEurope ? "#f43f5e" : "var(--accent)",
+                            background: isEasternEurope ? "var(--c-danger, #fb7185)" : "var(--accent)",
                             transition: "width 0.3s ease",
                           }}
                         />
                       </div>
-                      <span style={{ textAlign: "right", color: isEasternEurope ? "#f43f5e" : "var(--dim)", fontWeight: isHovered ? "bold" : "normal" }}>
+                      <span style={{ textAlign: "right", color: isEasternEurope ? "var(--c-danger, #fb7185)" : "var(--muted)", fontWeight: isHovered ? "bold" : "normal" }}>
                         {c.rate_per_100k} <span style={{ fontSize: "8px" }}>/100k</span>
                       </span>
                     </div>
@@ -550,10 +550,10 @@ export function CancerEpidemiologyDashboard() {
                           <td style={{ padding: "6px 10px", color: "var(--dim)" }}>#{c.rank || idx + 1}</td>
                           <td style={{ padding: "6px 10px", fontWeight: "bold" }}>{c.country}</td>
                           <td style={{ padding: "6px 10px", color: "var(--dim)" }}>{c.code}</td>
-                          <td style={{ padding: "6px 10px", textAlign: "right", color: c.rate_per_100k > 160 ? "#f43f5e" : c.rate_per_100k < 90 ? "#10b981" : "var(--ink)" }}>
+                          <td style={{ padding: "6px 10px", textAlign: "right", color: c.rate_per_100k > 160 ? "var(--c-danger, #fb7185)" : c.rate_per_100k < 90 ? "var(--c-success, #34d399)" : "var(--ink)" }}>
                             {c.rate_per_100k}
                           </td>
-                          <td style={{ padding: "6px 10px", textAlign: "right", color: delta > 0 ? "#f43f5e" : "#10b981" }}>
+                          <td style={{ padding: "6px 10px", textAlign: "right", color: delta > 0 ? "var(--c-danger, #fb7185)" : "var(--c-success, #34d399)" }}>
                             {delta > 0 ? `+${delta.toFixed(1)}%` : `${delta.toFixed(1)}%`}
                           </td>
                         </tr>
@@ -571,7 +571,7 @@ export function CancerEpidemiologyDashboard() {
                   <span className="mono" style={{ fontSize: "11px", color: "var(--ink)" }}>
                     <strong>{hoveredCountry.country} ({hoveredCountry.code})</strong> • Rank #{hoveredCountry.rank || "—"} of 204: <strong>{hoveredCountry.rate_per_100k} deaths/100k</strong>
                   </span>
-                  <span className="mono" style={{ fontSize: "10px", color: hoveredCountry.rate_per_100k > 125.4 ? "#f43f5e" : "#10b981" }}>
+                  <span className="mono" style={{ fontSize: "10px", color: hoveredCountry.rate_per_100k > 125.4 ? "var(--c-danger, #fb7185)" : "var(--c-success, #34d399)" }}>
                     {hoveredCountry.rate_per_100k > 125.4 ? `+${(((hoveredCountry.rate_per_100k - 125.4) / 125.4) * 100).toFixed(1)}% above global mean` : `${(((hoveredCountry.rate_per_100k - 125.4) / 125.4) * 100).toFixed(1)}% below global mean`}
                   </span>
                 </div>

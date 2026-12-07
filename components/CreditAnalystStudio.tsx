@@ -187,6 +187,7 @@ export function CreditAnalystStudio() {
 
   return (
     <div
+      className="credit-analyst-studio"
       style={{
         marginTop: "2.5rem",
         marginBottom: "3rem",
@@ -198,6 +199,40 @@ export function CreditAnalystStudio() {
         color: "var(--ink)",
       }}
     >
+      <style>{`
+        .credit-analyst-studio {
+          --cas-emerald: #34d399;
+          --cas-emerald-bg: rgba(16, 185, 129, 0.16);
+          --cas-blue: #60a5fa;
+          --cas-blue-bg: rgba(59, 130, 246, 0.16);
+          --cas-amber: #fbbf24;
+          --cas-amber-bg: rgba(245, 158, 11, 0.16);
+          --cas-orange: #fb923c;
+          --cas-orange-bg: rgba(249, 115, 22, 0.16);
+          --cas-red: #f87171;
+          --cas-red-bg: rgba(239, 68, 68, 0.16);
+          --cas-solid-emerald: #065f46;
+          --cas-solid-amber: #92400e;
+          --cas-solid-red: #991b1b;
+        }
+        html[data-theme="light"] .credit-analyst-studio,
+        body[data-theme="light"] .credit-analyst-studio,
+        [data-theme="light"] .credit-analyst-studio {
+          --cas-emerald: #065f46;
+          --cas-emerald-bg: rgba(4, 120, 87, 0.11);
+          --cas-blue: #1d4ed8;
+          --cas-blue-bg: rgba(29, 78, 216, 0.10);
+          --cas-amber: #92400e;
+          --cas-amber-bg: rgba(180, 83, 9, 0.11);
+          --cas-orange: #9a3412;
+          --cas-orange-bg: rgba(194, 65, 12, 0.11);
+          --cas-red: #b91c1c;
+          --cas-red-bg: rgba(185, 28, 28, 0.10);
+          --cas-solid-emerald: #065f46;
+          --cas-solid-amber: #92400e;
+          --cas-solid-red: #991b1b;
+        }
+      `}</style>
       {/* Telemetry Header */}
       <div
         style={{
@@ -214,12 +249,21 @@ export function CreditAnalystStudio() {
           letterSpacing: "0.04em",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ display: "inline-block", width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "#10b981" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+          <span
+            aria-hidden="true"
+            style={{
+              display: "inline-block",
+              width: "8px",
+              height: "8px",
+              borderRadius: "2px",
+              backgroundColor: "var(--cas-emerald)",
+            }}
+          />
           <strong style={{ color: "var(--ink-heading)" }}>CREDIT RISK ANALYST STUDIO</strong>
           <span style={{ color: "var(--muted)" }}>BASEL II 5C ENGINE</span>
         </div>
-        <div style={{ display: "flex", gap: "16px", color: "var(--muted)" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", color: "var(--muted)" }}>
           <span>AUC: <strong style={{ color: "var(--ink)" }}>0.8688</strong></span>
           <span>KS: <strong style={{ color: "var(--ink)" }}>56.13%</strong></span>
           <span>GINI: <strong style={{ color: "var(--ink)" }}>0.7229</strong></span>
@@ -269,6 +313,7 @@ export function CreditAnalystStudio() {
       <div
         style={{
           display: "flex",
+          flexWrap: "wrap",
           borderBottom: "1px solid var(--line)",
           backgroundColor: "var(--surface)",
         }}
@@ -284,14 +329,14 @@ export function CreditAnalystStudio() {
             type="button"
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
             style={{
-              flex: 1,
+              flex: "1 1 160px",
               padding: "11px 14px",
               fontFamily: "inherit",
               fontSize: "11.5px",
               fontWeight: 600,
               letterSpacing: "0.01em",
               border: "none",
-              borderBottom: activeTab === tab.id ? "2px solid var(--accent, #3b82f6)" : "2px solid transparent",
+              borderBottom: activeTab === tab.id ? "2px solid var(--accent)" : "2px solid transparent",
               backgroundColor: activeTab === tab.id ? "var(--panel)" : "transparent",
               color: activeTab === tab.id ? "var(--ink-heading)" : "var(--muted)",
               cursor: "pointer",
@@ -315,10 +360,10 @@ export function CreditAnalystStudio() {
               </div>
 
               {/* Sector & Equipment */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
                 <div>
                   <label style={{ display: "block", fontFamily: "inherit", fontSize: "11px", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--muted)", marginBottom: "4px" }}>
-                    Sektor Industri
+                    Industry Sector
                   </label>
                   <select
                     value={appState.sector}
@@ -334,15 +379,15 @@ export function CreditAnalystStudio() {
                       fontFamily: "inherit",
                     }}
                   >
-                    <option value="mining">Pertambangan Batu Bara</option>
-                    <option value="plantation">Perkebunan Kelapa Sawit</option>
-                    <option value="construction">Konstruksi &amp; Sipil</option>
+                    <option value="mining">Thermal Coal Mining</option>
+                    <option value="plantation">Palm Oil Plantation</option>
+                    <option value="construction">Civil &amp; Infrastructure</option>
                   </select>
                 </div>
 
                 <div>
                   <label style={{ display: "block", fontFamily: "inherit", fontSize: "11px", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--muted)", marginBottom: "4px" }}>
-                    Jenis Alat Berat
+                    Equipment Type
                   </label>
                   <select
                     value={appState.equipmentType}
@@ -368,14 +413,14 @@ export function CreditAnalystStudio() {
               </div>
 
               {/* Unit Count & Down Payment */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
                     <label style={{ fontFamily: "inherit", fontSize: "11px", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--muted)" }}>
-                      Jumlah Unit
+                      Unit Count
                     </label>
                     <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", fontWeight: 700, color: "var(--ink-heading)" }}>
-                      {appState.unitCount} Unit
+                      {appState.unitCount} {appState.unitCount === 1 ? "Unit" : "Units"}
                     </span>
                   </div>
                   <input
@@ -391,7 +436,7 @@ export function CreditAnalystStudio() {
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
                     <label style={{ fontFamily: "inherit", fontSize: "11px", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--muted)" }}>
-                      Uang Muka (DP)
+                      Down Payment (DP)
                     </label>
                     <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", fontWeight: 700, color: "var(--ink-heading)" }}>
                       {appState.downPaymentPct}%
@@ -410,14 +455,14 @@ export function CreditAnalystStudio() {
               </div>
 
               {/* Tenor & Interest Rate */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
                     <label style={{ fontFamily: "inherit", fontSize: "11px", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--muted)" }}>
-                      Tenor Pembiayaan
+                      Financing Tenor
                     </label>
                     <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", fontWeight: 700, color: "var(--ink-heading)" }}>
-                      {appState.tenorMonths} Bulan
+                      {appState.tenorMonths} Months
                     </span>
                   </div>
                   <input
@@ -434,7 +479,7 @@ export function CreditAnalystStudio() {
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
                     <label style={{ fontFamily: "inherit", fontSize: "11px", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--muted)" }}>
-                      Suku Bunga P.A.
+                      Interest Rate P.A.
                     </label>
                     <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", fontWeight: 700, color: "var(--ink-heading)" }}>
                       {appState.interestRateAnnualPct.toFixed(2)}%
@@ -455,11 +500,11 @@ export function CreditAnalystStudio() {
               {/* Character: Delinquency History */}
               <div style={{ padding: "12px 14px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "3px" }}>
                 <div style={{ fontFamily: "inherit", fontSize: "11px", fontWeight: 700, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--ink-heading)", marginBottom: "8px" }}>
-                  Character (Biro Kredit / SLIK OJK)
+                  Character (Credit Bureau / SLIK OJK)
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", marginBottom: "8px" }}>
                   <span style={{ fontSize: "11.5px", color: "var(--muted)", fontFamily: "inherit" }}>
-                    Tunggakan 30-59 Hari (DPD):
+                    30-59 Days Past Due (DPD):
                   </span>
                   <div style={{ display: "flex", gap: "6px" }}>
                     {[0, 1, 2, 3].map((cnt) => (
@@ -472,9 +517,9 @@ export function CreditAnalystStudio() {
                           fontFamily: "var(--font-mono), monospace",
                           fontSize: "11px",
                           fontWeight: 600,
-                          border: appState.pastDelinquencyCodesCount === cnt ? "1px solid var(--accent, #3b82f6)" : "1px solid var(--line)",
-                          backgroundColor: appState.pastDelinquencyCodesCount === cnt ? "var(--accent, #2563eb)" : "var(--surface-secondary)",
-                          color: appState.pastDelinquencyCodesCount === cnt ? "#fff" : "var(--muted)",
+                          border: appState.pastDelinquencyCodesCount === cnt ? "1px solid var(--accent)" : "1px solid var(--line)",
+                          backgroundColor: appState.pastDelinquencyCodesCount === cnt ? "var(--accent-subtle)" : "var(--surface-secondary)",
+                          color: appState.pastDelinquencyCodesCount === cnt ? "var(--ink-heading)" : "var(--muted)",
                           borderRadius: "2px",
                           cursor: "pointer",
                         }}
@@ -491,7 +536,7 @@ export function CreditAnalystStudio() {
                     checked={appState.hasSevereDelinquency}
                     onChange={(e) => setAppState((p) => ({ ...p, hasSevereDelinquency: e.target.checked }))}
                   />
-                  <span>Ada Riwayat Macet 90+ DPD / Kode Error 96-98</span>
+                  <span>Prior 90+ DPD Default / Bureau Anomaly Code 96-98</span>
                 </label>
               </div>
 
@@ -501,7 +546,7 @@ export function CreditAnalystStudio() {
                   <span style={{ fontFamily: "inherit", fontSize: "11px", fontWeight: 700, letterSpacing: "0.02em", textTransform: "uppercase", color: "var(--ink-heading)" }}>
                     Condition: ESDM HBA Commodity Shock
                   </span>
-                  <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", color: appState.hbaCommodityShockPct < 0 ? "#ef4444" : "#10b981", fontWeight: 700 }}>
+                  <span style={{ fontFamily: "var(--font-mono), monospace", fontSize: "11px", color: appState.hbaCommodityShockPct < 0 ? "var(--cas-red)" : "var(--cas-emerald)", fontWeight: 700 }}>
                     {appState.hbaCommodityShockPct}% Drop
                   </span>
                 </div>
@@ -548,20 +593,20 @@ export function CreditAnalystStudio() {
                     lineHeight: 1.1,
                     color:
                       evalResult.score >= 750
-                        ? "#10b981"
+                        ? "var(--cas-emerald)"
                         : evalResult.score >= 680
-                        ? "#3b82f6"
+                        ? "var(--cas-blue)"
                         : evalResult.score >= 620
-                        ? "#f59e0b"
+                        ? "var(--cas-amber)"
                         : evalResult.score >= 550
-                        ? "#f97316"
-                        : "#ef4444",
+                        ? "var(--cas-orange)"
+                        : "var(--cas-red)",
                   }}
                 >
                   {evalResult.score}
                 </div>
 
-                <div style={{ display: "flex", gap: "8px", marginTop: "8px", alignItems: "center" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px", marginTop: "8px", alignItems: "center" }}>
                   <span
                     style={{
                       padding: "3px 10px",
@@ -583,18 +628,23 @@ export function CreditAnalystStudio() {
                       fontFamily: "var(--font-mono), monospace",
                       fontSize: "11px",
                       fontWeight: 700,
+                      border: "1px solid var(--line)",
                       backgroundColor:
                         evalResult.ratingTier === "AAA" || evalResult.ratingTier === "AA"
-                          ? "rgba(16, 185, 129, 0.15)"
+                          ? "var(--cas-emerald-bg)"
                           : evalResult.ratingTier === "A"
-                          ? "rgba(245, 158, 11, 0.15)"
-                          : "rgba(239, 68, 68, 0.15)",
+                          ? "var(--cas-amber-bg)"
+                          : evalResult.ratingTier === "BBB"
+                          ? "var(--cas-orange-bg)"
+                          : "var(--cas-red-bg)",
                       color:
                         evalResult.ratingTier === "AAA" || evalResult.ratingTier === "AA"
-                          ? "#10b981"
+                          ? "var(--cas-emerald)"
                           : evalResult.ratingTier === "A"
-                          ? "#f59e0b"
-                          : "#ef4444",
+                          ? "var(--cas-amber)"
+                          : evalResult.ratingTier === "BBB"
+                          ? "var(--cas-orange)"
+                          : "var(--cas-red)",
                     }}
                   >
                     {evalResult.recommendation.toUpperCase()}
@@ -608,10 +658,10 @@ export function CreditAnalystStudio() {
               </div>
 
               {/* 5C Covenant Checks Grid */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "10px" }}>
                 {/* DSCR */}
                 <div style={{ padding: "10px 12px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "3px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
                     <span style={{ fontFamily: "inherit", fontSize: "10.5px", fontWeight: 600, letterSpacing: "0.02em", color: "var(--muted)" }}>
                       CAPACITY (DSCR)
                     </span>
@@ -620,7 +670,7 @@ export function CreditAnalystStudio() {
                         fontSize: "10px",
                         fontFamily: "var(--font-mono), monospace",
                         fontWeight: 700,
-                        color: evalResult.isDscrCompliant ? "#10b981" : "#ef4444",
+                        color: evalResult.isDscrCompliant ? "var(--cas-emerald)" : "var(--cas-red)",
                       }}
                     >
                       {evalResult.isDscrCompliant ? "PASS (>=1.15x)" : "FAIL (<1.15x)"}
@@ -633,7 +683,7 @@ export function CreditAnalystStudio() {
 
                 {/* DER */}
                 <div style={{ padding: "10px 12px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "3px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
                     <span style={{ fontFamily: "inherit", fontSize: "10.5px", fontWeight: 600, letterSpacing: "0.02em", color: "var(--muted)" }}>
                       CAPITAL (DER)
                     </span>
@@ -642,7 +692,7 @@ export function CreditAnalystStudio() {
                         fontSize: "10px",
                         fontFamily: "var(--font-mono), monospace",
                         fontWeight: 700,
-                        color: evalResult.isDerCompliant ? "#10b981" : "#ef4444",
+                        color: evalResult.isDerCompliant ? "var(--cas-emerald)" : "var(--cas-red)",
                       }}
                     >
                       {evalResult.isDerCompliant ? "PASS (<=2.0x)" : "FAIL (>2.0x)"}
@@ -655,7 +705,7 @@ export function CreditAnalystStudio() {
 
                 {/* CCR Day 0 */}
                 <div style={{ padding: "10px 12px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "3px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
                     <span style={{ fontFamily: "inherit", fontSize: "10.5px", fontWeight: 600, letterSpacing: "0.02em", color: "var(--muted)" }}>
                       COLLATERAL (DAY 0 CCR)
                     </span>
@@ -664,7 +714,7 @@ export function CreditAnalystStudio() {
                         fontSize: "10px",
                         fontFamily: "var(--font-mono), monospace",
                         fontWeight: 700,
-                        color: evalResult.isCcrCompliant ? "#10b981" : "#ef4444",
+                        color: evalResult.isCcrCompliant ? "var(--cas-emerald)" : "var(--cas-red)",
                       }}
                     >
                       {evalResult.isCcrCompliant ? "PASS (>=120%)" : "FAIL (<120%)"}
@@ -677,7 +727,7 @@ export function CreditAnalystStudio() {
 
                 {/* Expected Loss */}
                 <div style={{ padding: "10px 12px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "3px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
                     <span style={{ fontFamily: "inherit", fontSize: "10.5px", fontWeight: 600, letterSpacing: "0.02em", color: "var(--muted)" }}>
                       EXPECTED LOSS (EL)
                     </span>
@@ -702,7 +752,9 @@ export function CreditAnalystStudio() {
                   fontSize: "11px",
                   color: "var(--muted)",
                   display: "flex",
+                  flexWrap: "wrap",
                   justifyContent: "space-between",
+                  gap: "8px 16px",
                 }}
               >
                 <span>TOTAL OTR: <strong style={{ color: "var(--ink-heading)" }}>{formatIdr(totalInvoice)}</strong></span>
@@ -744,7 +796,7 @@ export function CreditAnalystStudio() {
                       </td>
                       <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "var(--ink)" }}>{formatIdr(row.marketValue)}</td>
                       <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "var(--ink)" }}>{formatIdr(row.remainingPrincipal)}</td>
-                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", fontWeight: 700, color: row.ccrPct >= 120 ? "#10b981" : "#ef4444" }}>
+                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", fontWeight: 700, color: row.ccrPct >= 120 ? "var(--cas-emerald)" : "var(--cas-red)" }}>
                         {row.ccrPct}%
                       </td>
                       <td style={{ textAlign: "center", padding: "8px 12px" }}>
@@ -755,8 +807,9 @@ export function CreditAnalystStudio() {
                             fontSize: "10px",
                             fontFamily: "var(--font-mono), monospace",
                             fontWeight: 700,
-                            backgroundColor: row.ccrPct >= 140 ? "rgba(16, 185, 129, 0.15)" : "rgba(59, 130, 246, 0.15)",
-                            color: row.ccrPct >= 140 ? "#10b981" : "#60a5fa",
+                            border: "1px solid var(--line)",
+                            backgroundColor: row.ccrPct >= 140 ? "var(--cas-emerald-bg)" : "var(--cas-blue-bg)",
+                            color: row.ccrPct >= 140 ? "var(--cas-emerald)" : "var(--cas-blue)",
                           }}
                         >
                           {row.ccrPct >= 140 ? "ADEQUATE BUFFER" : "BASELINE SECURED"}
@@ -801,11 +854,11 @@ export function CreditAnalystStudio() {
                       <td style={{ padding: "8px 12px", fontFamily: "inherit", fontWeight: 600, color: "var(--ink)" }}>
                         {scen.shock === 0 ? "Baseline (Current HBA)" : `Stressed (${scen.shock}% Drop)`}
                       </td>
-                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "#f87171" }}>{scen.miningPd}%</td>
+                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "var(--cas-red)" }}>{scen.miningPd}%</td>
                       <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", fontWeight: 700, color: "var(--ink-heading)" }}>{scen.miningScore}</td>
-                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "#fbbf24" }}>{scen.agroPd}%</td>
+                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "var(--cas-amber)" }}>{scen.agroPd}%</td>
                       <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", fontWeight: 700, color: "var(--ink-heading)" }}>{scen.agroScore}</td>
-                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "#60a5fa" }}>{scen.civilPd}%</td>
+                      <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", color: "var(--cas-blue)" }}>{scen.civilPd}%</td>
                       <td style={{ textAlign: "right", padding: "8px 12px", fontFamily: "var(--font-mono), monospace", fontWeight: 700, color: "var(--ink-heading)" }}>{scen.civilScore}</td>
                     </tr>
                   ))}
@@ -827,17 +880,17 @@ export function CreditAnalystStudio() {
                 </span>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "16px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", marginBottom: "16px" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <div>DEBITUR: <strong style={{ color: "var(--ink-heading)" }}>{appState.companyName}</strong></div>
-                  <div>SEKTOR: <strong style={{ color: "var(--ink-heading)" }}>{appState.sector.toUpperCase()}</strong></div>
-                  <div>UNIT: <strong style={{ color: "var(--ink-heading)" }}>{appState.unitCount}x {appState.equipmentType.toUpperCase()}</strong></div>
+                  <div>BORROWER: <strong style={{ color: "var(--ink-heading)" }}>{appState.companyName}</strong></div>
+                  <div>SECTOR: <strong style={{ color: "var(--ink-heading)" }}>{appState.sector.toUpperCase()}</strong></div>
+                  <div>EQUIPMENT: <strong style={{ color: "var(--ink-heading)" }}>{appState.unitCount}x {appState.equipmentType.toUpperCase()}</strong></div>
                   <div>OTR VALUE: <strong style={{ fontFamily: "var(--font-mono), monospace", color: "var(--ink-heading)" }}>{formatIdr(totalInvoice)}</strong></div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                   <div>DP ({appState.downPaymentPct}%): <strong style={{ fontFamily: "var(--font-mono), monospace", color: "var(--ink-heading)" }}>{formatIdr(downPaymentIdr)}</strong></div>
-                  <div>PLAFON (EAD): <strong style={{ fontFamily: "var(--font-mono), monospace", color: "var(--ink-heading)" }}>{formatIdr(loanPrincipal)}</strong></div>
-                  <div>TENOR: <strong style={{ color: "var(--ink-heading)" }}>{appState.tenorMonths} BULAN ({appState.interestRateAnnualPct}% P.A.)</strong></div>
+                  <div>PRINCIPAL (EAD): <strong style={{ fontFamily: "var(--font-mono), monospace", color: "var(--ink-heading)" }}>{formatIdr(loanPrincipal)}</strong></div>
+                  <div>TENOR: <strong style={{ color: "var(--ink-heading)" }}>{appState.tenorMonths} MONTHS ({appState.interestRateAnnualPct}% P.A.)</strong></div>
                   <div>COLLATERAL DAY 0 CCR: <strong style={{ fontFamily: "var(--font-mono), monospace", color: "var(--ink-heading)" }}>{evalResult.ccrDay0Pct}%</strong></div>
                 </div>
               </div>
@@ -847,9 +900,9 @@ export function CreditAnalystStudio() {
                   5C UNDERWRITING EVALUATION:
                 </strong>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px", color: "var(--ink)" }}>
-                  <div>• <strong>Character</strong>: {appState.hasSevereDelinquency ? "REJECT (Riwayat 90+ DPD / Kode 96-98 terdeteksi)" : `${appState.pastDelinquencyCodesCount}x tunggakan minor; SLIK OJK patuh.`}</div>
-                  <div>• <strong>Capacity</strong>: DSCR = <strong style={{ fontFamily: "var(--font-mono), monospace" }}>{evalResult.dscr}x</strong> ({evalResult.isDscrCompliant ? "Memenuhi syarat min. 1.15x" : "Pelanggaran kovenan kas"})</div>
-                  <div>• <strong>Capital</strong>: DER = <strong style={{ fontFamily: "var(--font-mono), monospace" }}>{evalResult.der}x</strong> ({evalResult.isDerCompliant ? "Memenuhi syarat maks. 2.00x" : "Over-leveraged balance sheet"})</div>
+                  <div>• <strong>Character</strong>: {appState.hasSevereDelinquency ? "REJECT (90+ DPD default / Bureau code 96-98 detected)" : `${appState.pastDelinquencyCodesCount}x minor arrears; SLIK OJK compliant.`}</div>
+                  <div>• <strong>Capacity</strong>: DSCR = <strong style={{ fontFamily: "var(--font-mono), monospace" }}>{evalResult.dscr}x</strong> ({evalResult.isDscrCompliant ? "Meets >= 1.15x covenant" : "Cash flow coverage breach"})</div>
+                  <div>• <strong>Capital</strong>: DER = <strong style={{ fontFamily: "var(--font-mono), monospace" }}>{evalResult.der}x</strong> ({evalResult.isDerCompliant ? "Meets <= 2.00x covenant" : "Over-leveraged balance sheet"})</div>
                   <div>• <strong>Collateral</strong>: CCR Day 0 = <strong style={{ fontFamily: "var(--font-mono), monospace" }}>{evalResult.ccrDay0Pct}%</strong>; LGD = <strong style={{ fontFamily: "var(--font-mono), monospace" }}>{evalResult.lgdPct}%</strong></div>
                   <div>• <strong>Condition</strong>: Macro shock overlay = <strong style={{ fontFamily: "var(--font-mono), monospace" }}>{appState.hbaCommodityShockPct}%</strong></div>
                 </div>
@@ -859,7 +912,23 @@ export function CreditAnalystStudio() {
                 <div style={{ fontFamily: "inherit" }}>
                   SCORE: <strong style={{ fontFamily: "var(--font-mono), monospace", fontSize: "14px", color: "var(--ink-heading)" }}>{evalResult.score}</strong> | TIER: <strong style={{ fontFamily: "var(--font-mono), monospace", color: "var(--ink-heading)" }}>{evalResult.ratingTier}</strong> | EXPECTED LOSS: <strong style={{ fontFamily: "var(--font-mono), monospace", color: "var(--ink-heading)" }}>{formatIdr(evalResult.expectedLossIdr)}</strong>
                 </div>
-                <div style={{ fontFamily: "var(--font-mono), monospace", fontWeight: 700, fontSize: "11px", letterSpacing: "0.04em", padding: "5px 14px", backgroundColor: evalResult.ratingTier === "AAA" || evalResult.ratingTier === "AA" ? "#10b981" : "#ef4444", color: "#fff", borderRadius: "2px" }}>
+                <div
+                  style={{
+                    fontFamily: "var(--font-mono), monospace",
+                    fontWeight: 700,
+                    fontSize: "11px",
+                    letterSpacing: "0.04em",
+                    padding: "5px 14px",
+                    backgroundColor:
+                      evalResult.ratingTier === "AAA" || evalResult.ratingTier === "AA"
+                        ? "var(--cas-solid-emerald)"
+                        : evalResult.ratingTier === "A"
+                        ? "var(--cas-solid-amber)"
+                        : "var(--cas-solid-red)",
+                    color: "#ffffff",
+                    borderRadius: "2px",
+                  }}
+                >
                   VERDICT: {evalResult.recommendation.toUpperCase()}
                 </div>
               </div>

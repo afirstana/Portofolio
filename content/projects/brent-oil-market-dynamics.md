@@ -151,7 +151,7 @@ $$\Delta P_{\text{shock}} = \frac{\bar{P}_{\text{after}} - \bar{P}_{\text{before
 ### Speed-of-Shock Insights:
 1. **Asymmetric Velocity (Spike vs Bleed)**: Geopolitical supply threats (1990 Gulf War $+79.9\%$, 2022 Ukraine War $+25.2\%$) cause violent upward jumps in fewer than 14 trading sessions.
 2. **Prolonged Structural Grinds**: The 2014–2016 US Shale crash represented a structural supply shift, grinding Brent from \$114.79 down to \$26.01 over 18 months.
-3. **Brent vs WTI Mechanism Divergence**: While US WTI futures briefly settled at $-\$37.63$ on April 20, 2020 due to physical delivery constraints in Cushing, Oklahoma, seaborne Brent held at \$9.10, proving greater structural liquidity in waterborne logistics.
+3. **Brent vs WTI Mechanism Divergence**: While US WTI futures briefly settled at -\$37.63 on April 20, 2020 due to physical delivery constraints in Cushing, Oklahoma, seaborne Brent held at \$9.10, proving greater structural liquidity in waterborne logistics.
 
 ---
 

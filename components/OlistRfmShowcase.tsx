@@ -54,7 +54,7 @@ const STRATEGIC_PILLARS: RfmCohort[] = [
     cust_pct: 22.9,
     avg_spend: "R$ 295",
     recency: "182 Days (<6 mo)",
-    accent: "#f59e0b",
+    accent: "#b45309",
     badge: "PRIME RETENTION TARGET",
     action: "Largest active revenue engine (40.8% GMV). Target with post-delivery category cross-sells to convert high-ticket single buyers into second purchase.",
     retention_lever: "Cross-sell automation + 30-day post-delivery incentive"
@@ -68,7 +68,7 @@ const STRATEGIC_PILLARS: RfmCohort[] = [
     cust_pct: 59.4,
     avg_spend: "R$ 73",
     recency: "288 Days",
-    accent: "#94a3b8",
+    accent: "var(--muted)",
     badge: "MASS AUTOMATION ONLY",
     action: "Accounts for 59.4% of total buyers but low ticket size. Maintain zero-cost automated email newsletters; avoid expensive ad subsidies.",
     retention_lever: "Zero-CAC automated triggers + Free shipping threshold upsell"
@@ -82,7 +82,7 @@ const STRATEGIC_PILLARS: RfmCohort[] = [
     cust_pct: 3.0,
     avg_spend: "R$ 307",
     recency: "263 Days (2.2x orders)",
-    accent: "#38bdf8",
+    accent: "#0284c7",
     badge: "ELITE VIP AMBASSADORS",
     action: "Rare multi-order customers (3.0% repeat rate). Reward with priority customer service, exclusive previews, and referral perks.",
     retention_lever: "VIP tier rewards + Merchant direct loyalty programs"
@@ -90,15 +90,15 @@ const STRATEGIC_PILLARS: RfmCohort[] = [
 ];
 
 const GRANULAR_9_TIERS: GranularTier[] = [
-  { rank: 1, name: "Champions", definition: "F >= 2, R <= 90d, M > R$ 200", customers: "642", cust_pct: 0.69, gmv: "R$ 284,120", gmv_pct: 1.84, aov: "R$ 442.50", accent: "#10b981", priority: "VIP Loyalty" },
-  { rank: 2, name: "Loyal Customers", definition: "F >= 2, R > 90d", customers: "1,890", cust_pct: 2.02, gmv: "R$ 512,300", gmv_pct: 3.32, aov: "R$ 271.10", accent: "#38bdf8", priority: "Priority Service" },
-  { rank: 3, name: "High-Value Recent", definition: "F = 1, R <= 90d, M > R$ 200", customers: "14,210", cust_pct: 15.22, gmv: "R$ 4,812,400", gmv_pct: 31.20, aov: "R$ 338.70", accent: "#f59e0b", priority: "Cross-Sell Trigger" },
-  { rank: 4, name: "Promising Active", definition: "F = 1, R <= 90d, M <= R$ 200", customers: "12,850", cust_pct: 13.76, gmv: "R$ 1,745,200", gmv_pct: 11.32, aov: "R$ 135.80", accent: "#fb923c", priority: "Second Purchase Voucher" },
-  { rank: 5, name: "Core Mid-Tier", definition: "F = 1, 91d <= R <= 240d", customers: "28,450", cust_pct: 30.47, gmv: "R$ 3,840,100", gmv_pct: 24.90, aov: "R$ 134.90", accent: "#94a3b8", priority: "Lifecycle Re-engagement" },
-  { rank: 6, name: "Budget One-Time", definition: "F = 1, M < R$ 80", customers: "18,920", cust_pct: 20.27, gmv: "R$ 984,500", gmv_pct: 6.38, aov: "R$ 52.00", accent: "#64748b", priority: "Automated Email Only" },
+  { rank: 1, name: "Champions", definition: "F >= 2, R <= 90d, M > R$ 200", customers: "642", cust_pct: 0.69, gmv: "R$ 284,120", gmv_pct: 1.84, aov: "R$ 442.50", accent: "#059669", priority: "VIP Loyalty" },
+  { rank: 2, name: "Loyal Customers", definition: "F >= 2, R > 90d", customers: "1,890", cust_pct: 2.02, gmv: "R$ 512,300", gmv_pct: 3.32, aov: "R$ 271.10", accent: "#0284c7", priority: "Priority Service" },
+  { rank: 3, name: "High-Value Recent", definition: "F = 1, R <= 90d, M > R$ 200", customers: "14,210", cust_pct: 15.22, gmv: "R$ 4,812,400", gmv_pct: 31.20, aov: "R$ 338.70", accent: "#b45309", priority: "Cross-Sell Trigger" },
+  { rank: 4, name: "Promising Active", definition: "F = 1, R <= 90d, M <= R$ 200", customers: "12,850", cust_pct: 13.76, gmv: "R$ 1,745,200", gmv_pct: 11.32, aov: "R$ 135.80", accent: "#c2410c", priority: "Second Purchase Voucher" },
+  { rank: 5, name: "Core Mid-Tier", definition: "F = 1, 91d <= R <= 240d", customers: "28,450", cust_pct: 30.47, gmv: "R$ 3,840,100", gmv_pct: 24.90, aov: "R$ 134.90", accent: "var(--muted)", priority: "Lifecycle Re-engagement" },
+  { rank: 6, name: "Budget One-Time", definition: "F = 1, M < R$ 80", customers: "18,920", cust_pct: 20.27, gmv: "R$ 984,500", gmv_pct: 6.38, aov: "R$ 52.00", accent: "var(--dim)", priority: "Automated Email Only" },
   { rank: 7, name: "At Risk High-Value", definition: "F = 1, R > 240d, M > R$ 200", customers: "6,840", cust_pct: 7.33, gmv: "R$ 2,145,800", gmv_pct: 13.91, aov: "R$ 313.70", accent: "var(--accent)", priority: "Aggressive Win-Back" },
-  { rank: 8, name: "Hibernating Mid-Tier", definition: "F = 1, R > 240d, M <= R$ 200", customers: "7,120", cust_pct: 7.63, gmv: "R$ 812,300", gmv_pct: 5.27, aov: "R$ 114.10", accent: "#a855f7", priority: "Low-Cost Cadence" },
-  { rank: 9, name: "Lost Low-Value", definition: "F = 1, R > 360d, M < R$ 80", customers: "2,436", cust_pct: 2.61, gmv: "R$ 285,742", gmv_pct: 1.85, aov: "R$ 117.30", accent: "#ef4444", priority: "Deprioritize Spend" }
+  { rank: 8, name: "Hibernating Mid-Tier", definition: "F = 1, R > 240d, M <= R$ 200", customers: "7,120", cust_pct: 7.63, gmv: "R$ 812,300", gmv_pct: 5.27, aov: "R$ 114.10", accent: "#9333ea", priority: "Low-Cost Cadence" },
+  { rank: 9, name: "Lost Low-Value", definition: "F = 1, R > 360d, M < R$ 80", customers: "2,436", cust_pct: 2.61, gmv: "R$ 285,742", gmv_pct: 1.85, aov: "R$ 117.30", accent: "#dc2626", priority: "Deprioritize Spend" }
 ];
 
 export function OlistRfmShowcase() {
@@ -263,7 +263,7 @@ export function OlistRfmShowcase() {
               borderRadius: 4,
               padding: "18px 20px",
               display: "grid",
-              gridTemplateColumns: "1.4fr 1fr",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
               gap: 20,
               alignItems: "center",
             }}
@@ -355,11 +355,13 @@ export function OlistRfmShowcase() {
                         fontSize: 10,
                         fontFamily: "monospace",
                         color: tier.accent,
-                        backgroundColor: "rgba(255, 255, 255, 0.04)",
+                        backgroundColor: "var(--surface)",
                         border: `1px solid ${tier.accent}`,
                         padding: "2px 6px",
                         borderRadius: 2,
                         whiteSpace: "nowrap",
+                        display: "inline-block",
+                        fontWeight: 600,
                       }}
                     >
                       {tier.priority}

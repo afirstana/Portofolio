@@ -39,7 +39,7 @@ const PAYMENT_METHODS: PaymentMethod[] = [
     order_count: "19,784 txns",
     avg_ticket: "R$ 145.03",
     avg_installments: 1.0,
-    color: "#f59e0b",
+    color: "#d97706",
     insight: "Essential cash-based and unbanked consumer lifeline (19.0% volume). Sells fixed 1x cash settlement for price-sensitive shoppers avoiding credit debt.",
     behavioral_role: "Unbanked Demographics & Cash-Preferred Buyers"
   },
@@ -52,7 +52,7 @@ const PAYMENT_METHODS: PaymentMethod[] = [
     order_count: "5,775 txns",
     avg_ticket: "R$ 65.70",
     avg_installments: 1.0,
-    color: "#38bdf8",
+    color: "#0284c7",
     insight: "Promotional credits, cashbacks, and refund balances. Frequently used as a secondary co-payment split alongside credit cards on high-ticket checkouts.",
     behavioral_role: "Loyalty Cashback & Split Co-Payment Rail"
   },
@@ -65,7 +65,7 @@ const PAYMENT_METHODS: PaymentMethod[] = [
     order_count: "1,529 txns",
     avg_ticket: "R$ 142.57",
     avg_installments: 1.0,
-    color: "#10b981",
+    color: "#059669",
     insight: "Historically constrained in Brazilian e-commerce (1.5% volume) due to 3D-Secure authentication friction prior to the nationwide rollout of Pix instant payment rails.",
     behavioral_role: "Direct Account Settlement (Pre-Pix Era)"
   }
@@ -73,10 +73,10 @@ const PAYMENT_METHODS: PaymentMethod[] = [
 
 const INSTALLMENT_TIERS = [
   { tier: "1x (Full Payment)", orders: "24,004 (32.0%)", aov: 100.91, median: 71.62, color: "var(--dim)", surge: "Baseline" },
-  { tier: "2–3x Installments", orders: "22,649 (30.2%)", aov: 135.58, median: 111.38, color: "#38bdf8", surge: "+34.4%" },
-  { tier: "4–6x Installments", orders: "16,160 (21.6%)", aov: 182.56, median: 128.28, color: "#facc15", surge: "+80.9%" },
+  { tier: "2–3x Installments", orders: "22,649 (30.2%)", aov: 135.58, median: 111.38, color: "#0284c7", surge: "+34.4%" },
+  { tier: "4–6x Installments", orders: "16,160 (21.6%)", aov: 182.56, median: 128.28, color: "#d97706", surge: "+80.9%" },
   { tier: "7–10x Installments", orders: "11,819 (15.8%)", aov: 336.44, median: 206.78, color: "var(--accent)", surge: "+233.4% (3.3x)" },
-  { tier: "11–24x (Long-Tail)", orders: "341 (0.5%)", aov: 360.37, median: 216.05, color: "#ef4444", surge: "+257.1% (3.6x)" }
+  { tier: "11–24x (Long-Tail)", orders: "341 (0.5%)", aov: 360.37, median: 216.05, color: "#dc2626", surge: "+257.1% (3.6x)" }
 ];
 
 const CATEGORY_SENSITIVITY = [
@@ -339,7 +339,7 @@ export function OlistPaymentInteractiveShowcase() {
                   {/* Center Donut Hole Text */}
                   <g style={{ pointerEvents: "none" }}>
                     <circle cx="110" cy="110" r="48" fill="var(--panel)" />
-                    <text x="110" y="102" textAnchor="middle" fill="var(--dim)" fontSize="9" fontFamily="monospace">
+                    <text x="110" y="102" textAnchor="middle" fill="var(--dim)" fontSize="8.5" fontFamily="monospace">
                       {activeMethod.method.toUpperCase()}
                     </text>
                     <text x="110" y="122" textAnchor="middle" fill={activeMethod.color} fontSize="17" fontWeight="bold" fontFamily="monospace">
@@ -395,7 +395,7 @@ export function OlistPaymentInteractiveShowcase() {
               }}
             >
               {/* Top Banner: Method Name & Behavioral Role */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12, borderBottom: "1px solid var(--line)", paddingBottom: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8, marginBottom: 12, borderBottom: "1px solid var(--line)", paddingBottom: 10 }}>
                 <div>
                   <span className="mono" style={{ color: activeMethod.color, fontSize: 9.5, letterSpacing: "0.06em", textTransform: "uppercase", fontWeight: 700 }}>
                     CHANNEL METRICS
@@ -412,8 +412,8 @@ export function OlistPaymentInteractiveShowcase() {
                     border: `1px solid ${activeMethod.color}`,
                     padding: "2px 8px",
                     borderRadius: 2,
-                    backgroundColor: "rgba(255, 255, 255, 0.03)",
-                    whiteSpace: "nowrap",
+                    backgroundColor: "var(--panel)",
+                    whiteSpace: "normal",
                   }}
                 >
                   {activeMethod.behavioral_role}
@@ -468,8 +468,8 @@ export function OlistPaymentInteractiveShowcase() {
         <div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 18 }}>
             <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "16px 20px", borderRadius: 3 }}>
-              <span className="mono" style={{ color: "#38bdf8", fontSize: 9 }}>SINGLE-PAYMENT BASELINE (1x)</span>
-              <strong style={{ fontSize: 26, color: "#38bdf8", fontFamily: "monospace", display: "block", margin: "6px 0 2px" }}>
+              <span className="mono" style={{ color: "#0284c7", fontSize: 9 }}>SINGLE-PAYMENT BASELINE (1x)</span>
+              <strong style={{ fontSize: 26, color: "#0284c7", fontFamily: "monospace", display: "block", margin: "6px 0 2px" }}>
                 R$ 100.91 <small style={{ fontSize: 12, color: "var(--dim)" }}>(Median: R$ 71.62)</small>
               </strong>
               <p style={{ margin: 0, color: "var(--muted)", fontSize: 12 }}>Standard low-ticket purchases and routine consumable reorders settled in full.</p>
@@ -495,7 +495,7 @@ export function OlistPaymentInteractiveShowcase() {
               </span>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 8 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: 8 }}>
               {INSTALLMENT_TIERS.map((tier) => (
                 <div key={tier.tier} style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", padding: "10px 8px", borderRadius: 2, textAlign: "center" }}>
                   <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>{tier.tier}</span>

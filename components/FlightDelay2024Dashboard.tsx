@@ -30,6 +30,7 @@ type Airport = {
   state: string;
   total_departures: number;
   delay_rate_pct: number;
+  cancel_rate_pct?: number;
   mean_dep_delay: number;
   mean_taxi_out: number;
 };
@@ -112,6 +113,7 @@ export function FlightDelay2024Dashboard() {
     if (selectedCarrier !== "ALL") {
       const c = carriersList.find((x) => x.carrier_code === selectedCarrier);
       if (c) {
+        cancelRate = c.cancel_rate_pct;
         if (selectedMonth > 0 && carrierByMonth[selectedCarrier]?.[selectedMonth.toString()]) {
           const cm = carrierByMonth[selectedCarrier][selectedMonth.toString()];
           flights = cm.flights;
@@ -128,6 +130,7 @@ export function FlightDelay2024Dashboard() {
     } else if (selectedHub !== "ALL") {
       const a = airportsList.find((x) => x.airport_code === selectedHub);
       if (a) {
+        if (typeof a.cancel_rate_pct === "number") cancelRate = a.cancel_rate_pct;
         if (selectedMonth > 0 && hubByMonth[selectedHub]?.[selectedMonth.toString()]) {
           const hm = hubByMonth[selectedHub][selectedMonth.toString()];
           flights = hm.flights ?? hm.departures;
@@ -487,7 +490,7 @@ export function FlightDelay2024Dashboard() {
               {fmtPct(dynamicTelemetry.delayRate)}
             </strong>
             <span style={{ fontSize: 12.5, color: "var(--muted)", display: "block", marginTop: 6 }}>
-              Mean Delay: {fmtMin(dynamicTelemetry.meanDelay)} (103.8M min total)
+              Mean Delay: {fmtMin(dynamicTelemetry.meanDelay)} ({selectedCarrier === "ALL" && selectedHub === "ALL" && selectedMonth === 0 ? "103.8M min total" : "103.8M min national"})
             </span>
             <div style={{ width: "100%", height: 3, backgroundColor: "var(--surface-secondary)", borderRadius: 2, marginTop: 14, overflow: "hidden" }}>
               <div
@@ -560,20 +563,20 @@ export function FlightDelay2024Dashboard() {
           </div>
         </div>
 
-        {/* Spacious 270px Bar Chart with Disciplined Monochrome Baseline and Accent on Problem */}
+        {/* Spacious 270px Bar Chart with Dedicated Left Y-Axis Gutter & Theme-Safe Contrast */}
         <div style={{ width: "100%", overflowX: "auto" }}>
-          <div style={{ minWidth: 700, height: 270, position: "relative", display: "flex", alignItems: "flex-end", gap: 5, paddingBottom: 30, borderBottom: "1px solid var(--line)" }}>
+          <div style={{ minWidth: 700, height: 270, position: "relative", display: "flex", alignItems: "flex-end", gap: 5, paddingLeft: 38, paddingBottom: 30, borderBottom: "1px solid var(--line)" }}>
             {/* Horizontal Percentage Gridlines */}
             {[10, 20, 30].map((pct) => {
-              const bottomPct = (pct / maxHourDelay) * (240 / 270) * 100;
+              const plotHeightPct = (pct / maxHourDelay) * (240 / 270) * 100;
               return (
                 <div
                   key={pct}
                   style={{
                     position: "absolute",
-                    left: 0,
+                    left: 38,
                     right: 0,
-                    bottom: `${bottomPct + 10}%`,
+                    bottom: `calc(30px + ${plotHeightPct}%)`,
                     borderTop: "1px dashed var(--line)",
                     pointerEvents: "none",
                     zIndex: 1,
@@ -583,8 +586,8 @@ export function FlightDelay2024Dashboard() {
                     className="mono"
                     style={{
                       position: "absolute",
-                      left: 0,
-                      top: -16,
+                      left: -38,
+                      top: -7,
                       fontSize: 10.5,
                       color: "var(--muted)",
                       backgroundColor: "var(--panel)",
@@ -601,6 +604,12 @@ export function FlightDelay2024Dashboard() {
               const barHeightPct = (h.delay_rate_pct / maxHourDelay) * 100;
               const isPeakProblem = h.dep_hour >= 18 && h.dep_hour <= 20;
               const isHovered = hoveredHour?.dep_hour === h.dep_hour;
+              const tooltipAlignStyle =
+                h.dep_hour <= 2
+                  ? { left: 0 }
+                  : h.dep_hour >= 21
+                  ? { right: 0 }
+                  : {};
 
               return (
                 <div
@@ -625,12 +634,13 @@ export function FlightDelay2024Dashboard() {
                         position: "absolute",
                         bottom: "100%",
                         marginBottom: 10,
+                        ...tooltipAlignStyle,
                         zIndex: 30,
                         backgroundColor: "var(--surface)",
                         border: "1px solid var(--line-strong)",
                         borderRadius: 4,
                         padding: "10px 14px",
-                        boxShadow: "0 14px 32px rgba(0,0,0,0.6)",
+                        boxShadow: "0 10px 28px rgba(15, 23, 42, 0.22)",
                         minWidth: 190,
                         pointerEvents: "none",
                       }}
@@ -668,8 +678,8 @@ export function FlightDelay2024Dashboard() {
                         : isHovered
                         ? "var(--ink-heading)"
                         : "var(--line-strong)",
-                      opacity: isHovered ? 1 : 0.85,
-                      boxShadow: isPeakProblem ? "0 0 10px rgba(255, 77, 28, 0.3)" : "none",
+                      opacity: isHovered ? 1 : 0.9,
+                      boxShadow: isPeakProblem ? "0 0 10px rgba(var(--accent-rgb), 0.28)" : "none",
                     }}
                   />
 
@@ -856,7 +866,7 @@ export function FlightDelay2024Dashboard() {
                 top: 0,
                 zIndex: 10,
                 backgroundColor: "var(--surface)",
-                boxShadow: "0 2px 6px rgba(0, 0, 0, 0.45)",
+                boxShadow: "0 2px 6px rgba(15, 23, 42, 0.16)",
               }}
             >
               <tr style={{ borderBottom: "2px solid var(--line-strong)", backgroundColor: "var(--surface)" }}>
@@ -910,7 +920,7 @@ export function FlightDelay2024Dashboard() {
                             borderRadius: 3,
                             backgroundColor: isSelected ? "var(--accent)" : "var(--surface-secondary)",
                             border: isSelected ? "1px solid var(--accent)" : "1px solid var(--line)",
-                            color: isSelected ? "#000000" : "var(--ink)",
+                            color: isSelected ? "#ffffff" : "var(--ink)",
                             fontSize: 11.5,
                             fontWeight: 700,
                           }}
@@ -950,17 +960,18 @@ export function FlightDelay2024Dashboard() {
                           width: "100%",
                           height: 7,
                           backgroundColor: "var(--surface-secondary)",
+                          border: "1px solid var(--line)",
                           borderRadius: 3,
                           overflow: "hidden",
                           display: "flex",
                         }}
                         title={`Late Ripple: ${lateAirPct.toFixed(1)}% | Carr: ${carrierPct.toFixed(1)}% | NAS: ${nasPct.toFixed(1)}% | Wx: ${wxPct.toFixed(1)}%`}
                       >
-                        {/* Late Ripple Highlighted with Accent; remaining causes in clean monochrome/slate */}
+                        {/* Late Ripple Highlighted with Accent; remaining causes in theme-adaptive slate */}
                         <div style={{ width: `${lateAirPct}%`, height: "100%", backgroundColor: "var(--accent)" }} />
-                        <div style={{ width: `${carrierPct}%`, height: "100%", backgroundColor: "rgba(255, 255, 255, 0.4)" }} />
-                        <div style={{ width: `${nasPct}%`, height: "100%", backgroundColor: "rgba(255, 255, 255, 0.22)" }} />
-                        <div style={{ width: `${wxPct}%`, height: "100%", backgroundColor: "rgba(255, 255, 255, 0.12)" }} />
+                        <div style={{ width: `${carrierPct}%`, height: "100%", backgroundColor: "rgba(100, 116, 139, 0.72)" }} />
+                        <div style={{ width: `${nasPct}%`, height: "100%", backgroundColor: "rgba(100, 116, 139, 0.44)" }} />
+                        <div style={{ width: `${wxPct}%`, height: "100%", backgroundColor: "rgba(100, 116, 139, 0.22)" }} />
                       </div>
                       <div className="mono" style={{ display: "flex", justifyContent: "space-between", fontSize: 10, fontWeight: 600, marginTop: 4 }}>
                         <span style={{ color: "var(--accent)" }}>RIPPLE {lateAirPct.toFixed(0)}%</span>
@@ -1265,7 +1276,7 @@ export function FlightDelay2024Dashboard() {
                     backgroundColor: isSelected
                       ? "var(--accent-subtle)"
                       : isPeakDelay
-                      ? "rgba(255, 77, 28, 0.06)"
+                      ? "rgba(var(--accent-rgb), 0.06)"
                       : "var(--surface)",
                     textAlign: "left",
                     cursor: "pointer",

@@ -1,136 +1,502 @@
 import React from "react";
 import { renderVisualFencedBlock } from "./MarkdownVisualBlocks";
 
+function readBalancedGroup(input: string, openBraceIdx: number): { content: string; endIdx: number } | null {
+  if (input[openBraceIdx] !== "{") return null;
+  let depth = 1;
+  let i = openBraceIdx + 1;
+  while (i < input.length && depth > 0) {
+    if (input[i] === "{") depth++;
+    else if (input[i] === "}") depth--;
+    i++;
+  }
+  if (depth !== 0) return null;
+  return { content: input.slice(openBraceIdx + 1, i - 1), endIdx: i };
+}
+
+function containsBalancedCommand(text: string, cmd: string): boolean {
+  let idx = 0;
+  while ((idx = text.indexOf(cmd, idx)) !== -1) {
+    const nextChar = text[idx + cmd.length];
+    if (!nextChar || !/[a-zA-Z]/.test(nextChar)) {
+      let j = idx + cmd.length;
+      while (j < text.length && /\s/.test(text[j])) j++;
+      if (text[j] === "{") return true;
+    }
+    idx += cmd.length;
+  }
+  return false;
+}
+
+export function replaceBalancedCommand(
+  input: string,
+  cmd: string,
+  argCount: number,
+  formatter: (...args: string[]) => string
+): string {
+  let current = input;
+  for (let pass = 0; pass < 25; pass++) {
+    let changed = false;
+    let out = "";
+    let i = 0;
+
+    while (i < current.length) {
+      if (current.startsWith(cmd, i)) {
+        const afterCmd = current[i + cmd.length];
+        if (!afterCmd || !/[a-zA-Z]/.test(afterCmd)) {
+          let cursor = i + cmd.length;
+          const args: string[] = [];
+          let valid = true;
+
+          for (let a = 0; a < argCount; a++) {
+            while (cursor < current.length && /\s/.test(current[cursor])) cursor++;
+            const grp = readBalancedGroup(current, cursor);
+            if (!grp) {
+              valid = false;
+              break;
+            }
+            args.push(grp.content);
+            cursor = grp.endIdx;
+          }
+
+          if (valid) {
+            if (args.some((arg) => containsBalancedCommand(arg, cmd))) {
+              out += current.slice(i, i + cmd.length);
+              i += cmd.length;
+              continue;
+            }
+            out += formatter(...args);
+            i = cursor;
+            changed = true;
+            continue;
+          }
+        }
+      }
+      out += current[i];
+      i++;
+    }
+
+    current = out;
+    if (!changed) break;
+  }
+  return current;
+}
+
+function replaceScriptBraces(
+  input: string,
+  marker: "^" | "_",
+  formatter: (inner: string) => string
+): string {
+  let current = input;
+  for (let pass = 0; pass < 25; pass++) {
+    let changed = false;
+    let out = "";
+    let i = 0;
+    while (i < current.length) {
+      if (current[i] === marker) {
+        let j = i + 1;
+        while (j < current.length && /\s/.test(current[j])) j++;
+        const grp = readBalancedGroup(current, j);
+        if (grp) {
+          // Defer if inner still has unreplaced braced script of same marker
+          if (grp.content.includes(`${marker}{`)) {
+            out += current[i];
+            i++;
+            continue;
+          }
+          out += formatter(grp.content);
+          i = grp.endIdx;
+          changed = true;
+          continue;
+        }
+      }
+      out += current[i];
+      i++;
+    }
+    current = out;
+    if (!changed) break;
+  }
+  return current;
+}
+
+function replaceSumExpressions(input: string): string {
+  let out = "";
+  let i = 0;
+  const readBoundToken = (startIdx: number): { val: string; endIdx: number } | null => {
+    let j = startIdx;
+    while (j < input.length && /\s/.test(input[j])) j++;
+    if (input[j] === "{") {
+      const grp = readBalancedGroup(input, j);
+      return grp ? { val: grp.content.trim(), endIdx: grp.endIdx } : null;
+    }
+    if (j < input.length && /[a-zA-Z0-9]/.test(input[j])) {
+      return { val: input[j], endIdx: j + 1 };
+    }
+    return null;
+  };
+
+  while (i < input.length) {
+    if (input.startsWith("\\sum", i)) {
+      const after = input[i + 4];
+      if (!after || !/[a-zA-Z]/.test(after)) {
+        let cursor = i + 4;
+        let sub: string | null = null;
+        let sup: string | null = null;
+
+        while (cursor < input.length && /\s/.test(input[cursor])) cursor++;
+        if (input[cursor] === "_") {
+          const res = readBoundToken(cursor + 1);
+          if (res) {
+            sub = res.val;
+            cursor = res.endIdx;
+          }
+        }
+        let lookSup = cursor;
+        while (lookSup < input.length && /\s/.test(input[lookSup])) lookSup++;
+        if (input[lookSup] === "^") {
+          const res = readBoundToken(lookSup + 1);
+          if (res) {
+            sup = res.val;
+            cursor = res.endIdx;
+          }
+        }
+
+        if (sub && sup) {
+          const eqMatch = sub.match(/^([a-zA-Z])\s*=\s*(.+)$/);
+          out += eqMatch ? `∑(${eqMatch[1]}=${eqMatch[2]}..${sup})` : `∑(${sub}..${sup})`;
+          i = cursor;
+          continue;
+        } else if (sub) {
+          out += `∑(${sub})`;
+          i = cursor;
+          continue;
+        } else {
+          out += "∑";
+          i += 4;
+          continue;
+        }
+      }
+    }
+    out += input[i];
+    i++;
+  }
+  return out;
+}
+
+const MATH_CAL_MAP: Record<string, string> = {
+  M: "ℳ",
+  T: "𝒯",
+  R: "ℛ",
+  V: "𝒱",
+  E: "ℰ",
+  H: "ℋ",
+};
+
+const MATH_BB_MAP: Record<string, string> = {
+  R: "ℝ",
+  E: "𝔼",
+  I: "𝕀",
+  N: "ℕ",
+  Z: "ℤ",
+};
+
+const SUBSCRIPT_MAP: Record<string, string> = {
+  "0": "₀",
+  "1": "₁",
+  "2": "₂",
+  "3": "₃",
+  "4": "₄",
+  "5": "₅",
+  "6": "₆",
+  "7": "₇",
+  "8": "₈",
+  "9": "₉",
+  "10": "₁₀",
+  i: "ᵢ",
+  j: "ⱼ",
+  k: "ₖ",
+  K: "ₖ",
+  t: "ₜ",
+  s: "ₛ",
+  r: "ᵣ",
+  a: "ₐ",
+  e: "ₑ",
+};
+
+const SUPERSCRIPT_MAP: Record<string, string> = {
+  "0": "⁰",
+  "1": "¹",
+  "2": "²",
+  "3": "³",
+  "4": "⁴",
+  "5": "⁵",
+  "6": "⁶",
+  "7": "⁷",
+  "8": "⁸",
+  "9": "⁹",
+  "-4": "⁻⁴",
+  "-1": "⁻¹",
+  "+": "⁺",
+  d: "ᵈ",
+  K: "ᴷ",
+  "*": "*",
+  "°": "°",
+};
+
+function formatMatrixEnv(body: string, prefixHasText: boolean): string {
+  const rows = body
+    .split(/\\\\/)
+    .map((r) => r.trim())
+    .filter((r) => r.length > 0);
+  if (rows.length === 0) return "";
+
+  const isShortSingleCol =
+    rows.length > 1 &&
+    rows.every((r) => !r.includes("&") && r.length <= 14 && !/\s/.test(r));
+
+  if (isShortSingleCol) {
+    return `[ ${rows.join(", ")} ]ᵀ`;
+  }
+
+  const formattedRows = rows.map((r) => {
+    const cols = r
+      .split("&")
+      .map((c) => c.replace(/\s+/g, " ").trim())
+      .filter((c) => c.length > 0);
+    return `[ ${cols.join("   ")} ]`;
+  });
+
+  const block = formattedRows.join("\n");
+  return prefixHasText ? `\n${block}` : block;
+}
+
+function formatCasesEnv(body: string, prefixHasText: boolean): string {
+  const rows = body
+    .split(/\\\\/)
+    .map((r) => r.trim())
+    .filter((r) => r.length > 0);
+  if (rows.length === 0) return "";
+
+  const formattedRows = rows.map((r) => {
+    const cols = r.split("&");
+    const val = (cols[0] ?? "").replace(/,\s*$/, "").replace(/\s+/g, " ").trim();
+    const cond = cols.slice(1).join(" ").replace(/\s+/g, " ").trim();
+    if (!cond) return `§LBRACE§ ${val} §RBRACE§`;
+    const condLabel = /^if\b|^otherwise\b/i.test(cond) ? `(${cond})` : `(if ${cond})`;
+    return `§LBRACE§ ${val}   ${condLabel} §RBRACE§`;
+  });
+
+  const block = formattedRows.join("\n");
+  return prefixHasText ? `\n${block}` : block;
+}
+
 export function parseMathToCleanUnicode(raw: string): string {
-  return raw
+  // 1. Preserve escaped literal tokens BEFORE touching grouping `{}` or backslashes
+  let s = raw
+    .replace(/(\\\\)|(\\\$)/g, (_, bs: string) => (bs ? bs : "$"))
+    .replace(/\\\{/g, "§LBRACE§")
+    .replace(/\\\}/g, "§RBRACE§")
+    .replace(/\\\|/g, "‖")
+    .replace(/\\%/g, "%")
+    .replace(/\\#/g, "#")
+    .replace(/\\_/g, "§UNDER§");
+
+  // 2. Alignment helpers & prefix/relational operators (before \text unwrapping so e.g. \neg\text{foo} never merges)
+  s = s
     .replace(/\\begin\{aligned\}/g, "")
     .replace(/\\end\{aligned\}/g, "")
-    .replace(/\\text\{([^}]*)\}/g, "$1")
-    .replace(/\\mathrm\{([^\}]+)\}/g, "$1")
-    .replace(/\\mathbf\{([^\}]+)\}/g, "$1")
-    .replace(/\\operatorname\{([^\}]+)\}/g, "$1")
-    .replace(/\\operatorname/g, "")
-    .replace(/10\^\{?-4\}?/g, "10⁻⁴")
-    .replace(/e\^\{([^}]+)\}/g, "e^($1)")
+    .replace(/&=/g, " = ")
+    .replace(/\\longmapsto(?![a-zA-Z])/g, " ⟶ ")
+    .replace(/\\longrightarrow(?![a-zA-Z])/g, " ⟶ ")
+    .replace(/\\rightarrow(?![a-zA-Z])/g, " → ")
+    .replace(/\\leftarrow(?![a-zA-Z])/g, " ← ")
+    .replace(/\\iff(?![a-zA-Z])/g, " ⇔ ")
+    .replace(/\\to(?![a-zA-Z])/g, " → ")
+    .replace(/\\notin(?![a-zA-Z])/g, " ∉ ")
+    .replace(/\\in(?![a-zA-Z])/g, " ∈ ")
+    .replace(/\\cup(?![a-zA-Z])/g, " ∪ ")
+    .replace(/\\cap(?![a-zA-Z])/g, " ∩ ")
+    .replace(/\\land(?![a-zA-Z])/g, " ∧ ")
+    .replace(/\\lor(?![a-zA-Z])/g, " ∨ ")
+    .replace(/\\neg(?![a-zA-Z])/g, "¬")
+    .replace(/\\neq(?![a-zA-Z])/g, " ≠ ")
+    .replace(/\\ne(?![a-zA-Z])/g, " ≠ ")
+    .replace(/\\le(?![a-zA-Z])/g, " ≤ ")
+    .replace(/\\ge(?![a-zA-Z])/g, " ≥ ")
+    .replace(/\\approx(?![a-zA-Z])/g, " ≈ ")
+    .replace(/\\times(?![a-zA-Z])/g, " × ")
+    .replace(/\\cdot(?![a-zA-Z])/g, " · ")
+    .replace(/\\pm(?![a-zA-Z])/g, " ± ");
+
+  // 3. Unwrap text/style wrappers inside-out
+  for (const cmd of ["\\textbf", "\\text", "\\mathrm", "\\mathbf", "\\operatorname"]) {
+    s = replaceBalancedCommand(s, cmd, 1, (inner) => inner);
+  }
+  s = s.replace(/\\operatorname(?![a-zA-Z])/g, "");
+
+  // 4. Handle \mathcal, \mathbb, \bar, \hat (AFTER unwrapping \mathbf / \text)
+  s = replaceBalancedCommand(s, "\\mathcal", 1, (inner) => {
+    const t = inner.trim();
+    return MATH_CAL_MAP[t] ?? t;
+  });
+  s = replaceBalancedCommand(s, "\\mathbb", 1, (inner) => {
+    const t = inner.trim();
+    return MATH_BB_MAP[t] ?? t;
+  });
+  s = replaceBalancedCommand(s, "\\bar", 1, (inner) => `${inner.trim()}\u0304`);
+  s = s.replace(/\\bar\s*([a-zA-Z])/g, "$1\u0304");
+  s = replaceBalancedCommand(s, "\\hat", 1, (inner) => `${inner.trim()}\u0302`);
+  s = s.replace(/\\hat\s*([a-zA-Z])/g, "$1\u0302");
+
+  // 5. Delimiters, symbols, Greek letters, operators, and functions
+  s = s
     .replace(/--/g, "–")
-    .replace(/\\sum_\{i=1\}\^\{?([^\}]+)\}?/g, "∑(i=1..$1)")
-    .replace(/\\sum_\{k=1\}\^\{?([^\}]+)\}?/g, "∑(k=1..$1)")
-    .replace(/\\sum_\{([^\}]+)\}/g, "∑($1)")
-    .replace(/\\sum/g, "∑")
-    .replace(/_\{([^\}]+)\}/g, "_$1")
-    .replace(/\\mathcal\{M\}/g, "ℳ")
-    .replace(/\\mathcal\{T\}/g, "𝒯")
-    .replace(/\\mathcal\{R\}/g, "ℛ")
-    .replace(/\\mathcal\{([^\}]+)\}/g, "$1")
-    .replace(/\\mathbb\{R\}\^\{?\+?d\}?/g, "ℝᵈ")
-    .replace(/\\mathbb\{R\}\^\{?d\}?/g, "ℝᵈ")
-    .replace(/\\mathbb\{R\}\^?\+?/g, "ℝ⁺")
-    .replace(/\\mathbb\{R\}/g, "ℝ")
-    .replace(/\\mathbb\{E\}/g, "𝔼")
-    .replace(/\\mathbb\{([^\}]+)\}/g, "$1")
+    .replace(/\{,\}/g, ",")
+    .replace(/\^\s*\{\s*\\circ\s*\}/g, "°")
+    .replace(/\^\s*\\circ(?![a-zA-Z])/g, "°")
+    .replace(/\\circ\b/g, "°")
+    .replace(/\\left\s*\(/g, "(")
+    .replace(/\\right\s*\)/g, ")")
+    .replace(/\\left\s*\[/g, "[")
+    .replace(/\\right\s*\]/g, "]")
+    .replace(/\\left\s*\|/g, "|")
+    .replace(/\\right\s*\|/g, "|")
+    .replace(/\\left\s*§LBRACE§/g, "§LBRACE§")
+    .replace(/\\right\s*§RBRACE§/g, "§RBRACE§")
+    .replace(/\\left\s*\./g, "")
+    .replace(/\\right\s*\./g, "")
+    .replace(/\\left(?![a-zA-Z])/g, "")
+    .replace(/\\right(?![a-zA-Z])/g, "")
+    .replace(/\\(?:big|Big|bigg|Bigg)\s*\|/g, " | ")
+    .replace(/\\(?:big|Big|bigg|Bigg)(?![a-zA-Z])/g, "")
+    .replace(/\\vert\b/g, " | ")
+    .replace(/\\mid\b/g, " | ")
+    .replace(/\\dots\b/g, "...")
+    .replace(/\\cdots\b/g, "···")
+    .replace(/\\arg\s*\\max\b/g, "argmax")
+    .replace(/\\argmax\b/g, "argmax")
+    .replace(/\\arg\b/g, "arg")
+    .replace(/\\arcsin\b/g, "arcsin")
+    .replace(/\\sin\^2\b/g, "sin²")
+    .replace(/\\cos\b/g, "cos")
+    .replace(/\\sin\b/g, "sin")
+    .replace(/\\exp\b/g, "exp")
+    .replace(/\\ln\b/g, "ln")
+    .replace(/\\log\b/g, "log")
+    .replace(/\\Delta\s*\\phi\b/g, "Δϕ")
+    .replace(/\\Delta\s*\\lambda\b/g, "Δλ")
+    .replace(/\\Delta\s*([a-zA-Z]+)/g, "Δ$1")
+    .replace(/\\Delta\b/g, "Δ")
     .replace(/\\tau\^\*/g, "τ*")
     .replace(/\\tau\*/g, "τ*")
-    .replace(/\\tau_0/g, "τ₀")
+    .replace(/\\tau_0\b/g, "τ₀")
     .replace(/\\tau\b/g, "τ")
-    .replace(/\\hat\{P\}|\\hat\s*P/g, "P̂")
-    .replace(/\\hat\{Y\}|\\hat\s*Y/g, "Ŷ")
-    .replace(/\\hat\{y\}|\\hat\s*y/g, "ŷ")
-    .replace(/\\hat\{([a-zA-Z])\}/g, "$1̂")
-    .replace(/\\mid\b/g, " | ")
-    .replace(/arr\\_delay/g, "arr_delay")
-    .replace(/\\longmapsto/g, " ⟶ ")
-    .replace(/\\longrightarrow/g, " ⟶ ")
-    .replace(/\\rightarrow/g, " → ")
-    .replace(/\\to\b/g, " → ")
-    .replace(/\\in\b/g, " ∈ ")
-    .replace(/\\theta/g, "θ")
-    .replace(/\\phi/g, "ϕ")
-    .replace(/\\delta_k\^2/g, "δₖ²")
-    .replace(/\\delta_k/g, "δₖ")
-    .replace(/\\delta/g, "δ")
-    .replace(/\\gamma_k/g, "γₖ")
-    .replace(/\\gamma/g, "γ")
-    .replace(/\\kappa/g, "κ")
-    .replace(/\\dots/g, "...")
-    .replace(/\\cdots/g, "···")
-    .replace(/&=/g, " = ")
-    .replace(/\\\\/g, "\n")
-    .replace(/\\left\(\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*\\right\)/g, "($1 / $2)")
-    .replace(/\\left\[\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*\\right\]/g, "[$1 / $2]")
-    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, (_, num: string, den: string) => {
-      const cleanNum = /[+\-\s]/.test(num) ? `(${num})` : num;
-      const cleanDen = /[+\-\s]/.test(den) ? `(${den})` : den;
-      return `${cleanNum} / ${cleanDen}`;
-    })
-    .replace(/\\left\s*[\(\[\{]/g, "(")
-    .replace(/\\right\s*[\)\]\}]/g, ")")
-    .replace(/\\left/g, "")
-    .replace(/\\right/g, "")
-    .replace(/\\arg\\max/g, "argmax")
-    .replace(/\\argmax/g, "argmax")
-    .replace(/\\max_\{([^\}]+)\}/g, "max[$1]")
-    .replace(/\\min_\{([^\}]+)\}/g, "min[$1]")
-    .replace(/\\max/g, "max")
-    .replace(/\\min/g, "min")
+    .replace(/\\theta\b/g, "θ")
+    .replace(/\\phi_0\b/g, "ϕ₀")
+    .replace(/\\phi_1\b/g, "ϕ₁")
+    .replace(/\\phi_2\b/g, "ϕ₂")
+    .replace(/\\phi\b/g, "ϕ")
+    .replace(/\\lambda_1\b/g, "λ₁")
+    .replace(/\\lambda_2\b/g, "λ₂")
+    .replace(/\\lambda\b/g, "λ")
+    .replace(/\\delta_k\^2\b/g, "δₖ²")
+    .replace(/\\delta_k\b/g, "δₖ")
+    .replace(/\\delta\b/g, "δ")
+    .replace(/\\gamma_k\b/g, "γₖ")
+    .replace(/\\gamma\b/g, "γ")
+    .replace(/\\kappa\b/g, "κ")
+    .replace(/\\beta_0\b/g, "β₀")
+    .replace(/\\beta_1\b/g, "β₁")
+    .replace(/\\beta\b/g, "β")
+    .replace(/\\alpha\b/g, "α")
+    .replace(/\\epsilon\b/g, "ε")
+    .replace(/\\sigma_X\b/g, "σ_X")
+    .replace(/\\sigma_Y\b/g, "σ_Y")
+    .replace(/\\sigma_t\^2\b/g, "σₜ²")
+    .replace(/\\sigma_t\b/g, "σₜ")
+    .replace(/\\sigma\b/g, "σ")
+    .replace(/\\mu\b/g, "μ")
     .replace(/\\qquad/g, "    ")
     .replace(/\\quad\s*and\s*\\quad/g, "   and   ")
-    .replace(/\\quad\s*\\text\{and\}\s*\\quad/g, "   and   ")
     .replace(/\\quad/g, "   ")
-    .replace(/\\sqrt\{([^\}]+)\}/g, "√($1)")
-    .replace(/\\sqrt/g, "√")
-    .replace(/\\Delta\s*\\phi/g, "Δϕ")
-    .replace(/\\Delta\s*\\lambda/g, "Δλ")
-    .replace(/\\Delta\s*([a-zA-Z]+)/g, "Δ$1")
-    .replace(/\\phi_1/g, "ϕ₁")
-    .replace(/\\phi_2/g, "ϕ₂")
-    .replace(/\\lambda_1/g, "λ₁")
-    .replace(/\\lambda_2/g, "λ₂")
-    .replace(/\\lambda/g, "λ")
-    .replace(/\\rho_\{([^\\\}]+)\}/g, "ρ($1)")
-    .replace(/\\rho/g, "ρ")
-    .replace(/\\arcsin/g, "arcsin")
-    .replace(/\\sin\^2/g, "sin²")
-    .replace(/\\cos/g, "cos")
-    .replace(/\\sin/g, "sin")
-    .replace(/\\exp/g, "exp")
-    .replace(/\\ln/g, "ln")
-    .replace(/\\log/g, "log")
-    .replace(/\\times/g, " × ")
-    .replace(/\\cdot/g, " · ")
-    .replace(/\\approx/g, " ≈ ")
-    .replace(/\\neq/g, " ≠ ")
-    .replace(/\\le\b|\\le(?![a-zA-Z])/g, " ≤ ")
-    .replace(/\\ge\b|\\ge(?![a-zA-Z])/g, " ≥ ")
-    .replace(/\\pm/g, " ± ")
-    .replace(/\\beta_0/g, "β₀")
-    .replace(/\\beta_1/g, "β₁")
-    .replace(/\\beta/g, "β")
-    .replace(/\\alpha/g, "α")
-    .replace(/\\epsilon/g, "ε")
-    .replace(/\\sigma_X/g, "σ_X")
-    .replace(/\\sigma_Y/g, "σ_Y")
-    .replace(/\\sigma_t\^2/g, "σₜ²")
-    .replace(/\\sigma_t/g, "σₜ")
-    .replace(/\\sigma/g, "σ")
-    .replace(/\\mu/g, "μ")
-    .replace(/\{,\}/g, ",")
     .replace(/\\;/g, " ")
-    .replace(/\\,/g, " ")
-    .replace(/_i\b/g, "ᵢ")
-    .replace(/_0\b/g, "₀")
-    .replace(/_1\b/g, "₁")
-    .replace(/_2\b/g, "₂")
-    .replace(/_k\b/g, "ₖ")
-    .replace(/_K\b/g, "ₖ")
-    .replace(/_t\b/g, "ₜ")
-    .replace(/_s\b/g, "ₛ")
-    .replace(/\^2\b/g, "²")
-    .replace(/\^3\b/g, "³")
-    .replace(/\^7\b/g, "⁷")
-    .replace(/\^K\b/g, "ᴷ")
+    .replace(/\\,/g, " ");
+
+  s = replaceBalancedCommand(s, "\\rho_", 1, (inner) => `ρ(${inner})`);
+  s = s.replace(/\\rho\b/g, "ρ");
+
+  // 6. Sums, min/max bounds, and recursive \frac / \sqrt (inside-out)
+  s = replaceSumExpressions(s);
+  s = replaceBalancedCommand(s, "\\max_", 1, (inner) => `max[${inner}]`);
+  s = replaceBalancedCommand(s, "\\min_", 1, (inner) => `min[${inner}]`);
+  s = s.replace(/\\max\b/g, "max").replace(/\\min\b/g, "min");
+
+  s = replaceBalancedCommand(s, "\\sqrt", 1, (inner) => `√(${inner.trim()})`);
+  s = s.replace(/\\sqrt(?![a-zA-Z])/g, "√");
+
+  s = s
+    .replace(/10\^\{-4\}/g, "10⁻⁴")
+    .replace(/10\^-4(?![0-9])/g, "10⁻⁴")
+    .replace(/_(10|[0-9ijkKtsrae])(?![a-zA-Z0-9])/g, (_, ch: string) => SUBSCRIPT_MAP[ch] ?? `_${ch}`)
+    .replace(/\^([0-9+dK*])(?![a-zA-Z0-9])/g, (_, ch: string) => SUPERSCRIPT_MAP[ch] ?? `^${ch}`);
+
+  s = replaceBalancedCommand(s, "\\frac", 2, (num, den) => {
+    const n = num.trim();
+    const d = den.trim();
+    const stripBalancedSubSup = (expr: string) => expr.replace(/[_^](?:\([^)]*\)|\{[^}]*\})/g, "");
+    const needsParens = (expr: string) =>
+      /[+\-\s*/·×]/.test(stripBalancedSubSup(expr)) && !(expr.startsWith("(") && expr.endsWith(")"));
+    const cleanNum = needsParens(n) ? `(${n})` : n;
+    const cleanDen = needsParens(d) ? `(${d})` : d;
+    return `${cleanNum} / ${cleanDen}`;
+  });
+
+  // 7. Braced subscripts & superscripts (balanced)
+  s = replaceScriptBraces(s, "_", (inner) => {
+    const t = inner.trim();
+    if (SUBSCRIPT_MAP[t]) return SUBSCRIPT_MAP[t];
+    return /[+\-\s*/·×]/.test(t) ? `_(${t})` : `_${t}`;
+  });
+  s = replaceScriptBraces(s, "^", (inner) => {
+    const t = inner.trim();
+    if (SUPERSCRIPT_MAP[t]) return SUPERSCRIPT_MAP[t];
+    return /^[a-zA-Z0-9]+$/.test(t) ? `^${t}` : `^(${t})`;
+  });
+
+  // 8. Multiline environments (\begin{pmatrix}, \begin{cases}) BEFORE global \\ -> \n
+  s = s.replace(/\\begin\{pmatrix\}([\s\S]*?)\\end\{pmatrix\}/g, (match, body: string, offset: number, full: string) => {
+    const before = full.slice(0, offset);
+    const lastNl = before.lastIndexOf("\n");
+    const linePrefix = before.slice(lastNl + 1).trim();
+    return formatMatrixEnv(body, linePrefix.length > 0);
+  });
+  s = s.replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (match, body: string, offset: number, full: string) => {
+    const before = full.slice(0, offset);
+    const lastNl = before.lastIndexOf("\n");
+    const linePrefix = before.slice(lastNl + 1).trim();
+    return formatCasesEnv(body, linePrefix.length > 0);
+  });
+
+  // 9. Remaining \\ -> \n, strip grouping braces & stray backslashes, restore literals
+  s = s
+    .replace(/\\\\/g, "\n")
     .replace(/[{}]/g, "")
     .replace(/\\/g, "")
-    .replace(/[^\S\r\n]+/g, " ")
+    .replace(/§LBRACE§/g, "{")
+    .replace(/§RBRACE§/g, "}")
+    .replace(/§UNDER§/g, "_");
+
+  // 10. Normalize whitespace per line (preserving \n and intentional multi-space in piecewise cases)
+  return s
+    .split("\n")
+    .map((line) => {
+      if (line.startsWith("{ ") && line.includes("   (if ")) {
+        return line.trim();
+      }
+      return line.replace(/[^\S\r\n]+/g, " ").trim();
+    })
+    .filter((line, idx, arr) => line.length > 0 || (idx > 0 && idx < arr.length - 1))
+    .join("\n")
     .trim();
 }
 
@@ -518,7 +884,7 @@ const CAUSALITY_DATA = [
     grossHours: "597,016 hrs",
     events: "789,204 events",
     meanDelay: "45.4 min / event",
-    color: "rgba(255, 255, 255, 0.45)",
+    color: "rgba(100, 116, 139, 0.72)",
     textColor: "var(--ink-heading)",
     tag: "AIRLINE IN-HOUSE",
     isProblem: false,
@@ -534,7 +900,7 @@ const CAUSALITY_DATA = [
     grossHours: "327,006 hrs",
     events: "726,412 events",
     meanDelay: "27.0 min / event",
-    color: "rgba(255, 255, 255, 0.25)",
+    color: "rgba(100, 116, 139, 0.50)",
     textColor: "var(--ink-heading)",
     tag: "FAA / AIRSPACE",
     isProblem: false,
@@ -550,7 +916,7 @@ const CAUSALITY_DATA = [
     grossHours: "103,416 hrs",
     events: "89,012 events",
     meanDelay: "69.7 min / event",
-    color: "rgba(255, 255, 255, 0.15)",
+    color: "rgba(100, 116, 139, 0.34)",
     textColor: "var(--ink-heading)",
     tag: "PEAK SEVERITY",
     isProblem: false,
@@ -566,7 +932,7 @@ const CAUSALITY_DATA = [
     grossHours: "2,999 hrs",
     events: "7,411 events",
     meanDelay: "24.3 min / event",
-    color: "rgba(255, 255, 255, 0.08)",
+    color: "rgba(100, 116, 139, 0.20)",
     textColor: "var(--muted)",
     tag: "TSA / CONCOURSE",
     isProblem: false,

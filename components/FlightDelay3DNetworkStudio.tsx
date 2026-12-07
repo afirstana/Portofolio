@@ -620,6 +620,7 @@ export function FlightDelay3DNetworkStudio({
           {/* Toggle Labels */}
           <button
             type="button"
+            aria-pressed={showLabels}
             onClick={() => setShowLabels(!showLabels)}
             className="mono"
             style={{
@@ -640,12 +641,13 @@ export function FlightDelay3DNetworkStudio({
           {/* Toggle Bottleneck Only */}
           <button
             type="button"
+            aria-pressed={bottleneckOnly}
             onClick={() => setBottleneckOnly(!bottleneckOnly)}
             className="mono"
             style={{
-              backgroundColor: bottleneckOnly ? "var(--accent)" : "rgba(10, 10, 10, 0.85)",
-              color: bottleneckOnly ? "#ffffff" : "#f1f5f9",
-              border: `1px solid ${bottleneckOnly ? "var(--accent)" : "rgba(255, 255, 255, 0.2)"}`,
+              backgroundColor: bottleneckOnly ? "#ff4d1c" : "rgba(10, 10, 10, 0.85)",
+              color: bottleneckOnly ? "#0a0a0a" : "#f1f5f9",
+              border: `1px solid ${bottleneckOnly ? "#ff4d1c" : "rgba(255, 255, 255, 0.2)"}`,
               borderRadius: 3,
               padding: "6px 12px",
               fontSize: 11,
@@ -707,11 +709,11 @@ export function FlightDelay3DNetworkStudio({
                 width: 8,
                 height: 8,
                 borderRadius: "50%",
-                backgroundColor: "var(--accent)",
+                backgroundColor: "#ff4d1c",
                 display: "inline-block",
               }}
             />
-            <strong style={{ color: "var(--accent)" }}>CRITICAL BOTTLENECK:</strong> Taxi &gt;22m (ORD, LGA, JFK, EWR) / Ripple &gt;45%
+            <strong style={{ color: "#ff683d" }}>CRITICAL BOTTLENECK:</strong> Taxi &gt;22m (ORD, LGA, JFK, EWR) / Ripple &gt;45%
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <span
@@ -741,7 +743,7 @@ export function FlightDelay3DNetworkStudio({
             top: Math.max(15, tooltipPos.y - 120),
             backgroundColor: "rgba(20, 20, 20, 0.95)",
             backdropFilter: "blur(8px)",
-            border: `1px solid ${hoveredHub.isSurfaceBottleneck ? "var(--accent)" : "rgba(255, 255, 255, 0.2)"}`,
+            border: `1px solid ${hoveredHub.isSurfaceBottleneck ? "#ff4d1c" : "rgba(255, 255, 255, 0.2)"}`,
             borderRadius: 4,
             padding: "12px 14px",
             minWidth: 210,
@@ -756,7 +758,7 @@ export function FlightDelay3DNetworkStudio({
               style={{
                 fontSize: 14,
                 fontWeight: 700,
-                color: hoveredHub.isSurfaceBottleneck ? "var(--accent)" : "#ffffff",
+                color: hoveredHub.isSurfaceBottleneck ? "#ff683d" : "#ffffff",
               }}
             >
               {hoveredHub.code}
@@ -779,7 +781,7 @@ export function FlightDelay3DNetworkStudio({
               <strong
                 className="mono"
                 style={{
-                  color: hoveredHub.delayRatePct > 22 ? "var(--accent)" : "#ffffff",
+                  color: hoveredHub.delayRatePct > 22 ? "#ff683d" : "#ffffff",
                 }}
               >
                 {hoveredHub.delayRatePct.toFixed(1)}%
@@ -799,7 +801,7 @@ export function FlightDelay3DNetworkStudio({
               <strong
                 className="mono"
                 style={{
-                  color: hoveredHub.isSurfaceBottleneck ? "var(--accent)" : "#ffffff",
+                  color: hoveredHub.isSurfaceBottleneck ? "#ff683d" : "#ffffff",
                 }}
               >
                 {hoveredHub.meanTaxiOut.toFixed(1)} min
@@ -814,7 +816,7 @@ export function FlightDelay3DNetworkStudio({
                   padding: "3px 6px",
                   borderRadius: 2,
                   backgroundColor: "rgba(255, 77, 28, 0.15)",
-                  color: "var(--accent)",
+                  color: "#ff683d",
                   fontSize: 9.5,
                   fontWeight: 700,
                   textAlign: "center",

@@ -136,7 +136,7 @@ export default function FlightDelayMLStudio() {
         <div className="fdml-topbar-meta">
           <span className="fdml-status-dot" aria-hidden="true" />
           <span className="mono fdml-topbar-text">
-            2024 BTS TranStats · 168k Validation Flights · Zero-Leakage Mode
+            2024 BTS TranStats · 168k Split (58k Validation) · Zero-Leakage Mode
           </span>
         </div>
 
@@ -235,7 +235,7 @@ export default function FlightDelayMLStudio() {
                     <label htmlFor="fdml-dep-hour" className="mono fdml-label">
                       Scheduled Departure Slot
                     </label>
-                    <span className="mono fdml-value-badge">
+                    <span className="mono fdml-value-badge" style={{ textTransform: "none" }}>
                       {depHour.toString().padStart(2, "0")}:00
                       {depHour >= 15 && depHour <= 19
                         ? " · Evening Peak"
@@ -476,7 +476,7 @@ export default function FlightDelayMLStudio() {
               <strong className="mono fdml-econ-kpi-val">
                 +${(economics.optimalSavings / 1_000_000).toFixed(2)}M
               </strong>
-              <span className="mono fdml-kpi-sub">
+              <span className="mono fdml-kpi-sub" style={{ textTransform: "none" }}>
                 Achieved at τ* = {economics.optimalThreshold.toFixed(2)}
               </span>
             </div>
@@ -497,7 +497,7 @@ export default function FlightDelayMLStudio() {
                     <label htmlFor="fdml-threshold-slider" className="mono fdml-label">
                       Decision Threshold (τ)
                     </label>
-                    <strong className="mono fdml-value-badge is-accent">
+                    <strong className="mono fdml-value-badge is-accent" style={{ textTransform: "none" }}>
                       τ = {threshold.toFixed(2)}
                     </strong>
                   </div>
@@ -523,7 +523,7 @@ export default function FlightDelayMLStudio() {
                     <label htmlFor="fdml-fn-slider" className="mono fdml-label">
                       Unmitigated Delay Cost (FN)
                     </label>
-                    <span className="mono fdml-value-badge">
+                    <span className="mono fdml-value-badge" style={{ textTransform: "none" }}>
                       ${costFN.toLocaleString()} / flight
                     </span>
                   </div>
@@ -547,7 +547,7 @@ export default function FlightDelayMLStudio() {
                     <label htmlFor="fdml-fp-slider" className="mono fdml-label">
                       Over-Buffering Alert Cost (FP)
                     </label>
-                    <span className="mono fdml-value-badge">
+                    <span className="mono fdml-value-badge" style={{ textTransform: "none" }}>
                       ${costFP.toLocaleString()} / flight
                     </span>
                   </div>
@@ -579,6 +579,7 @@ export default function FlightDelayMLStudio() {
                     type="button"
                     onClick={() => setThreshold(economics.optimalThreshold)}
                     className="mono fdml-snap-btn"
+                    style={{ textTransform: "none" }}
                   >
                     Snap to Optimal Threshold (τ = {economics.optimalThreshold.toFixed(2)})
                   </button>
@@ -592,7 +593,7 @@ export default function FlightDelayMLStudio() {
               <div className="fdml-card">
                 <div className="fdml-card-head">
                   <span className="mono fdml-card-title">Validation Fleet Matrix</span>
-                  <span className="mono fdml-card-eyebrow">τ = {threshold.toFixed(2)}</span>
+                  <span className="mono fdml-card-eyebrow" style={{ textTransform: "none" }}>τ = {threshold.toFixed(2)}</span>
                 </div>
 
                 <div className="fdml-matrix-grid">
@@ -687,14 +688,14 @@ export default function FlightDelayMLStudio() {
                           />
                         </span>
                         <span className={`mono fdml-curve-tick ${showTick ? "is-visible" : ""}`}>
-                          {pt.threshold.toFixed(1)}
+                          {idx % 2 === 0 ? pt.threshold.toFixed(1) : pt.threshold.toFixed(2)}
                         </span>
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="mono fdml-curve-legend">
+                <div className="mono fdml-curve-legend" style={{ textTransform: "none" }}>
                   <span className="fdml-legend-item">
                     <span className="fdml-legend-swatch is-optimal" aria-hidden="true" />
                     Optimal τ* = {economics.optimalThreshold.toFixed(2)}

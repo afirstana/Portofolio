@@ -32,7 +32,7 @@ system:
 lessons:
   - "Spatial Geography Shapes Bottleneck Exposure: High-density Northeast and Florida corridors operate at over 48% ripple vulnerability due to constrained airspace slots and perimeter gate congestion."
   - "Surface Queuing Elevation Isolates Ground Fuel Burn: Representing runway taxi-out duration as 3D elevation pillars immediately exposes Chicago O'Hare (23.79m) and New York LaGuardia (23.46m) as national ground chokepoints."
-  - "Rotational Turn Turnaround Failure Compounds Across Corridors: High-utilization point-to-point networks propagate delays downstream along great-circle arcs, driving 40.4% of all delayed minutes."
+  - "Rotational Turnaround Failure Compounds Across Corridors: High-utilization point-to-point networks propagate delays downstream along great-circle arcs, driving 40.4% of all delayed minutes."
   - "Adaptive WebGL Lifecycle Safeguards Performance: Restricting device pixel ratio to 2.0 and pausing animation loops outside the viewport guarantees stable 60 FPS without GPU overheating."
 preview:
   eyebrow: "Interactive 3D WebGL Studio"
@@ -84,7 +84,7 @@ Spatial Projection & Coordinate Pipeline | WGS84 Geodesic to 3D WebGL Continenta
 ```
 
 ### Orthodromic Mapping Parameters
-Terrestrial coordinates are mapped onto a centered 3D plane ($\phi_0 = 38.5^\circ\text{ N}, \lambda_0 = 97.0^\circ\text{ W}$) with anisotropic aspect correction to preserve conformal angle alignment:
+Terrestrial coordinates are mapped onto a centered 3D plane ($\phi_0 = 38.5°\text{ N}, \lambda_0 = 97.0°\text{ W}$) with anisotropic aspect correction to preserve conformal angle alignment:
 
 $$x = (\lambda - \lambda_0) \cdot s_x, \quad z = -(\phi - \phi_0) \cdot s_z, \quad y = 0$$
 
@@ -129,7 +129,7 @@ $$y_{\text{peak}}(d) = \min\left(5.2, \; 0.90 + \left(\frac{d}{1000}\right) \tim
 
 $$\mathbf{P}(t) = (1 - t)^2 \mathbf{P}_0 + 2t(1 - t) \mathbf{P}_{\text{mid}} + t^2 \mathbf{P}_1, \quad t \in [0, 1]$$
 
-Corridors with **Ripple Risk $> 45\%$** (such as ORD–LGA at $53.4\%$ and EWR–ORD at $52.1\%$) are highlighted in high-contrast flame red (`var(--accent)`), instantly directing visual attention to network vulnerability corridors.
+Corridors with **Ripple Risk $> 45\%$** (such as ORD–LGA at $53.4\%$ and EWR–ORD at $52.1\%$) are highlighted in high-contrast flame red (`#ff4d1c`), instantly directing visual attention to network vulnerability corridors.
 
 ---
 
@@ -139,36 +139,36 @@ The top 30 commercial airports represent over **72% of all domestic departures**
 
 | Airport | Code | Metro Region | Lat / Lon | Departures | Mean Taxi | Delay % | Bottleneck Status |
 |:---|:---:|:---|:---:|---:|---:|---:|:---|
-| Atlanta Hartsfield | `ATL` | Atlanta, GA | $33.64^\circ\text{N}, -84.43^\circ\text{W}$ | 341,910 | 16.48m | 19.61% | Baseline Standard |
-| Dallas/Fort Worth | `DFW` | Dallas, TX | $32.90^\circ\text{N}, -97.04^\circ\text{W}$ | 313,582 | 19.89m | 26.52% | Baseline Standard |
-| Denver International | `DEN` | Denver, CO | $39.86^\circ\text{N}, -104.67^\circ\text{W}$ | 295,840 | 18.72m | 24.11% | Baseline Standard |
-| Chicago O'Hare | `ORD` | Chicago, IL | $41.97^\circ\text{N}, -87.91^\circ\text{W}$ | 280,052 | **23.79m** | 23.31% | **Surface Bottleneck** |
-| Charlotte Douglas | `CLT` | Charlotte, NC | $35.21^\circ\text{N}, -80.94^\circ\text{W}$ | 217,574 | 21.69m | 26.61% | Baseline Standard |
-| Los Angeles Intl | `LAX` | Los Angeles, CA | $33.94^\circ\text{N}, -118.41^\circ\text{W}$ | 198,740 | 18.91m | 19.14% | Baseline Standard |
-| Phoenix Sky Harbor | `PHX` | Phoenix, AZ | $33.44^\circ\text{N}, -112.01^\circ\text{W}$ | 185,620 | 17.15m | 20.88% | Baseline Standard |
-| Las Vegas Reid | `LAS` | Las Vegas, NV | $36.08^\circ\text{N}, -115.15^\circ\text{W}$ | 174,310 | 16.82m | 22.45% | Baseline Standard |
-| Seattle-Tacoma | `SEA` | Seattle, WA | $47.45^\circ\text{N}, -122.31^\circ\text{W}$ | 163,725 | 21.24m | 21.21% | Baseline Standard |
-| New York LaGuardia | `LGA` | New York, NY | $40.78^\circ\text{N}, -73.87^\circ\text{W}$ | 162,432 | **23.46m** | 17.63% | **Surface Bottleneck** |
-| Orlando International | `MCO` | Orlando, FL | $28.43^\circ\text{N}, -81.31^\circ\text{W}$ | 158,920 | 18.34m | 25.10% | Baseline Standard |
-| Boston Logan | `BOS` | Boston, MA | $42.37^\circ\text{N}, -71.01^\circ\text{W}$ | 143,490 | 20.59m | 20.04% | Baseline Standard |
-| Reagan Washington | `DCA` | Washington, DC | $38.85^\circ\text{N}, -77.04^\circ\text{W}$ | 140,016 | 20.93m | 19.69% | Baseline Standard |
-| San Francisco Intl | `SFO` | San Francisco, CA | $37.62^\circ\text{N}, -122.38^\circ\text{W}$ | 138,940 | 19.45m | 21.80% | Baseline Standard |
-| Detroit Metro | `DTW` | Detroit, MI | $42.22^\circ\text{N}, -83.36^\circ\text{W}$ | 135,400 | 17.60m | 18.42% | Baseline Standard |
-| New York Kennedy | `JFK` | New York, NY | $40.64^\circ\text{N}, -73.78^\circ\text{W}$ | 132,100 | **26.31m** | 21.50% | **Surface Bottleneck** |
-| Minneapolis-St. Paul | `MSP` | Minneapolis, MN | $44.88^\circ\text{N}, -93.22^\circ\text{W}$ | 128,900 | 16.90m | 17.80% | Baseline Standard |
-| Newark Liberty | `EWR` | Newark, NJ | $40.69^\circ\text{N}, -74.17^\circ\text{W}$ | 125,400 | **24.29m** | 24.10% | **Surface Bottleneck** |
-| Philadelphia Intl | `PHL` | Philadelphia, PA | $39.87^\circ\text{N}, -75.24^\circ\text{W}$ | 119,800 | 19.80m | 21.20% | Baseline Standard |
-| Salt Lake City | `SLC` | Salt Lake City, UT | $40.79^\circ\text{N}, -111.98^\circ\text{W}$ | 113,247 | 18.21m | **17.17%** | Benchmark Reliable |
-| Miami International | `MIA` | Miami, FL | $25.80^\circ\text{N}, -80.29^\circ\text{W}$ | 109,944 | 20.85m | **27.27%** | Elevated Queuing |
-| Baltimore/Wash Intl | `BWI` | Baltimore, MD | $39.18^\circ\text{N}, -76.67^\circ\text{W}$ | 106,500 | 16.30m | 21.40% | Baseline Standard |
-| San Diego Intl | `SAN` | San Diego, CA | $32.73^\circ\text{N}, -117.19^\circ\text{W}$ | 101,200 | 16.10m | 19.50% | Baseline Standard |
-| Tampa International | `TPA` | Tampa, FL | $27.98^\circ\text{N}, -82.53^\circ\text{W}$ | 98,400 | 16.70m | 23.20% | Baseline Standard |
-| Chicago Midway | `MDW` | Chicago, IL | $41.79^\circ\text{N}, -87.75^\circ\text{W}$ | 95,300 | 16.50m | 22.90% | Baseline Standard |
-| Washington Dulles | `IAD` | Washington, VA | $38.95^\circ\text{N}, -77.46^\circ\text{W}$ | 92,100 | 19.30m | 20.10% | Baseline Standard |
-| Nashville Intl | `BNA` | Nashville, TN | $36.13^\circ\text{N}, -86.68^\circ\text{W}$ | 89,400 | 17.20m | 22.80% | Baseline Standard |
-| Austin-Bergstrom | `AUS` | Austin, TX | $30.20^\circ\text{N}, -97.67^\circ\text{W}$ | 85,200 | 17.80m | 21.70% | Baseline Standard |
-| Dallas Love Field | `DAL` | Dallas, TX | $32.85^\circ\text{N}, -96.85^\circ\text{W}$ | 81,600 | 15.90m | 22.10% | Baseline Standard |
-| St. Louis Lambert | `STL` | St. Louis, MO | $38.75^\circ\text{N}, -90.36^\circ\text{W}$ | 78,900 | 15.40m | 20.90% | Baseline Standard |
+| Atlanta Hartsfield | `ATL` | Atlanta, GA | $33.64°\text{N}, 84.43°\text{W}$ | 341,910 | 16.48m | 19.61% | Baseline Standard |
+| Dallas/Fort Worth | `DFW` | Dallas, TX | $32.90°\text{N}, 97.04°\text{W}$ | 313,582 | 19.89m | 26.52% | Baseline Standard |
+| Denver International | `DEN` | Denver, CO | $39.86°\text{N}, 104.67°\text{W}$ | 295,840 | 18.72m | 24.11% | Baseline Standard |
+| Chicago O'Hare | `ORD` | Chicago, IL | $41.97°\text{N}, 87.91°\text{W}$ | 280,052 | **23.79m** | 23.31% | **Surface Bottleneck** |
+| Charlotte Douglas | `CLT` | Charlotte, NC | $35.21°\text{N}, 80.94°\text{W}$ | 217,574 | 21.69m | 26.61% | Baseline Standard |
+| Los Angeles Intl | `LAX` | Los Angeles, CA | $33.94°\text{N}, 118.41°\text{W}$ | 198,740 | 18.91m | 19.14% | Baseline Standard |
+| Phoenix Sky Harbor | `PHX` | Phoenix, AZ | $33.44°\text{N}, 112.01°\text{W}$ | 185,620 | 17.15m | 20.88% | Baseline Standard |
+| Las Vegas Reid | `LAS` | Las Vegas, NV | $36.08°\text{N}, 115.15°\text{W}$ | 174,310 | 16.82m | 22.45% | Baseline Standard |
+| Seattle-Tacoma | `SEA` | Seattle, WA | $47.45°\text{N}, 122.31°\text{W}$ | 163,725 | 21.24m | 21.21% | Baseline Standard |
+| New York LaGuardia | `LGA` | New York, NY | $40.78°\text{N}, 73.87°\text{W}$ | 162,432 | **23.46m** | 17.63% | **Surface Bottleneck** |
+| Orlando International | `MCO` | Orlando, FL | $28.43°\text{N}, 81.31°\text{W}$ | 158,920 | 18.34m | 25.10% | Baseline Standard |
+| Boston Logan | `BOS` | Boston, MA | $42.37°\text{N}, 71.01°\text{W}$ | 143,490 | 20.59m | 20.04% | Baseline Standard |
+| Reagan Washington | `DCA` | Washington, DC | $38.85°\text{N}, 77.04°\text{W}$ | 140,016 | 20.93m | 19.69% | Baseline Standard |
+| San Francisco Intl | `SFO` | San Francisco, CA | $37.62°\text{N}, 122.38°\text{W}$ | 138,940 | 19.45m | 21.80% | Baseline Standard |
+| Detroit Metro | `DTW` | Detroit, MI | $42.22°\text{N}, 83.36°\text{W}$ | 135,400 | 17.60m | 18.42% | Baseline Standard |
+| New York Kennedy | `JFK` | New York, NY | $40.64°\text{N}, 73.78°\text{W}$ | 132,100 | **26.31m** | 21.50% | **Surface Bottleneck** |
+| Minneapolis-St. Paul | `MSP` | Minneapolis, MN | $44.88°\text{N}, 93.22°\text{W}$ | 128,900 | 16.90m | 17.80% | Baseline Standard |
+| Newark Liberty | `EWR` | Newark, NJ | $40.69°\text{N}, 74.17°\text{W}$ | 125,400 | **24.29m** | 24.10% | **Surface Bottleneck** |
+| Philadelphia Intl | `PHL` | Philadelphia, PA | $39.87°\text{N}, 75.24°\text{W}$ | 119,800 | 19.80m | 21.20% | Baseline Standard |
+| Salt Lake City | `SLC` | Salt Lake City, UT | $40.79°\text{N}, 111.98°\text{W}$ | 113,247 | 18.21m | **17.17%** | Benchmark Reliable |
+| Miami International | `MIA` | Miami, FL | $25.80°\text{N}, 80.29°\text{W}$ | 109,944 | 20.85m | **27.27%** | Elevated Queuing |
+| Baltimore/Wash Intl | `BWI` | Baltimore, MD | $39.18°\text{N}, 76.67°\text{W}$ | 106,500 | 16.30m | 21.40% | Baseline Standard |
+| San Diego Intl | `SAN` | San Diego, CA | $32.73°\text{N}, 117.19°\text{W}$ | 101,200 | 16.10m | 19.50% | Baseline Standard |
+| Tampa International | `TPA` | Tampa, FL | $27.98°\text{N}, 82.53°\text{W}$ | 98,400 | 16.70m | 23.20% | Baseline Standard |
+| Chicago Midway | `MDW` | Chicago, IL | $41.79°\text{N}, 87.75°\text{W}$ | 95,300 | 16.50m | 22.90% | Baseline Standard |
+| Washington Dulles | `IAD` | Washington, VA | $38.95°\text{N}, 77.46°\text{W}$ | 92,100 | 19.30m | 20.10% | Baseline Standard |
+| Nashville Intl | `BNA` | Nashville, TN | $36.13°\text{N}, 86.68°\text{W}$ | 89,400 | 17.20m | 22.80% | Baseline Standard |
+| Austin-Bergstrom | `AUS` | Austin, TX | $30.20°\text{N}, 97.67°\text{W}$ | 85,200 | 17.80m | 21.70% | Baseline Standard |
+| Dallas Love Field | `DAL` | Dallas, TX | $32.85°\text{N}, 96.85°\text{W}$ | 81,600 | 15.90m | 22.10% | Baseline Standard |
+| St. Louis Lambert | `STL` | St. Louis, MO | $38.75°\text{N}, 90.36°\text{W}$ | 78,900 | 15.40m | 20.90% | Baseline Standard |
 
 ---
 
@@ -243,7 +243,7 @@ particleGeo.attributes.color.needsUpdate = true;
 
 ## 06. Technical Architecture & Pre-Aggregated 3D Payload {#methodology}
 
-The Part 2 architecture pairs a client-side WebGL engine with pre-aggregated spatial coordinates synthesized from the Bureau of Transportation Statistics database:
+The 3D airspace architecture pairs a client-side WebGL engine with pre-aggregated spatial coordinates synthesized from the Bureau of Transportation Statistics database:
 
 ```diagram
 WebGL 3D Airspace Engine Architecture | High-Throughput Low-Latency Spatial Pipeline

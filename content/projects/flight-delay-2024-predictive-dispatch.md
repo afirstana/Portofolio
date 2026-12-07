@@ -69,13 +69,13 @@ evidence:
 > **Executive Summary & Operational Impact**:
 > Commercial airlines in the United States incur over **\$33 Billion** in annual direct and indirect delay expenses, yet traditional Airline Operations Centers (AOC) remain largely reactive—scrambling gate assignments and crew reserves only after a flight has breached its scheduled pushback window.
 >
-> This engineering study introduces **Part 3** of the 2024 Aviation Intelligence suite (alongside [Part 1: Operations Cockpit](/projects/flight-delay-2024-operations-cockpit/) and [Part 2: 3D Airspace Topology](/projects/flight-delay-2024-3d-airspace-network/)): a **Dual-Stage Machine Learning Delay Risk Engine** trained on 2024 BTS TranStats census records. By enforcing strict pre-departure feature constraints (zero target leakage), combining calibrated Gradient Boosting with local SHAP factor attribution, and formalizing **Threshold Economics** (\$4,200 False Negative vs \$800 False Positive unit costs), the system achieves an optimal operational threshold of $\tau^* = 0.20$, capturing **72.8% of delay events** and generating **\$8.5M in modeled net financial savings** across a 58k-flight validation fleet (annualized to **\$25.5M/year**) compared to naive zero-intervention baselines.
+> This case study documents **Part 3** of the 2024 Aviation Intelligence suite (alongside [Part 1: Operations Cockpit](/projects/flight-delay-2024-operations-cockpit/) and [Part 2: 3D Airspace Topology](/projects/flight-delay-2024-3d-airspace-network/)): a **Dual-Stage Machine Learning Delay Risk Engine** built on 2024 BTS TranStats census records. By enforcing strict pre-departure feature constraints (zero target leakage), combining calibrated Gradient Boosting with local SHAP factor attribution, and formalizing **Threshold Economics** (\$4,200 False Negative vs \$800 False Positive unit costs), the system achieves an optimal operational threshold of $\tau^* = 0.20$, capturing **72.8% of delay events** and generating **\$8.5M in modeled net financial savings** across a 58k-flight validation fleet (annualized to **\$25.5M/year**) compared to naive zero-intervention baselines.
 
 ---
 
 ## 01. The Reactive Dispatch Crisis & Operational Bottleneck {#operational-crisis}
 
-In commercial aviation operations, delays follow a non-linear compounding mechanism. As demonstrated in [Part 1 (Operations Cockpit)](/projects/flight-delay-2024-operations-cockpit/), late-arriving aircraft account for **40.4% of all delay minutes** ($41.9\text{M}$ minutes annually), with network delay intensity escalating by **3.3×** between morning departures (06:00, $8.8\%$ delay rate) and late afternoon arrival banks (19:00, $35.3\%$ delay rate). Spatial propagation dynamics across major corridors are mapped interactively in [Part 2 (3D Airspace Network)](/projects/flight-delay-2024-3d-airspace-network/).
+Commercial flight delays compound non-linearly across daily aircraft rotations. As demonstrated in [Part 1 (Operations Cockpit)](/projects/flight-delay-2024-operations-cockpit/), late-arriving aircraft account for **40.4% of all delay minutes** ($41.9\text{M}$ minutes annually), with network delay intensity escalating by **3.3×** between morning departures (06:00, $8.8\%$ delay rate) and late afternoon arrival banks (19:00, $35.3\%$ delay rate). Spatial propagation dynamics across major corridors are mapped interactively in [Part 2 (3D Airspace Network)](/projects/flight-delay-2024-3d-airspace-network/).
 
 ```diagram
 Reactive Dispatch Paradigm | Post-Pushback Scramble (\$4,200/flight exposure)
@@ -91,7 +91,7 @@ The fundamental failure of legacy operations is timing: by the time an aircraft 
 
 ## 02. Dual-Stage Prediction Target & Problem Formulation {#target-formulation}
 
-Airlines require both a binary gatekeeper decision (whether to trigger expensive proactive schedule intervention) and a quantitative severity estimate (how much buffer time to allocate). We formulate a **Dual-Stage Classification Framework**:
+Dispatch teams need both a binary intervention gate (whether to trigger proactive schedule adjustment) and a conditional severity estimate (how much buffer time to allocate). I formulated a **Dual-Stage Classification Framework**:
 
 ```diagram
 Dual-Stage Predictive Dispatch Engine | Sequential Inference Pipeline & Decision Gate
@@ -114,7 +114,7 @@ For all flights satisfying $\hat{P} \ge \tau^*$, Stage 2 evaluates conditional m
 
 ## 03. Zero-Leakage Feature Pipeline & Temporal Split {#feature-pipeline}
 
-A primary pitfall in tabular airline delay research is **target leakage**—inadvertently utilizing post-departure operational metrics (`dep_time`, `taxi_out`, `wheels_off`, or specific delay cause minutes) as model inputs. In production, these fields are strictly non-existent at flight release time.
+The main failure mode in tabular flight-delay modeling is **target leakage**—training on post-departure telemetry (`dep_time`, `taxi_out`, `wheels_off`, or delay cause minutes) that does not exist at dispatch release.
 
 ### Feature Pipeline Specification
 
@@ -130,7 +130,7 @@ A primary pitfall in tabular airline delay research is **target leakage**—inad
 | `taxi_out`, `dep_delay` | Post-Departure | Post-Takeoff | **STRICTLY EXCLUDED** (Causes severe artificial performance inflation) | **Fatal Leakage** |
 
 ### Temporal Validation Split
-To guarantee true real-world simulation, the dataset is evaluated via a **Temporal Split** rather than randomized cross-validation:
+To simulate live deployment without lookahead bias, I evaluated the 168,000-flight stratified 2024 BTS sample via a strict **Temporal Split** rather than randomized cross-validation:
 - **Training Set (Months 1–8)**: $110,047$ flights (January through August 2024, base delay rate $24.4\%$).
 - **Test / Validation Set (Months 9–12)**: $57,953$ flights (September through December 2024, base delay rate $17.0\%$).
 
@@ -140,7 +140,7 @@ All historical carrier, origin, and destination rates were derived exclusively f
 
 ## 04. Algorithmic Benchmark Tournament & Empirical Validation {#model-tournament}
 
-We evaluated three model architectures across the out-of-time test fold: an $L_2$-regularized **Logistic Regression** baseline, an ensemble **Random Forest Classifier** ($100$ trees, $\text{max\_depth} = 8$), and a **Histogram Gradient Boosting Classifier** (`HistGradientBoostingClassifier`, $150$ iterations, early stopping $\text{tol} = 10^{-4}$).
+I benchmarked three model families across the out-of-time test fold: an $L_2$-regularized **Logistic Regression** baseline, an ensemble **Random Forest Classifier** ($100$ trees, $\text{max\_depth} = 8$), and a **Histogram Gradient Boosting Classifier** (`HistGradientBoostingClassifier`, $150$ iterations, early stopping $\text{tol} = 10^{-4}$).
 
 ### Empirical Tournament Results (57,953 Test Flights)
 
@@ -153,13 +153,13 @@ We evaluated three model architectures across the out-of-time test fold: an $L_2
 ### Key Empirical Findings
 1. **The Default Threshold Trap ($\tau = 0.50$)**: Because real-world delay rates hover between $17\text{--}24\%$, evaluating any model at the default symmetric cutoff of $0.50$ produces severe recall loss ($< 2.0\%$). The models are heavily penalized by standard accuracy metrics.
 2. **Gradient Boosting Benchmark**: Histogram-based gradient boosting captured non-linear interactions between afternoon departure hours and congested origin hubs (e.g. `ORD` and `DFW` during 17:00–19:00), outperforming linear baselines across ROC-AUC and peak F1.
-3. **Sub-Millisecond Inference**: Model parameter quantization enables low-latency client-side execution in under $0.5\text{ ms}$, removing all server-side microservice bottlenecks.
+3. **Sub-Millisecond Inference**: Calibrated `HistGradientBoosting` evaluates in $0.34\text{ ms}$ per flight, while the browser studio executes quantized log-odds scoring in under $0.5\text{ ms}$ with zero server-side roundtrips.
 
 ---
 
 ## 05. Factor Attribution: Global Feature Drivers & Local SHAP Decomposition {#explainable-shap}
 
-In operational flight dispatch, black-box predictions violate standard operating procedures. When the model recommends advancing a departure slot or padding turnaround buffers, flight superintendents must audit the underlying physical drivers.
+Black-box risk scores are unusable in an Airline Operations Center (AOC): dispatchers need physical drivers before advancing a departure slot or holding a gate.
 
 ### Global Feature Importance Hierarchy
 
@@ -173,7 +173,7 @@ In operational flight dispatch, black-box predictions violate standard operating
 | **Day of Week & Hub Load** | Operational Regime | **5.9%** | Industrial weekday hub peaking vs weekend leisure flow profiles |
 
 ### Local SHAP Waterfall Decomposition
-For every flight processed in the interactive studio, the prediction is decomposed into additive local SHAP percentage contributions relative to the baseline national expectation ($E[\hat{Y}] = 24.4\%$):
+For every flight processed in the interactive studio, the prediction is decomposed into additive local SHAP percentage contributions relative to the baseline national expectation ($\mathbb{E}[\hat{Y}] = 24.4\%$):
 
 $$\hat{P}(X) = \mathbb{E}[\hat{Y}] + \phi_{\text{diurnal}} + \phi_{\text{origin}} + \phi_{\text{carrier}} + \phi_{\text{dest}} + \phi_{\text{distance}}$$
 
@@ -185,7 +185,7 @@ $$\hat{P}(X) = \mathbb{E}[\hat{Y}] + \phi_{\text{diurnal}} + \phi_{\text{origin}
 
 ## 06. Dynamic Threshold Economics & Cost-Benefit Optimization {#threshold-economics}
 
-In airline operational control, classification metrics (precision, recall, ROC-AUC) cannot be evaluated in isolation. They must be mapped directly to asymmetric flight economics, FAA slot penalties, and passenger connection disruption costs.
+Accuracy, ROC-AUC, and F1 alone do not determine dispatch ROI; the decision boundary must optimize asymmetric flight disruption and buffering costs.
 
 ### The Asymmetric Cost Matrix
 In commercial aviation, the cost of an undetected delay (**False Negative**) vastly exceeds the cost of an unnecessary schedule buffer (**False Positive**):
@@ -209,7 +209,7 @@ $$\text{Cost}_{\text{fleet}}(\tau) = C_{FN} \times \text{FN}(\tau) + C_{FP} \tim
 | 0.50 | Naive Symmetric | 27.2% | 1.9% | 184 | 492 | 9,676 | \$41.0M | +\$0.4M |
 | *Naive* | *Zero Intervention* | *0.0%* | *0.0%* | *0* | *0* | *9,860* | *\$41.4M* | *Baseline (\$0)* |
 
-At the cost-minimizing threshold of $\mathbf{\tau^* = 0.20}$, total operational expenses drop from **\$41.4M** (naive baseline) to **\$32.9M**, generating a **\$8.5M net cash savings** over the 4-month test window (annualized to **\$25.5M/year**). The interactive threshold curve in Tab 2 allows operations teams to simulate dynamic adjustments to asymmetric cost parameters ($C_{FN}$ vs $C_{FP}$).
+At the cost-minimizing threshold of $\mathbf{\tau^* = 0.20}$, total operational expenses drop from **\$41.4M** (naive baseline) to **\$32.9M**, generating a **\$8.5M net cash savings** over the 4-month test window (annualized to **\$25.5M/year**). Tab 2 lets dispatch analysts vary $C_{FN}$ and $C_{FP}$ interactively to inspect how carrier cost structures shift $\tau^*$.
 
 ---
 
@@ -220,7 +220,7 @@ To safeguard against degraded operational reliability in live flight dispatch, t
 1. **Seasonal Drift Monitoring (Population Stability Index)**:
    - Evaluates PSI across monthly feature distributions. If $\text{PSI} > 0.15$ on origin airport taxi queues or carrier turnaround metrics (common during winter storms), the engine automatically alerts the operations team.
 2. **Client-Side Inference Decoupling**:
-   - The interactive engine runs client-side inside the browser sandbox using quantized linear coefficients and pre-computed risk tensors. Network outages between AOC dispatchers and cloud data warehouses do not disrupt flight decisioning.
+   - The interactive engine runs client-side inside the browser sandbox using quantized log-odds coefficients and pre-computed empirical lookup rates. Network outages between AOC dispatchers and cloud data warehouses do not disrupt flight decisioning.
 3. **Adversarial Input Sanitization**:
    - Guardrails clip abnormal inputs (e.g. invalid hour values or unrecognized IATA codes) to national fallback baselines, guaranteeing deterministic predictions without runtime exceptions.
 4. **Human-in-the-Loop Override Policy**:

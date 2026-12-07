@@ -63,8 +63,8 @@ const LESSONS_DATA: LessonCardItem[] = [
     executiveSummary:
       "Monolithic dashboards paralyze operators. Decoupling specialized consoles slashes mean time to incident resolution.",
     rationale:
-      "Combining macro executive portfolios, ATM hardware logs, teller slips, and cyber bot logs into one cluttered screen slows down response teams. Structuring 5 independent standalone consoles tailored specifically for CROs, ATM managers, Branch supervisors, and AML investigators accelerates incident triage.",
-    operationalRule: "5 Dedicated Standalone Consoles",
+      "Combining macro executive portfolios, ATM hardware logs, teller slips, and cyber bot logs into one cluttered screen slows down response teams. Structuring 6 independent standalone consoles tailored specifically for CROs, regional managers, ATM leads, Branch supervisors, and AML investigators accelerates incident triage.",
+    operationalRule: "6 Dedicated Standalone Consoles",
     businessOutcome: "4.2x Faster Mean Time to Resolution (MTTR)"
   }
 ];
@@ -78,7 +78,7 @@ export function HighImpactLessonsCards({ lessons }: { lessons?: string[] }) {
           <div className="lessons-pill-tag">
             <span>EXECUTIVE STRATEGY &amp; GOVERNANCE</span>
           </div>
-          <h3 className="lessons-readable-h3">09. Strategic Engineering &amp; Governance Lessons</h3>
+          <h3 className="lessons-readable-h3">12. Strategic Engineering &amp; Governance Lessons</h3>
           <p className="lessons-readable-sub">
             Key architectural principles and risk-management lessons derived from analyzing 2,512 banking operations across the 8-point SQL surveillance engine.
           </p>

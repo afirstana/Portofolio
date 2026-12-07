@@ -17,7 +17,7 @@ export function BehavioralAmlDashboard() {
       <div className="fraud-dashboard-header">
         <div className="fraud-header-top mono">
           <div className="hud-badge">
-            <strong>04. CUSTOMER BEHAVIORAL &amp; AML RISK PROFILING CONSOLE</strong>
+            <strong>05. CUSTOMER BEHAVIORAL &amp; AML RISK PROFILING CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
             <span className="hud-local-tag">100% LOCAL-FIRST</span>

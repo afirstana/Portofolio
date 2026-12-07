@@ -90,7 +90,7 @@ evidence:
 
 ## 01. Problem Architecture & Commercial Underwriting Bottlenecks
 
-Financing high-value capital assets—such as 20-ton hydraulic excavators, off-highway dump trucks, and track-type bulldozers—presents fundamentally distinct credit risk characteristics compared to retail consumer lending. Single contract exposures routinely range between **\$80,000 and \$500,000 USD** (equivalent to IDR 1.2B to 7.5B), creating high loss concentration per default event:
+Financing capital assets—such as 20-ton hydraulic excavators, off-highway dump trucks, and track-type bulldozers—carries concentrated single-ticket exposure (**\$80,000 to \$500,000 USD**, or IDR 1.2B to 7.5B per facility):
 
 ```
 [Contractor Application]
@@ -114,27 +114,27 @@ Financing high-value capital assets—such as 20-ton hydraulic excavators, off-h
 [IFRS 9 Expected Loss]    ────► EL = PD * LGD * EAD ──► [Credit Committee Memo (NAK)]
 ```
 
-In volatile emerging-market resource economies, financiers face three systemic failure modes:
-1. **Commodity Price Vulnerability**: Contractor operating margins contract sharply when thermal coal prices (ESDM HBA) or palm oil benchmark prices dip, depressing Debt Service Coverage Ratios (**DSCR**) below the 1.0x break-even point.
-2. **Hidden Leverage in Stated Income**: Retail credit bureaus frequently report raw monthly debt obligations as debt ratios when income is omitted, introducing massive distortion if left unnormalized.
-3. **Depreciation vs Amortization Mismatch**: Heavy machinery experiences steep initial operational wear (~15% annual market depreciation). Without front-loaded down payments ($\ge 20\%$) and linear principal amortization, asset recovery values plunge below outstanding debt balances during foreclosure.
+In cyclical commodity markets, equipment lenders face three structural failure modes:
+1. **Commodity Margin Compression**: Contractor cash flows contract sharply when thermal coal (**ESDM HBA**) or palm oil benchmarks fall, pushing Debt Service Coverage Ratios (**DSCR**) below the 1.0x break-even threshold.
+2. **Stated-Income Leverage Distortion**: Credit bureaus frequently report raw monthly obligations as debt-to-income ratios when verified income is missing, inflating leverage if left unnormalized.
+3. **Depreciation vs. Amortization Mismatch**: Heavy machinery depreciates ~15% annually on a declining-balance curve. Without front-loaded down payments ($\ge 20\%$) and linear principal paydown, liquidation value drops below outstanding loan principal during foreclosure.
 
 ---
 
 ## 02. Dataset Integrity & Anomaly Guard (GiveMeSomeCredit 150k Cohort)
 
-The underwriting pipeline operates on the complete **150,000 borrower records** from GiveMeSomeCredit, evaluating binary default risk (`SeriousDlqin2yrs` = 90+ days past due or charge-off within 24 months). Exploratory audits revealed two severe data anomalies requiring strict feature guards:
+The underwriting pipeline evaluates **150,000 borrower records** from GiveMeSomeCredit on 24-month severe delinquency (`SeriousDlqin2yrs`, 90+ days past due or charge-off). Exploratory profiling isolated a high-risk bureau exception cohort requiring explicit feature guards:
 
 ### The 96/98 Delinquency Error Code Cohort
-A subset of **269 borrowers** exhibited extreme delinquency counts of $96$ or $98$ across all past-due columns (`NumberOfTime30-59DaysPastDueNotWorse`, `NumberOfTime60-89DaysPastDueNotWorse`, `NumberOfTimes90DaysLate`). Rather than legitimate incident counts, these represent credit bureau processing exception codes. 
+A subset of **269 borrowers** recorded sentinel codes $96$ or $98$ across all past-due counters (`NumberOfTime30-59DaysPastDueNotWorse`, `NumberOfTime60-89DaysPastDueNotWorse`, `NumberOfTimes90DaysLate`). Rather than actual incident counts, these encode bureau exception flags.
 
-| Debitur Segment | Sample Size ($N$) | Mean Default Rate | Risk Multiplier | Underwriting Treatment |
+| Debtor Segment | Sample Size ($N$) | Mean Default Rate | Risk Multiplier | Underwriting Treatment |
 | :--- | :---: | :---: | :---: | :--- |
 | **Standard Borrowers** | 149,731 | 6.60% | 1.00x | Standard Scorecard Rating |
 | **Anomaly Code (96/98)** | 269 | 54.65% | 8.28x | High-Risk Flag / Manual Audit |
 | **Entire Population** | 150,000 | 6.68% | 1.01x | Baseline Benchmark |
 
-Because the default rate for this anomaly group is **54.65%** (more than 8 times the population baseline), dropping these rows would erase critical credit risk signal. The pipeline creates a dedicated binary feature `is_delinquency_error_code = 1` while capping the numeric counters at the 99th percentile ($5$).
+Because this cohort exhibits a **54.65% default rate** (8.28x baseline), dropping those rows would discard critical risk signal. The feature pipeline isolates `is_delinquency_error_code = 1` as a dedicated binary indicator while winsorizing numeric delinquency counters at the 99th percentile ($5$).
 
 ![Credit Bureau 96/98 Anomaly Default Multiplier](/evidence/credit-risk/bureau_96_98_anomaly_comparison.png)
 
@@ -152,24 +152,24 @@ Revolving Utilization Distribution:
 
 Institutional commercial underwriting synthesizes qualitative business governance with structured quantitative ratio analysis across the **Five Cs of Credit**:
 
-### A. Character (Biro Kredit & Integritas Rekam Jejak)
+### A. Character (Credit Bureau & Delinquency Track Record)
 Measures willingness to pay via past delinquency severity. A composite delinquency penalty index isolates repeated short-term arrears from chronic non-performance:
 $$\text{Penalty Index} = (1.0 \times \text{DPD}_{30-59}) + (2.5 \times \text{DPD}_{60-89}) + (5.0 \times \text{DPD}_{90+}) + (15.0 \times \text{ErrorCode}_{96/98})$$
 
-### B. Capacity (Kapasitas Pembayaran Arus Kas)
+### B. Capacity (Operating Cash Flow Coverage)
 Evaluates whether project revenues sufficiently service debt amortizations. The primary hurdle is the **Debt Service Coverage Ratio (DSCR)**:
 $$\text{DSCR} = \frac{\text{Net Operating Cash Flow}}{\text{Total Monthly Debt Service}} = \frac{\text{Monthly Revenue} - \text{Operating Expenses}}{\text{Existing Debt} + \text{New Lease Installment}}$$
-*Target Standard*: $\text{DSCR} \ge 1.15\times$ under baseline operations; $\text{DSCR} \ge 1.00\times$ under stress testing.
+*Target Standard*: $\text{DSCR} \ge 1.15\text{x}$ under baseline operations; $\text{DSCR} \ge 1.00\text{x}$ under stress testing.
 
-### C. Capital (Struktur Permodalan & Leverage)
+### C. Capital (Balance Sheet Solvency & Leverage)
 Measures balance sheet solvency and owner equity skin-in-the-game via the **Debt to Equity Ratio (DER)**:
 $$\text{DER} = \frac{\text{Total Liabilities}}{\text{Tangible Net Worth}} = \frac{\text{Short-Term Debt} + \text{Long-Term Debt}}{\text{Total Assets} - \text{Total Liabilities}}$$
-*Target Standard*: $\text{DER} \le 2.00\times$ for mining and agro contractors; hard stop at $2.50\times$.
+*Target Standard*: $\text{DER} \le 2.00\text{x}$ for mining and agro contractors; hard stop at $2.50\text{x}$.
 
-### D. Collateral (Agresi Depresiasi & Perlindungan Agunan)
-Guarantees secondary asset recovery. **Collateral Coverage Ratio (CCR)** is calibrated at origination ($Month = 0$) and monitored over the 36-month amortization window:
+### D. Collateral (Asset Depreciation & Recovery Coverage)
+Guarantees secondary asset recovery. **Collateral Coverage Ratio (CCR)** is calibrated at origination ($t = 0$) and tracked across the 36-month amortization window:
 $$\text{CCR}_t = \frac{\text{Appraised Equipment Market Value}_t}{\text{Outstanding Loan Principal}_t}$$
-Assuming a standard $15\%$ annual declining balance equipment depreciation rate:
+Assuming a standard $15\%$ annual declining-balance equipment depreciation rate:
 $$\text{Market Value}_t = \text{Invoice}_0 \times (1 - 0.15)^{\frac{t}{12}}$$
 
 | Amortization Timeline | Appraised Unit Value | Remaining Principal | Collateral Coverage (CCR) | Secondary Liquidity State |
@@ -180,7 +180,7 @@ $$\text{Market Value}_t = \text{Invoice}_0 \times (1 - 0.15)^{\frac{t}{12}}$$
 | **Month 24 (2.0 Years)** | \$72,250 | \$26,667 | 270.9% | Minimal Lender Exposure |
 | **Month 36 (Maturity)** | \$61,412 | \$0 | Fully Amortized | Option to Purchase / Title Transfer |
 
-### E. Condition (Kondisi Makroekonomi & Siklus Komoditas)
+### E. Condition (Macroeconomic & Commodity Cycle Exposure)
 Stresses debtor cash flows against volatility in the **Harga Batubara Acuan (ESDM HBA)** and **Crude Palm Oil (CPO)** benchmark indices.
 
 ---
@@ -251,7 +251,7 @@ Historical ESDM HBA Coal Price vs Heavy Equipment NPL Correlation:
 
 ![Macroeconomic Stress Testing by Sector](/evidence/credit-risk/pd_per_sektor.png)
 
-Because mining contractors bear high fixed operating expenses (diesel fuel, equipment maintenance, haul road maintenance), a **-20% drop in coal prices** triggers an average **-13% contraction in net operating cash flows**, reducing debt service coverage and escalating default risk by $1.75\times$.
+Because mining contractors carry high fixed operating overhead (diesel fuel, undercarriage maintenance, haul road upkeep), a **-20% drop in coal prices** drives an average **-13% contraction in net operating cash flows**, compressing DSCR and amplifying default risk by $1.75\text{x}$.
 
 ---
 
@@ -269,15 +269,15 @@ Where:
 - **EAD (Exposure at Default)**: Outstanding principal plus accrued interest at default.
 
 For a prime four-unit excavator facility (\$320,000 USD / IDR 4.8B exposure) with $\text{PD} = 1.82\%$ and $\text{LGD} = 25.0\%$:
-$$\text{Expected Loss} = 0.0182 \times 0.250 \times \text{IDR 4.800.000.000} = \text{IDR 21.840.000 (0.455% of EAD)}$$
+$$\text{Expected Loss} = 0.0182 \times 0.250 \times \text{IDR } 4,800,000,000 = \text{IDR } 21,840,000 \text{ (0.455\% of EAD)}$$
 
 ---
 
 ## 07. Production Implementation & Credit Committee Workflow Integration
 
-The engine is engineered as a zero-dependency, type-safe TypeScript underwriting library ([`lib/credit-risk.ts`](file:///c:/Users/HYPE%20AMD/Documents/FILE/PROJECT/PORTOFOLIO/01.%20Vercel/project/lib/credit-risk.ts)) integrated into an interactive web cockpit ([`components/CreditAnalystStudio.tsx`](file:///c:/Users/HYPE%20AMD/Documents/FILE/PROJECT/PORTOFOLIO/01.%20Vercel/project/components/CreditAnalystStudio.tsx)) and validated by automated regression tests ([`lib/credit-risk.test.ts`](file:///c:/Users/HYPE%20AMD/Documents/FILE/PROJECT/PORTOFOLIO/01.%20Vercel/project/lib/credit-risk.test.ts)).
+The underwriting engine runs as a zero-dependency TypeScript library ([`lib/credit-risk.ts`](file:///c:/Users/HYPE%20AMD/Documents/FILE/PROJECT/PORTOFOLIO/01.%20Vercel/project/lib/credit-risk.ts)), rendered through [`components/CreditAnalystStudio.tsx`](file:///c:/Users/HYPE%20AMD/Documents/FILE/PROJECT/PORTOFOLIO/01.%20Vercel/project/components/CreditAnalystStudio.tsx) and verified with Vitest regression suites ([`lib/credit-risk.test.ts`](file:///c:/Users/HYPE%20AMD/Documents/FILE/PROJECT/PORTOFOLIO/01.%20Vercel/project/lib/credit-risk.test.ts)).
 
-The automated workflow transforms credit origination:
-1. **Instant Ratio Screening**: As underwriting analysts input balance sheet figures, DSCR, DER, and CCR Day 0 compliance flags update in real time.
-2. **Dynamic Risk-Based Pricing**: Rather than flat interest margins, interest rates scale automatically with debtor scorecard rating tiers ($10.75\%$ for AAA up to $14.50\%$ for BBB).
-3. **Automated Credit Memorandum Generation**: Generates compliant Nota Analisis Kredit (NAK) summaries ready for instant review and export by Credit Committee executives.
+Key production workflow upgrades:
+1. **Real-Time Covenant Screening**: DSCR, DER, and Day 0 CCR compliance flags recompute instantaneously as analysts adjust unit counts, down payments, and tenor.
+2. **Risk-Based Margin Pricing**: Interest rates scale with debtor rating tiers ($10.75\%$ for AAA up to $14.50\%$ for BBB), aligning spread with expected credit loss.
+3. **Structured Committee Memos**: Generates standardized Nota Analisis Kredit (NAK) summaries with rating tier, stressed PD, and IFRS 9 provisions ready for committee sign-off.

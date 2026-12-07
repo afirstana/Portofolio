@@ -69,7 +69,7 @@ evidence:
 Cancer accounts for approximately **1 in 6 deaths globally**. Controlling for population aging reveals significant divergence between raw mortality counts and age-standardized biological risk:
 
 | Global Epidemiological Metric | 1990 Baseline | 2019 Baseline | 30-Year Delta | Clinical & Public Health Significance |
-| :--- | :--- | :--- | :--- | :--- |
+| :--- | ---: | ---: | :---: | :--- |
 | **Global Absolute Fatalities** | 5.52 Million | 9.67 Million | **+75.32%** ▲ | Driven by demographic expansion and aging population cohorts |
 | **Age-Standardized Rate (ASDR)** | 147.93 / 100k | 125.41 / 100k | **-15.22%** ▼ | **True age-adjusted biological risk is falling globally** |
 | **Leading Global Malignancy** | Lung (1.07M) | Lung (2.04M) | **+91.77%** ▲ | Single most lethal neoplasm worldwide |
@@ -102,7 +102,7 @@ flowchart LR
 Absolute global cancer fatalities expanded across nearly every major organ site due to increased life expectancy:
 
 | Malignancy Site / Neoplasm | 1990 Global Deaths | 2019 Global Deaths | 30-Year Growth | 2019 Share (%) |
-| :--- | :--- | :--- | :--- | :--- |
+| :--- | ---: | ---: | :---: | ---: |
 | **1. Lung & Bronchus** | 1,065,139 | 2,042,640 | **+91.77%** ▲ | 21.12% |
 | **2. Colorectal** | 518,126 | 1,085,797 | **+109.56%** ▲ | 11.23% |
 | **3. Stomach** | 788,317 | 957,002 | **+21.40%** ▲ | 9.90% |
@@ -126,7 +126,7 @@ Absolute global cancer fatalities expanded across nearly every major organ site 
 Evaluating 2019 Age-Standardized Death Rates across 204 sovereign nations reveals distinct geographic risk clustering:
 
 | Rank | Sovereign Nation | Region / Geographic Belt | 2019 ASDR (/100k) | vs Global Baseline (125.4) | Primary Epidemiological Driver |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| :---: | :--- | :--- | ---: | :---: | :--- |
 | **#01** | **Hungary** | Eastern Europe | **208.52 / 100k** | **+66.27%** ▲ | Historical male smoking & delayed oncology presentation |
 | **#02** | **Mongolia** | East Asia | **204.14 / 100k** | **+62.78%** ▲ | High Hepatitis B/C prevalence & highest global liver cancer ASDR |
 | **#03** | **Serbia** | Southeastern Europe | **198.86 / 100k** | **+58.57%** ▲ | Elevated lung & colorectal burdens; high per-capita smoking |
@@ -145,7 +145,7 @@ Evaluating 2019 Age-Standardized Death Rates across 204 sovereign nations reveal
 The top 3 cancer sites (**Lung, Colorectal, Stomach**) account for **42.2% of all cancer deaths worldwide**:
 
 | Cancer Site Category | 2019 Global Deaths | Global Mortality Share | Primary Etiological & Risk Factor |
-| :--- | :--- | :--- | :--- |
+| :--- | ---: | ---: | :--- |
 | **Lung & Bronchus** | 2,042,640 | **21.12%** | Direct tobacco smoking & environmental PM2.5 particulates |
 | **Colorectal** | 1,085,797 | **11.23%** | Processed dietary patterns, metabolic obesity & screening latency |
 | **Stomach** | 957,002 | **9.90%** | *Helicobacter pylori* infection, dietary sodium & preservation nitrates |
@@ -161,7 +161,7 @@ Evaluating **GDP per Capita (\$PPP)** against **Age-Standardized Death Rates** a
 $$\text{ASDR} = \beta_0 + \beta_1 \ln(\text{GDP}) + \epsilon$$
 
 | Income Tier & GDP Range | Observed ASDR Range | Epidemiological Mechanism | Public Health Interpretation |
-| :--- | :--- | :--- | :--- |
+| :--- | :---: | :--- | :--- |
 | **Tier 1: Low-Income (< \$5,000)** | `100 – 120 / 100k` | Diagnostic under-reporting & infectious disease competition | Younger median age; infectious diseases mask underlying oncological incidence. |
 | **Tier 2: Industrializing (\$10k – \$40k)** | `160 – 210 / 100k` | Rapid lifestyle shift & elevated behavioral risks | Increased tobacco & sedentary exposure without proportional early screening. |
 | **Tier 3: High-Income (> \$50,000)** | `110 – 130 / 100k` | Universal screening & therapeutic innovation | High incidence offset by early mammography, colonoscopy, and targeted therapies. |
@@ -173,7 +173,7 @@ $$\text{ASDR} = \beta_0 + \beta_1 \ln(\text{GDP}) + \epsilon$$
 Based on CONCORD-3 clinical registry data covering 59 nations:
 
 | Malignancy Type | Global Mean 5-Yr Survival | High-Performing Benchmark | Low-Performing Registry | Key Clinical Determinant |
-| :--- | :--- | :--- | :--- | :--- |
+| :--- | :---: | :--- | :--- | :--- |
 | **1. Testicular** | **95.2%** | USA (96.8%) | India (82.1%) | Cisplatin chemotherapy responsiveness |
 | **2. Thyroid** | **89.4%** | Japan (92.5%) | Brazil (78.2%) | Early indolent nodule ultrasound detection |
 | **3. Prostate** | **86.5%** | USA (98.0%) | Poland (72.4%) | PSA screening & anti-androgen therapies |

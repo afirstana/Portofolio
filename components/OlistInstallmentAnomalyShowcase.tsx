@@ -264,7 +264,7 @@ export function OlistInstallmentAnomalyShowcase() {
 
           <div style={{ backgroundColor: "var(--panel)", padding: "8px 10px", borderRadius: 3, border: "1px solid var(--line)" }}>
             <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)", display: "block" }}>AVERAGE ORDER VALUE</span>
-            <strong style={{ fontSize: 16, color: activeRow.isAnomaly ? "var(--accent)" : "#38bdf8", fontFamily: "monospace" }}>
+            <strong style={{ fontSize: 16, color: activeRow.isAnomaly ? "var(--accent)" : "#0284c7", fontFamily: "monospace" }}>
               R$ {activeRow.aov.toFixed(2)}
             </strong>
             <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)", display: "block" }}>mean basket size</span>
@@ -307,7 +307,7 @@ export function OlistInstallmentAnomalyShowcase() {
               <p style={{ margin: 0, color: "var(--ink)", fontSize: 12, lineHeight: 1.5, marginBottom: 8 }}>
                 {rc.desc}
               </p>
-              <span className="mono" style={{ fontSize: 9, color: "#38bdf8", display: "block" }}>
+              <span className="mono" style={{ fontSize: 9, color: "#0284c7", display: "block" }}>
                 → {rc.impact}
               </span>
             </div>

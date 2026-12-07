@@ -200,13 +200,13 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                 top: "10px",
                 right: "10px",
                 zIndex: 2,
-                backgroundColor: "rgba(0, 0, 0, 0.8)",
-                border: "1px solid var(--accent, #3b82f6)",
+                backgroundColor: "rgba(15, 23, 42, 0.88)",
+                border: "1px solid rgba(96, 165, 250, 0.65)",
                 padding: "3px 8px",
                 borderRadius: "3px",
                 fontFamily: "var(--font-mono), monospace",
                 fontSize: "10px",
-                color: "var(--accent, #60a5fa)",
+                color: "#93c5fd",
                 display: "flex",
                 alignItems: "center",
                 gap: "5px",
@@ -216,7 +216,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
               <span>INTERACTIVE</span>
             </div>
 
-            <div style={{ position: "relative", overflow: "hidden", backgroundColor: "#0b0c10" }}>
+            <div style={{ position: "relative", overflow: "hidden", backgroundColor: "var(--surface)" }}>
               <img
                 src={item.image}
                 alt={item.alt}
@@ -263,7 +263,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
             overflow: "hidden",
             animation: "fadeIn 0.2s ease-out",
             fontFamily: "var(--font-sans), Arial, Helvetica, sans-serif",
-            color: "var(--ink)",
+            color: "#f8fafc",
           }}
         >
           {/* Modal Header Bar */}
@@ -272,6 +272,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
               padding: "12px 20px",
               borderBottom: "1px solid var(--line)",
               backgroundColor: "var(--panel)",
+              color: "var(--ink)",
               display: "flex",
               flexWrap: "wrap",
               justifyContent: "space-between",
@@ -285,8 +286,8 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                   fontFamily: "var(--font-mono), monospace",
                   fontSize: "11px",
                   padding: "3px 8px",
-                  backgroundColor: "rgba(59, 130, 246, 0.15)",
-                  color: "#60a5fa",
+                  backgroundColor: "#1e40af",
+                  color: "#f8fafc",
                   borderRadius: "2px",
                   fontWeight: 600,
                 }}
@@ -444,7 +445,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                 </div>
               ) : (
                 /* LIVE INTERACTIVE VISUALIZERS (100% Faithful to Matplotlib / Seaborn Source Charts) */
-                <div style={{ width: "100%", maxWidth: "880px", backgroundColor: "var(--panel)", border: "1px solid var(--line)", borderRadius: "4px", padding: "18px 22px" }}>
+                <div style={{ width: "100%", maxWidth: "880px", backgroundColor: "var(--panel)", color: "var(--ink)", border: "1px solid var(--line)", borderRadius: "4px", padding: "18px 22px" }}>
                   
                   {/* ========================================================= */}
                   {/* SLOT 01: EXACT KURVA ROC INTERACTIVE VISUALIZER          */}
@@ -492,12 +493,12 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           <g key={`grid-${t}`}>
                             <line x1={65 + t * 495} y1="30" x2={65 + t * 495} y2="270" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
                             <line x1="65" y1={270 - t * 240} x2="560" y2={270 - t * 240} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
-                            <text x={65 + t * 495} y="288" fill="var(--muted)" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">{t.toFixed(1)}</text>
-                            <text x="52" y={274 - t * 240} fill="var(--muted)" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="end">{t.toFixed(1)}</text>
+                            <text x={65 + t * 495} y="288" fill="#cbd5e1" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">{t.toFixed(1)}</text>
+                            <text x="52" y={274 - t * 240} fill="#cbd5e1" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="end">{t.toFixed(1)}</text>
                           </g>
                         ))}
-                        <text x="65" y="288" fill="var(--muted)" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">0.0</text>
-                        <text x="52" y="274" fill="var(--muted)" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="end">0.0</text>
+                        <text x="65" y="288" fill="#cbd5e1" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">0.0</text>
+                        <text x="52" y="274" fill="#cbd5e1" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="end">0.0</text>
 
                         {/* Diagonal Reference Line (Random Chance) */}
                         <line x1="65" y1="270" x2="560" y2="30" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="5 5" />
@@ -544,20 +545,20 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
 
                         {/* Chart Legend Box */}
                         <g transform="translate(300, 185)">
-                          <rect x="0" y="0" width="250" height="75" fill="rgba(12, 14, 20, 0.88)" stroke="var(--line)" rx="3" />
+                          <rect x="0" y="0" width="250" height="75" fill="rgba(12, 14, 20, 0.88)" stroke="rgba(148, 163, 184, 0.35)" rx="3" />
                           <line x1="12" y1="18" x2="35" y2="18" stroke="#059669" strokeWidth="3" />
-                          <text x="42" y="21" fill="var(--ink)" fontSize="10" fontFamily="var(--font-mono), monospace">HistGradientBoosting (AUC = 0.8688, KS = 58.5%)</text>
+                          <text x="42" y="21" fill="#f8fafc" fontSize="10" fontFamily="var(--font-mono), monospace">HistGradientBoosting (AUC = 0.8688, KS = 58.5%)</text>
                           <line x1="12" y1="38" x2="35" y2="38" stroke="#2563eb" strokeWidth="2.5" />
-                          <text x="42" y="41" fill="var(--ink)" fontSize="10" fontFamily="var(--font-mono), monospace">Logistic Regression (AUC = 0.8615, KS = 56.1%)</text>
+                          <text x="42" y="41" fill="#f8fafc" fontSize="10" fontFamily="var(--font-mono), monospace">Logistic Regression (AUC = 0.8615, KS = 56.1%)</text>
                           <line x1="12" y1="58" x2="35" y2="58" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 4" />
-                          <text x="42" y="61" fill="var(--muted)" fontSize="10" fontFamily="var(--font-mono), monospace">Random Chance (AUC = 0.50)</text>
+                          <text x="42" y="61" fill="#cbd5e1" fontSize="10" fontFamily="var(--font-mono), monospace">Random Chance (AUC = 0.50)</text>
                         </g>
 
                         {/* Axes Titles */}
-                        <text x="312" y="315" fill="var(--ink)" fontSize="11" fontFamily="inherit" textAnchor="middle" fontWeight="600">
+                        <text x="312" y="315" fill="#f8fafc" fontSize="11" fontFamily="inherit" textAnchor="middle" fontWeight="600">
                           False Positive Rate (1 - Specificity)
                         </text>
-                        <text x="-150" y="24" fill="var(--ink)" fontSize="11" fontFamily="inherit" textAnchor="middle" transform="rotate(-90)" fontWeight="600">
+                        <text x="-150" y="24" fill="#f8fafc" fontSize="11" fontFamily="inherit" textAnchor="middle" transform="rotate(-90)" fontWeight="600">
                           True Positive Rate (Sensitivity / Recall)
                         </text>
                       </svg>
@@ -632,7 +633,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           return (
                             <g key={`grid-x-${val}`}>
                               <line x1={xPos} y1="20" x2={xPos} y2="340" stroke={val === 0 ? "rgba(255,255,255,0.4)" : "rgba(255,255,255,0.06)"} strokeWidth={val === 0 ? 1.5 : 1} strokeDasharray={val === 0 ? "3 3" : "2 2"} />
-                              <text x={xPos} y="358" fill={val === 0 ? "var(--ink)" : "var(--muted)"} fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
+                              <text x={xPos} y="358" fill={val === 0 ? "#f8fafc" : "#cbd5e1"} fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
                                 {val > 0 ? `+${val.toFixed(1)}` : val.toFixed(1)}
                               </text>
                             </g>
@@ -659,7 +660,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                               <text
                                 x="232"
                                 y={y + 11}
-                                fill={isHovered ? "#60a5fa" : "var(--ink)"}
+                                fill={isHovered ? "#60a5fa" : "#f8fafc"}
                                 fontSize="9"
                                 fontFamily="var(--font-mono), monospace"
                                 textAnchor="end"
@@ -744,14 +745,14 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           return (
                             <g key={`score-${s}`}>
                               <line x1={x} y1="30" x2={x} y2="260" stroke="rgba(255,255,255,0.06)" strokeDasharray="2 2" />
-                              <line x1={x} y1="260" x2={x} y2="265" stroke="var(--muted)" />
-                              <text x={x} y="278" fill="var(--muted)" fontSize="9" fontFamily="var(--font-mono), monospace" textAnchor="middle">{s}</text>
+                              <line x1={x} y1="260" x2={x} y2="265" stroke="#94a3b8" />
+                              <text x={x} y="278" fill="#cbd5e1" fontSize="9" fontFamily="var(--font-mono), monospace" textAnchor="middle">{s}</text>
                             </g>
                           );
                         })}
 
                         {/* Baseline Axis */}
-                        <line x1="50" y1="260" x2="570" y2="260" stroke="var(--line)" strokeWidth="1.5" />
+                        <line x1="50" y1="260" x2="570" y2="260" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="1.5" />
 
                         {/* Default KDE Curve (Red: Macet, centered around 510) */}
                         <path
@@ -786,17 +787,17 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
 
                         {/* Legend in Top-Left */}
                         <g transform="translate(60, 40)">
-                          <rect x="0" y="0" width="190" height="65" fill="rgba(12, 14, 20, 0.88)" stroke="var(--line)" rx="3" />
+                          <rect x="0" y="0" width="190" height="65" fill="rgba(12, 14, 20, 0.88)" stroke="rgba(148, 163, 184, 0.35)" rx="3" />
                           <rect x="10" y="14" width="14" height="10" fill="rgba(5, 150, 105, 0.6)" stroke="#059669" />
-                          <text x="32" y="23" fill="var(--ink)" fontSize="10" fontFamily="var(--font-mono), monospace">Non-Default (Lancar)</text>
+                          <text x="32" y="23" fill="#f8fafc" fontSize="10" fontFamily="var(--font-mono), monospace">Non-Default (Lancar)</text>
                           <rect x="10" y="32" width="14" height="10" fill="rgba(220, 38, 38, 0.6)" stroke="#dc2626" />
-                          <text x="32" y="41" fill="var(--ink)" fontSize="10" fontFamily="var(--font-mono), monospace">Default (Macet / 90+ DPD)</text>
+                          <text x="32" y="41" fill="#f8fafc" fontSize="10" fontFamily="var(--font-mono), monospace">Default (Macet / 90+ DPD)</text>
                           <line x1="10" y1="52" x2="24" y2="52" stroke="#d97706" strokeWidth="2" strokeDasharray="3 2" />
                           <text x="32" y="55" fill="#d97706" fontSize="9.5" fontFamily="var(--font-mono), monospace">Ambang Batas Komite</text>
                         </g>
 
                         {/* Axis Label */}
-                        <text x="310" y="300" fill="var(--ink)" fontSize="11" fontFamily="inherit" textAnchor="middle" fontWeight="600">
+                        <text x="310" y="300" fill="#f8fafc" fontSize="11" fontFamily="inherit" textAnchor="middle" fontWeight="600">
                           Credit Score (Skala Basel II PDO 20)
                         </text>
                       </svg>
@@ -873,7 +874,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                         })}
 
                         {/* Baseline Axis */}
-                        <line x1="60" y1="265" x2="570" y2="265" stroke="var(--line)" strokeWidth="1.5" />
+                        <line x1="60" y1="265" x2="570" y2="265" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="1.5" />
 
                         {/* X-axis Quarterly Ticks */}
                         {HBA_DATA.map((row, i) => {
@@ -881,9 +882,9 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           const isLabeled = i % 2 === 0;
                           return (
                             <g key={`tick-${row.q}`}>
-                              <line x1={x} y1="265" x2={x} y2="270" stroke="var(--muted)" />
+                              <line x1={x} y1="265" x2={x} y2="270" stroke="#94a3b8" />
                               {isLabeled && (
-                                <text x={x} y="284" fill="var(--muted)" fontSize="8.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
+                                <text x={x} y="284" fill="#cbd5e1" fontSize="8.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
                                   {row.q}
                                 </text>
                               )}
@@ -1020,13 +1021,13 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           return (
                             <g key={`grid-pd-${v}`}>
                               <line x1="60" y1={y} x2="570" y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="2 2" />
-                              <text x="50" y={y + 3} fill="var(--muted)" fontSize="9" fontFamily="var(--font-mono), monospace" textAnchor="end">{v}%</text>
+                              <text x="50" y={y + 3} fill="#cbd5e1" fontSize="9" fontFamily="var(--font-mono), monospace" textAnchor="end">{v}%</text>
                             </g>
                           );
                         })}
 
                         {/* Baseline axis */}
-                        <line x1="60" y1="265" x2="570" y2="265" stroke="var(--line)" strokeWidth="1.5" />
+                        <line x1="60" y1="265" x2="570" y2="265" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="1.5" />
 
                         {/* Grouped Bars per Sector */}
                         {SECTORS.map((sec, i) => {
@@ -1085,7 +1086,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                               <text
                                 x={centerX}
                                 y="285"
-                                fill="var(--ink)"
+                                fill="#f8fafc"
                                 fontSize="10.5"
                                 fontFamily="inherit"
                                 textAnchor="middle"
@@ -1099,15 +1100,15 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
 
                         {/* Legend */}
                         <g transform="translate(320, 25)">
-                          <rect x="0" y="0" width="250" height="38" fill="rgba(12, 14, 20, 0.88)" stroke="var(--line)" rx="3" />
+                          <rect x="0" y="0" width="250" height="38" fill="rgba(12, 14, 20, 0.88)" stroke="rgba(148, 163, 184, 0.35)" rx="3" />
                           <rect x="12" y="14" width="12" height="10" fill="#3b82f6" rx="1" />
-                          <text x="28" y="22" fill="var(--ink)" fontSize="9.5" fontFamily="var(--font-mono), monospace">Baseline PD (%)</text>
+                          <text x="28" y="22" fill="#f8fafc" fontSize="9.5" fontFamily="var(--font-mono), monospace">Baseline PD (%)</text>
                           <rect x="125" y="14" width="12" height="10" fill="#ef4444" rx="1" />
                           <text x="142" y="22" fill="#f87171" fontSize="9.5" fontFamily="var(--font-mono), monospace">Severe Shock PD</text>
                         </g>
 
                         {/* Y-axis Title */}
-                        <text x="-150" y="22" fill="var(--ink)" fontSize="10.5" fontFamily="inherit" textAnchor="middle" transform="rotate(-90)" fontWeight="600">
+                        <text x="-150" y="22" fill="#f8fafc" fontSize="10.5" fontFamily="inherit" textAnchor="middle" transform="rotate(-90)" fontWeight="600">
                           Probabilitas Gagal Bayar (PD %)
                         </text>
                       </svg>
@@ -1162,13 +1163,13 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           return (
                             <g key={`grid-bureau-${v}`}>
                               <line x1="70" y1={y} x2="520" y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="2 2" />
-                              <text x="60" y={y + 3} fill="var(--muted)" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="end">{v}%</text>
+                              <text x="60" y={y + 3} fill="#cbd5e1" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="end">{v}%</text>
                             </g>
                           );
                         })}
 
                         {/* Baseline axis */}
-                        <line x1="70" y1="265" x2="520" y2="265" stroke="var(--line)" strokeWidth="1.5" />
+                        <line x1="70" y1="265" x2="520" y2="265" stroke="rgba(148, 163, 184, 0.35)" strokeWidth="1.5" />
 
                         {/* Bar 1: Normal Debtors (< 96) */}
                         <g>
@@ -1191,10 +1192,10 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           >
                             6.60%
                           </text>
-                          <text x="195" y="285" fill="var(--ink)" fontSize="10.5" fontFamily="inherit" textAnchor="middle" fontWeight="600">
+                          <text x="195" y="285" fill="#f8fafc" fontSize="10.5" fontFamily="inherit" textAnchor="middle" fontWeight="600">
                             Debitur Normal (Kolom &lt; 96)
                           </text>
-                          <text x="195" y="298" fill="var(--muted)" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
+                          <text x="195" y="298" fill="#cbd5e1" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
                             149,731 Debitur
                           </text>
                         </g>
@@ -1223,7 +1224,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                           <text x="395" y="285" fill="#f43f5e" fontSize="10.5" fontFamily="inherit" textAnchor="middle" fontWeight="600">
                             Kode Biro 96/98
                           </text>
-                          <text x="395" y="298" fill="var(--muted)" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
+                          <text x="395" y="298" fill="#cbd5e1" fontSize="9.5" fontFamily="var(--font-mono), monospace" textAnchor="middle">
                             269 Debitur (Exception)
                           </text>
                         </g>
@@ -1238,7 +1239,7 @@ export function VisualEvidence({ projectSlug, evidence }: VisualEvidenceProps) {
                         </g>
 
                         {/* Y-axis Title */}
-                        <text x="-150" y="24" fill="var(--ink)" fontSize="10.5" fontFamily="inherit" textAnchor="middle" transform="rotate(-90)" fontWeight="600">
+                        <text x="-150" y="24" fill="#f8fafc" fontSize="10.5" fontFamily="inherit" textAnchor="middle" transform="rotate(-90)" fontWeight="600">
                           Default Rate (%)
                         </text>
                       </svg>

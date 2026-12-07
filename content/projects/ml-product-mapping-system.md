@@ -5,7 +5,7 @@ one_liner: "A multi-model machine learning ensemble (PyTorch Bi-Encoder, Cross-E
 problem: "Thousands of unstandardized supplier Purchase Orders and invoices arrived with inconsistent dimension formats (1/2\" vs 0.5\", AW vs D pipe classes, threaded vs plain fittings). Manual reconciliation across tens of thousands of SKUs took days each month and caused costly fulfillment errors."
 approach: "Engineered a 6-component hybrid hierarchical ensemble combining 384-dimensional Bi-Encoder retrieval (~3ms), Cross-Encoder transformer re-ranking, XGBoost, Random Forest, and a sub-millisecond Online Active Learning feedback loop."
 impact: "Achieved 95.4% precision on auto-approved mappings, automated >80% of PO lines without manual touch, and slashed batch processing turnaround from 3 business days to under 5 minutes across 4 manufacturing brands."
-category: "Machine learning"
+category: "Machine Learning"
 tools:
   - "Python"
   - "PyTorch Bi-Encoder"

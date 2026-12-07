@@ -87,7 +87,7 @@ Under FAA and U.S. Department of Transportation (DOT) standards, a commercial fl
 
 ### The Scheduled Buffer Paradox
 
-Empirical percentile analysis reveals that while the mean departure delay is **+13.67 min** and mean arrival delay is **+8.47 min**, the **median arrival delay is -5.0 min** and **median departure delay is -2.0 min**. Airlines systematically inject an average **+5.52 minutes of schedule buffer padding**, enabling carriers to absorb minor ATC vectoring and surface queuing while maintaining high public on-time ratings:
+Empirical percentile analysis reveals that while the mean departure delay is **+13.67 min** and mean arrival delay is **+8.47 min** (a **+5.20 min** mean block-time absorption across operated flights), the **median arrival delay is -5.0 min** and **median departure delay is -2.0 min**. Airlines systematically inject an average **+5.52 minutes of CRS schedule buffer padding**, enabling carriers to absorb minor ATC vectoring and surface queuing while maintaining high public on-time ratings:
 
 $$\beta_{\text{buffer}} = T_{\text{elapsed}}^{\text{CRS}} - \mathbb{E}[T_{\text{taxi}} + T_{\text{air}}] = +5.52\text{ minutes}$$
 
@@ -103,17 +103,17 @@ Diurnal Delay Progression Curve across 24 Operating Hours | 3.3× Escalation Wav
 
 | Operating Window | Departure Hours | Delay Rate (≥15m) | Mean Dep Delay | Average Taxi-Out | Network Operating Dynamics |
 |:---|:---:|---:|---:|---:|:---|
-| **Early Launch Wave** | 05:00 – 06:59 | **8.9% – 9.4%** | **4.01 min** | **14.2 min** | Clean airframes after overnight maintenance; minimal ground queuing. |
-| **Morning Bank** | 07:00 – 09:59 | **13.2% – 16.8%** | **8.42 min** | **16.5 min** | Initial departure waves from hub airports enter national airspace. |
-| **Midday Transition** | 10:00 – 13:59 | **18.9% – 22.1%** | **12.65 min** | **17.8 min** | First connection banks deplane; turnaround buffers begin eroding. |
-| **Afternoon Buildup** | 14:00 – 17:59 | **24.5% – 27.9%** | **16.90 min** | **18.4 min** | Convective weather and slot metering amplify turnaround friction. |
-| **Evening Gridlock Peak** | 18:00 – 20:59 | **28.8% – 29.8%** | **21.35 min** | **18.9 min** | **3.3× delay surge vs 06:00**; severe cumulative rotation ripples. |
-| **Late Night Taper** | 21:00 – 23:59 | **24.1% – 26.5%** | **19.20 min** | **16.1 min** | Final return flights; cancellations absorb remaining unrecoverable delay. |
+| **Early Launch Wave** | 05:00 – 06:59 | **8.9% – 9.4%** | **4.35 min** | **16.5 min** | Clean airframes after overnight maintenance; minimal turn ripple. |
+| **Morning Bank** | 07:00 – 09:59 | **12.1% – 15.1%** | **5.89 min** | **18.9 min** | Initial departure waves from hub airports enter national airspace. |
+| **Midday Transition** | 10:00 – 13:59 | **16.3% – 21.0%** | **10.72 min** | **17.5 min** | First connection banks deplane; turnaround buffers begin eroding. |
+| **Afternoon Buildup** | 14:00 – 17:59 | **23.0% – 27.3%** | **16.49 min** | **17.7 min** | Convective weather and slot metering amplify turnaround friction. |
+| **Evening Gridlock Peak** | 18:00 – 20:59 | **28.8% – 29.8%** | **20.57 min** | **18.7 min** | **3.3× delay surge vs 05:00** (21.35m peak at 20:00); cumulative rotation ripples. |
+| **Late Night Taper** | 21:00 – 23:59 | **20.9% – 27.8%** | **19.57 min** | **17.9 min** | Final return flights; cancellations absorb remaining unrecoverable delay. |
 
 ### Diurnal Compounding Observations
-1. **The Launch Wave (05:00–06:00)**: With aircraft freshly positioned from overnight maintenance, the system records its lowest friction: **8.92% to 9.44% delay rate** and a mean departure delay of just **4.01 minutes**.
-2. **The Midday Transition (12:00–14:00)**: As the first bank of connecting hubs deplanes, delays escalate to **18.87% – 22.99%**, with average departure delays doubling to **14.58 minutes**.
-3. **The Evening Gridlock (18:00–20:00)**: Reaching maximum entropy, delayed arrivals deplete gate buffers, driving delay rates to **29.82%** (a **3.3× surge** relative to 06:00) with departure delays averaging **21.35 minutes**.
+1. **The Launch Wave (05:00–06:00)**: With aircraft freshly positioned from overnight maintenance, the system records its lowest friction: **8.92% to 9.44% delay rate** and a mean departure delay of **4.01 minutes** at 06:00.
+2. **The Midday Transition (12:00–14:00)**: As the first bank of connecting hubs deplanes, delays escalate from **18.87% to 22.99%**, with average departure delays climbing to **14.58 minutes** at 14:00.
+3. **The Evening Gridlock (18:00–20:00)**: Reaching maximum network congestion, delayed arrivals deplete gate buffers, driving delay rates to **29.82%** at 20:00 (a **3.3× surge** relative to 05:00) with departure delays averaging **21.35 minutes**.
 
 ---
 
@@ -121,7 +121,7 @@ Diurnal Delay Progression Curve across 24 Operating Hours | 3.3× Escalation Wav
 
 The 15 reporting carriers exhibit stark divergence in operational resilience, directly reflecting fleet utilization strategies and hub geography:
 
-| Airline Carrier | Code | Category | Total Flights | Delay ≥15% | Early % | Mean Arr | Late Aircraft % | Carrier Delay % | NAS % |
+| Airline Carrier | Code | Category | Total Flights | Delay ≥15m | Early % | Mean Arr | Late Aircraft % | Carrier Delay % | NAS % |
 |:---|:---:|:---|---:|---:|---:|---:|---:|---:|---:|
 | **Republic Airways** | `YX` | Regional Feeder | 301,465 | **14.04%** | **72.77%** | **-1.79 min** | 32.7% | 26.6% | 32.8% |
 | **Hawaiian Airlines** | `HA` | Island Major | 78,530 | **15.44%** | 53.08% | +4.25 min | 35.0% | **58.7%** | 3.1% |
@@ -193,17 +193,36 @@ Data Aggregation & Ingestion Architecture | 7.08M Flights to 65 KB In-Memory Cub
 
 ### Analytical Pipeline Implementation
 ```python
+from collections import defaultdict
 import pandas as pd
-import json
 
 def build_operational_cube(csv_path: str) -> dict:
-    """Streams 7.08M flight records in 250k chunks and synthesizes a pre-aggregated OLAP cube."""
-    carrier_agg = {}
-    hourly_agg = {h: {'flights': 0, 'delayed': 0, 'taxi_out': 0.0} for h in range(24)}
-    
-    for chunk in pd.read_csv(csv_path, chunksize=250_000, usecols=['OP_CARRIER', 'DEP_HOUR', 'ARR_DELAY_NEW', 'TAXI_OUT']):
-        # Compute running aggregates across dimensions
-        pass
-        
-    return {"macro_kpis": {...}, "carriers": [...], "hourly": [...]}
+    """Streams 7.08M flight records in 250k chunks into a ~60 KB minified OLAP cube."""
+    hourly = defaultdict(lambda: {"flights": 0, "delayed": 0, "dep_delay": 0.0, "taxi_out": 0.0})
+
+    for chunk in pd.read_csv(
+        csv_path,
+        chunksize=250_000,
+        usecols=["OP_CARRIER", "CRS_DEP_TIME", "DEP_DELAY", "ARR_DELAY", "TAXI_OUT", "CANCELLED"],
+    ):
+        operated = chunk[chunk["CANCELLED"] == 0].copy()
+        operated["dep_hour"] = (operated["CRS_DEP_TIME"] // 100).clip(0, 23)
+        for hour, grp in operated.groupby("dep_hour"):
+            hourly[int(hour)]["flights"] += len(grp)
+            hourly[int(hour)]["delayed"] += int((grp["ARR_DELAY"] >= 15).sum())
+            hourly[int(hour)]["dep_delay"] += float(grp["DEP_DELAY"].sum())
+            hourly[int(hour)]["taxi_out"] += float(grp["TAXI_OUT"].sum())
+
+    return {
+        "hourly_departure": [
+            {
+                "dep_hour": h,
+                "total_flights": v["flights"],
+                "delay_rate_pct": round(100.0 * v["delayed"] / v["flights"], 2),
+                "mean_dep_delay": round(v["dep_delay"] / v["flights"], 2),
+                "mean_taxi_out": round(v["taxi_out"] / v["flights"], 2),
+            }
+            for h, v in sorted(hourly.items())
+        ]
+    }
 ```

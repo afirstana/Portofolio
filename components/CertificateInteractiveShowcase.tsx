@@ -56,33 +56,37 @@ export function CertificateInteractiveShowcase() {
   // Theme styling configurations
   const themeStyles = {
     obsidian: {
+      solidBg: "#0e0e14",
       bg: "linear-gradient(135deg, #0e0e14 0%, #161622 100%)",
       border: "2px solid var(--accent)",
       accentText: "var(--accent)",
-      subText: "#9e9ea8",
-      sealBg: "var(--accent-subtle)",
+      subText: "#b0b0ba",
+      sealBg: "#0f172a",
       sealBorder: "var(--accent)",
     },
     gold: {
+      solidBg: "#14120a",
       bg: "linear-gradient(135deg, #14120a 0%, #221d12 100%)",
       border: "2px solid rgba(245, 158, 11, 0.6)",
       accentText: "#fbbf24",
-      subText: "#b5a882",
-      sealBg: "rgba(245, 158, 11, 0.15)",
+      subText: "#c2b591",
+      sealBg: "#29200b",
       sealBorder: "#f59e0b",
     },
     emerald: {
+      solidBg: "#08140f",
       bg: "linear-gradient(135deg, #08140f 0%, #0d2218 100%)",
       border: "2px solid rgba(16, 185, 129, 0.6)",
       accentText: "#34d399",
-      subText: "#82b59b",
-      sealBg: "rgba(16, 185, 129, 0.15)",
+      subText: "#90c4aa",
+      sealBg: "#052e16",
       sealBorder: "#10b981",
     }
   }[selectedTheme];
 
   return (
     <div
+      className="cert-showcase-shell"
       style={{
         margin: "36px 0",
         backgroundColor: "var(--panel)",
@@ -92,6 +96,26 @@ export function CertificateInteractiveShowcase() {
       }}
       aria-label="Certificate Generator Interactive Simulator"
     >
+      <style>{`
+        .cert-showcase-shell {
+          --cert-emerald: #10b981;
+        }
+        [data-theme="light"] .cert-showcase-shell {
+          --cert-emerald: #047857;
+        }
+        .cert-main-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+          gap: 20px;
+          align-items: start;
+          margin-bottom: 20px;
+        }
+        @media (max-width: 820px) {
+          .cert-main-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
       {/* Header */}
       <div style={{ borderBottom: "1px solid var(--line)", paddingBottom: 12, marginBottom: 18 }}>
         <span className="mono" style={{ color: "var(--accent)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase" }}>
@@ -103,10 +127,10 @@ export function CertificateInteractiveShowcase() {
       </div>
 
       {/* Main 2-Column Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 20, alignItems: "start", marginBottom: 20 }}>
+      <div className="cert-main-grid">
         {/* Left Column: Live Certificate Canvas Preview */}
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, flexWrap: "wrap", gap: 8 }}>
             <span className="mono" style={{ color: "var(--dim)", fontSize: 9 }}>300-DPI VECTOR CANVAS PREVIEW</span>
             <div style={{ display: "flex", gap: 6 }}>
               {(["obsidian", "gold", "emerald"] as TemplateTheme[]).map((theme) => (
@@ -135,7 +159,8 @@ export function CertificateInteractiveShowcase() {
           {/* Certificate Card Canvas */}
           <div
             style={{
-              background: themeStyles.bg,
+              backgroundColor: themeStyles.solidBg,
+              backgroundImage: themeStyles.bg,
               border: themeStyles.border,
               borderRadius: 4,
               padding: "28px 24px",
@@ -154,11 +179,11 @@ export function CertificateInteractiveShowcase() {
               <span className="mono" style={{ fontSize: 9, letterSpacing: "0.2em", color: themeStyles.subText, textTransform: "uppercase" }}>
                 CERTIFICATE OF APPRECIATION & EXCELLENCE
               </span>
-              <p style={{ margin: "4px 0 0", color: "#8a8a94", fontSize: 11 }}>This certificate is proudly awarded to</p>
+              <p style={{ margin: "4px 0 0", color: "#94a3b8", fontSize: 11 }}>This certificate is proudly awarded to</p>
             </div>
 
             {/* Dynamic Stamped Participant Name */}
-            <div style={{ margin: "14px 0" }}>
+            <div style={{ margin: "14px 0", backgroundColor: themeStyles.solidBg, padding: "6px 12px", borderRadius: 4 }}>
               <h2
                 style={{
                   fontSize: fontSize,
@@ -167,6 +192,7 @@ export function CertificateInteractiveShowcase() {
                   fontWeight: 600,
                   letterSpacing: "-0.02em",
                   margin: 0,
+                  overflowWrap: "break-word",
                   transition: "font-size 0.15s ease",
                 }}
               >
@@ -179,11 +205,11 @@ export function CertificateInteractiveShowcase() {
 
             {/* Event & Meta Details */}
             <div>
-              <p style={{ margin: 0, color: "#d0d0d8", fontSize: 11, fontWeight: 500 }}>
+              <p style={{ margin: 0, color: "#e2e8f0", fontSize: 11, fontWeight: 500, overflowWrap: "break-word" }}>
                 {selectedParticipant.event}
               </p>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 14, borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 8 }}>
-                <span className="mono" style={{ fontSize: 8, color: "#888892" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 14, borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: 8 }}>
+                <span className="mono" style={{ fontSize: 8, color: "#9e9ea8" }}>
                   DATE: {selectedParticipant.date.toUpperCase()}
                 </span>
 
@@ -192,7 +218,7 @@ export function CertificateInteractiveShowcase() {
                   <span className="mono" style={{ fontSize: 7, color: "#ffffff", letterSpacing: "0.08em" }}>VERIFIED VECTOR ID</span>
                 </div>
 
-                <span className="mono" style={{ fontSize: 8, color: "#888892" }}>
+                <span className="mono" style={{ fontSize: 8, color: "#9e9ea8" }}>
                   {selectedParticipant.cert_id}
                 </span>
               </div>
@@ -200,7 +226,7 @@ export function CertificateInteractiveShowcase() {
           </div>
 
           {/* Canvas Controls: Font Size Slider */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10, backgroundColor: "var(--surface-secondary)", padding: "8px 12px", borderRadius: 3, border: "1px solid var(--line)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 10, backgroundColor: "var(--surface-secondary)", padding: "8px 12px", borderRadius: 3, border: "1px solid var(--line)" }}>
             <span className="mono" style={{ fontSize: 9, color: "var(--dim)" }}>
               TRUE-TYPE DYNAMIC FONT SIZE: <strong style={{ color: "var(--accent)" }}>{fontSize}px</strong>
             </span>
@@ -218,7 +244,7 @@ export function CertificateInteractiveShowcase() {
         {/* Right Column: Excel Roster Selector & Batch Runner */}
         <div>
           {/* Excel Roster Header */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, flexWrap: "wrap", gap: 8 }}>
             <span className="mono" style={{ color: "var(--dim)", fontSize: 9 }}>EXCEL ROSTER INGESTION (MOCK PARTICIPANTS)</span>
             <span className="mono" style={{ color: "var(--accent)", fontSize: 9 }}>5 RECORDS LOADED</span>
           </div>
@@ -321,7 +347,7 @@ export function CertificateInteractiveShowcase() {
       </div>
 
       {/* Bottom Quantitative KPI Strip */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, borderTop: "1px solid var(--line)", paddingTop: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 10, borderTop: "1px solid var(--line)", paddingTop: 14 }}>
         <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "10px 12px", borderRadius: 2 }}>
           <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>CYCLE TIME REDUCTION</span>
           <strong style={{ fontSize: 16, color: "var(--accent)", fontFamily: "monospace" }}>99.8% Faster</strong>
@@ -336,7 +362,7 @@ export function CertificateInteractiveShowcase() {
 
         <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "10px 12px", borderRadius: 2 }}>
           <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>TYPOGRAPHICAL ERROR</span>
-          <strong style={{ fontSize: 16, color: "#10b981", fontFamily: "monospace" }}>0.00% Error</strong>
+          <strong style={{ fontSize: 16, color: "var(--cert-emerald)", fontFamily: "monospace" }}>0.00% Error</strong>
           <span style={{ fontSize: 9, color: "var(--muted)", display: "block" }}>Direct Excel cell binding</span>
         </div>
 

@@ -153,6 +153,51 @@ export function RevenueReconciliationShowcase() {
 
   return (
     <div className="case-stage revenue-showcase-stage" style={{ padding: "32px 0 48px" }}>
+      <style>{`
+        .revenue-showcase-stage {
+          --rev-emerald: #10b981;
+          --rev-emerald-bg: rgba(16, 185, 129, 0.08);
+          --rev-emerald-active: rgba(16, 185, 129, 0.16);
+          --rev-amber: #f59e0b;
+          --rev-amber-bg: rgba(245, 158, 11, 0.08);
+          --rev-amber-active: rgba(245, 158, 11, 0.16);
+          --rev-blue: #3b82f6;
+          --rev-blue-bg: rgba(59, 130, 246, 0.08);
+          --rev-blue-active: rgba(59, 130, 246, 0.16);
+          --rev-red: #ef4444;
+          --rev-red-bg: rgba(239, 68, 68, 0.08);
+          --rev-red-active: rgba(239, 68, 68, 0.16);
+        }
+        [data-theme="light"] .revenue-showcase-stage {
+          --rev-emerald: #047857;
+          --rev-emerald-bg: rgba(16, 185, 129, 0.1);
+          --rev-emerald-active: rgba(16, 185, 129, 0.18);
+          --rev-amber: #92400e;
+          --rev-amber-bg: rgba(245, 158, 11, 0.12);
+          --rev-amber-active: rgba(245, 158, 11, 0.2);
+          --rev-blue: #1d4ed8;
+          --rev-blue-bg: rgba(37, 99, 235, 0.09);
+          --rev-blue-active: rgba(37, 99, 235, 0.16);
+          --rev-red: #b91c1c;
+          --rev-red-bg: rgba(220, 38, 38, 0.09);
+          --rev-red-active: rgba(220, 38, 38, 0.16);
+        }
+        .rev-dual-inputs {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 16px;
+        }
+        .rev-workbench-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+          gap: 20px;
+        }
+        @media (max-width: 860px) {
+          .rev-workbench-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
       <div style={{ marginBottom: "24px" }}>
         <p className="mono" style={{ color: "var(--accent)", fontSize: "9px", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "8px" }}>
           Interactive Financial Engineering Console
@@ -238,7 +283,7 @@ export function RevenueReconciliationShowcase() {
         </div>
         <div style={{ background: "var(--panel)", padding: "18px" }}>
           <span className="mono" style={{ fontSize: "9px", color: "var(--dim)", display: "block" }}>100% CLEAN MATCH RATE</span>
-          <strong style={{ fontSize: "20px", color: "#10b981", display: "block", marginTop: "8px" }}>{stats.matchRate.toFixed(1)}%</strong>
+          <strong style={{ fontSize: "20px", color: "var(--rev-emerald)", display: "block", marginTop: "8px" }}>{stats.matchRate.toFixed(1)}%</strong>
           <small style={{ color: "var(--muted)", fontSize: "10px" }}>Direct to General Ledger</small>
         </div>
         <div style={{ background: "var(--panel)", padding: "18px" }}>
@@ -248,7 +293,7 @@ export function RevenueReconciliationShowcase() {
         </div>
         <div style={{ background: "var(--panel)", padding: "18px" }}>
           <span className="mono" style={{ fontSize: "9px", color: "var(--dim)", display: "block" }}>AUDIT TRACEABILITY</span>
-          <strong style={{ fontSize: "20px", color: "#3b82f6", display: "block", marginTop: "8px" }}>100%</strong>
+          <strong style={{ fontSize: "20px", color: "var(--rev-blue)", display: "block", marginTop: "8px" }}>100%</strong>
           <small style={{ color: "var(--muted)", fontSize: "10px" }}>Bi-directional source lineage</small>
         </div>
       </div>
@@ -269,7 +314,7 @@ export function RevenueReconciliationShowcase() {
           {/* Graphical Pipeline Layout */}
           <div style={{ display: "grid", gap: "20px" }}>
             {/* Stage 1: Dual Inputs */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div className="rev-dual-inputs">
               <div style={{ padding: "16px", border: "1px dashed var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
                 <span className="mono" style={{ fontSize: "9px", color: "var(--accent)" }}>INPUT SOURCE A</span>
                 <strong style={{ display: "block", fontSize: "14px", color: "var(--ink-heading)", marginTop: "4px" }}>Original Tax Invoices (Faktur Asli)</strong>
@@ -314,19 +359,19 @@ export function RevenueReconciliationShowcase() {
                 onClick={() => { setActiveTier("tier1"); setActiveTab("workbench"); }}
                 style={{
                   padding: "16px",
-                  border: "1px solid #10b981",
-                  background: "rgba(16, 185, 129, 0.05)",
+                  border: "1px solid var(--rev-emerald)",
+                  background: "var(--rev-emerald-bg)",
                   borderRadius: "4px",
                   cursor: "pointer",
                   transition: "transform .15s ease",
                 }}
               >
-                <span className="mono" style={{ fontSize: "9px", color: "#10b981", fontWeight: "bold" }}>TIER 01 • EXACT MATCH</span>
+                <span className="mono" style={{ fontSize: "9px", color: "var(--rev-emerald)", fontWeight: "bold" }}>TIER 01 • EXACT MATCH</span>
                 <strong style={{ display: "block", fontSize: "14px", color: "var(--ink-heading)", marginTop: "6px" }}>100% Cleared (Rp 0 Diff)</strong>
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Zero nominal delta. Auto-approved for financial statements.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#10b981", fontWeight: "bold" }}>View 3 Invoices</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "var(--rev-emerald)", fontWeight: "bold" }}>View 3 Invoices</div>
               </div>
 
               {/* Tier 2 */}
@@ -334,19 +379,19 @@ export function RevenueReconciliationShowcase() {
                 onClick={() => { setActiveTier("tier2"); setActiveTab("workbench"); }}
                 style={{
                   padding: "16px",
-                  border: "1px solid #f59e0b",
-                  background: "rgba(245, 158, 11, 0.05)",
+                  border: "1px solid var(--rev-amber)",
+                  background: "var(--rev-amber-bg)",
                   borderRadius: "4px",
                   cursor: "pointer",
                   transition: "transform .15s ease",
                 }}
               >
-                <span className="mono" style={{ fontSize: "9px", color: "#f59e0b", fontWeight: "bold" }}>TIER 02 • VALUE VARIANCE</span>
+                <span className="mono" style={{ fontSize: "9px", color: "var(--rev-amber)", fontWeight: "bold" }}>TIER 02 • VALUE VARIANCE</span>
                 <strong style={{ display: "block", fontSize: "14px", color: "var(--ink-heading)", marginTop: "6px" }}>Tax / Rounding Delta</strong>
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Invoice matched but nominal diverged. Flags tax adjustments.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#f59e0b", fontWeight: "bold" }}>View Flagged Items</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "var(--rev-amber)", fontWeight: "bold" }}>View Flagged Items</div>
               </div>
 
               {/* Tier 3 */}
@@ -354,19 +399,19 @@ export function RevenueReconciliationShowcase() {
                 onClick={() => { setActiveTier("tier3"); setActiveTab("workbench"); }}
                 style={{
                   padding: "16px",
-                  border: "1px solid #3b82f6",
-                  background: "rgba(59, 130, 246, 0.05)",
+                  border: "1px solid var(--rev-blue)",
+                  background: "var(--rev-blue-bg)",
                   borderRadius: "4px",
                   cursor: "pointer",
                   transition: "transform .15s ease",
                 }}
               >
-                <span className="mono" style={{ fontSize: "9px", color: "#3b82f6", fontWeight: "bold" }}>TIER 03 • MISSING IN ERP</span>
+                <span className="mono" style={{ fontSize: "9px", color: "var(--rev-blue)", fontWeight: "bold" }}>TIER 03 • MISSING IN ERP</span>
                 <strong style={{ display: "block", fontSize: "14px", color: "var(--ink-heading)", marginTop: "6px" }}>Unrecorded Physical Doc</strong>
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Source exists but absent in system. Prevents tax deadline penalty.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#3b82f6", fontWeight: "bold" }}>View Missing Queue</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "var(--rev-blue)", fontWeight: "bold" }}>View Missing Queue</div>
               </div>
 
               {/* Tier 4 */}
@@ -374,19 +419,19 @@ export function RevenueReconciliationShowcase() {
                 onClick={() => { setActiveTier("tier4"); setActiveTab("workbench"); }}
                 style={{
                   padding: "16px",
-                  border: "1px solid #ef4444",
-                  background: "rgba(239, 68, 68, 0.05)",
+                  border: "1px solid var(--rev-red)",
+                  background: "var(--rev-red-bg)",
                   borderRadius: "4px",
                   cursor: "pointer",
                   transition: "transform .15s ease",
                 }}
               >
-                <span className="mono" style={{ fontSize: "9px", color: "#ef4444", fontWeight: "bold" }}>TIER 04 • DOUBLE PROCESSED</span>
+                <span className="mono" style={{ fontSize: "9px", color: "var(--rev-red)", fontWeight: "bold" }}>TIER 04 • DOUBLE PROCESSED</span>
                 <strong style={{ display: "block", fontSize: "14px", color: "var(--ink-heading)", marginTop: "6px" }}>Duplicate ERP Voucher</strong>
                 <p style={{ fontSize: "11px", color: "var(--muted)", margin: "8px 0 0", lineHeight: "1.4" }}>
                   Single invoice posted twice. Immediate reversal alert.
                 </p>
-                <div style={{ marginTop: "10px", fontSize: "9px", color: "#ef4444", fontWeight: "bold" }}>View Critical Alert</div>
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "var(--rev-red)", fontWeight: "bold" }}>View Critical Alert</div>
               </div>
             </div>
           </div>
@@ -395,7 +440,7 @@ export function RevenueReconciliationShowcase() {
 
       {/* TAB 2: LIVE WORKBENCH */}
       {activeTab === "workbench" && (
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(300px, 1fr)", gap: "20px" }}>
+        <div className="rev-workbench-grid">
           {/* Left Table Panel */}
           <div style={{ border: "1px solid var(--line)", background: "var(--panel)", padding: "20px", borderRadius: "6px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", flexWrap: "wrap", gap: "10px" }}>
@@ -423,9 +468,9 @@ export function RevenueReconciliationShowcase() {
                   style={{
                     fontSize: "9px",
                     padding: "4px 8px",
-                    border: "1px solid #10b981",
-                    background: activeTier === "tier1" ? "rgba(16,185,129,0.15)" : "var(--surface-secondary)",
-                    color: activeTier === "tier1" ? "#10b981" : "var(--muted)",
+                    border: "1px solid var(--rev-emerald)",
+                    background: activeTier === "tier1" ? "var(--rev-emerald-active)" : "var(--surface-secondary)",
+                    color: activeTier === "tier1" ? "var(--rev-emerald)" : "var(--muted)",
                     cursor: "pointer",
                     borderRadius: "2px",
                   }}
@@ -439,9 +484,9 @@ export function RevenueReconciliationShowcase() {
                   style={{
                     fontSize: "9px",
                     padding: "4px 8px",
-                    border: "1px solid #f59e0b",
-                    background: activeTier === "tier2" ? "rgba(245,158,11,0.15)" : "var(--surface-secondary)",
-                    color: activeTier === "tier2" ? "#f59e0b" : "var(--muted)",
+                    border: "1px solid var(--rev-amber)",
+                    background: activeTier === "tier2" ? "var(--rev-amber-active)" : "var(--surface-secondary)",
+                    color: activeTier === "tier2" ? "var(--rev-amber)" : "var(--muted)",
                     cursor: "pointer",
                     borderRadius: "2px",
                   }}
@@ -455,9 +500,9 @@ export function RevenueReconciliationShowcase() {
                   style={{
                     fontSize: "9px",
                     padding: "4px 8px",
-                    border: "1px solid #3b82f6",
-                    background: activeTier === "tier3" ? "rgba(59,130,246,0.15)" : "var(--surface-secondary)",
-                    color: activeTier === "tier3" ? "#3b82f6" : "var(--muted)",
+                    border: "1px solid var(--rev-blue)",
+                    background: activeTier === "tier3" ? "var(--rev-blue-active)" : "var(--surface-secondary)",
+                    color: activeTier === "tier3" ? "var(--rev-blue)" : "var(--muted)",
                     cursor: "pointer",
                     borderRadius: "2px",
                   }}
@@ -471,9 +516,9 @@ export function RevenueReconciliationShowcase() {
                   style={{
                     fontSize: "9px",
                     padding: "4px 8px",
-                    border: "1px solid #ef4444",
-                    background: activeTier === "tier4" ? "rgba(239,68,68,0.15)" : "var(--surface-secondary)",
-                    color: activeTier === "tier4" ? "#ef4444" : "var(--muted)",
+                    border: "1px solid var(--rev-red)",
+                    background: activeTier === "tier4" ? "var(--rev-red-active)" : "var(--surface-secondary)",
+                    color: activeTier === "tier4" ? "var(--rev-red)" : "var(--muted)",
                     cursor: "pointer",
                     borderRadius: "2px",
                   }}
@@ -493,7 +538,7 @@ export function RevenueReconciliationShowcase() {
                   color: "var(--ink)",
                   border: "1px solid var(--line)",
                   borderRadius: "3px",
-                  width: "180px",
+                  width: "min(180px, 100%)",
                 }}
               />
             </div>
@@ -514,7 +559,7 @@ export function RevenueReconciliationShowcase() {
                   {filteredInvoices.map((inv) => {
                     const isSelected = selectedPair?.id === inv.id;
                     const tierBadgeColor =
-                      inv.tier === "tier1" ? "#10b981" : inv.tier === "tier2" ? "#f59e0b" : inv.tier === "tier3" ? "#3b82f6" : "#ef4444";
+                      inv.tier === "tier1" ? "var(--rev-emerald)" : inv.tier === "tier2" ? "var(--rev-amber)" : inv.tier === "tier3" ? "var(--rev-blue)" : "var(--rev-red)";
                     return (
                       <tr
                         key={inv.id}
@@ -534,7 +579,7 @@ export function RevenueReconciliationShowcase() {
                         <td style={{ padding: "10px 6px", color: "var(--ink)" }}>
                           {inv.systemAmount === 0 ? "—" : formatIDR(inv.systemAmount)}
                         </td>
-                        <td style={{ padding: "10px 6px", fontWeight: "bold", color: inv.variance === 0 ? "#10b981" : "#ef4444" }}>
+                        <td style={{ padding: "10px 6px", fontWeight: "bold", color: inv.variance === 0 ? "var(--rev-emerald)" : "var(--rev-red)" }}>
                           {inv.variance === 0 ? "Rp 0" : formatIDR(inv.variance)}
                         </td>
                         <td style={{ padding: "10px 6px" }}>
@@ -589,13 +634,13 @@ export function RevenueReconciliationShowcase() {
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", marginTop: "4px", borderTop: "1px solid var(--line)", paddingTop: "4px" }}>
                     <span>Net Variance:</span>
-                    <strong style={{ color: selectedPair.variance === 0 ? "#10b981" : "#ef4444" }}>{formatIDR(selectedPair.variance)}</strong>
+                    <strong style={{ color: selectedPair.variance === 0 ? "var(--rev-emerald)" : "var(--rev-red)" }}>{formatIDR(selectedPair.variance)}</strong>
                   </div>
                 </div>
 
                 {selectedPair.taxVarianceReason && (
-                  <div style={{ padding: "8px", background: "rgba(245, 158, 11, 0.08)", border: "1px dashed #f59e0b", borderRadius: "3px" }}>
-                    <span className="mono" style={{ color: "#f59e0b", fontSize: "9px", display: "block", fontWeight: "bold" }}>ROOT CAUSE DIAGNOSIS</span>
+                  <div style={{ padding: "8px", background: "var(--rev-amber-bg)", border: "1px dashed var(--rev-amber)", borderRadius: "3px" }}>
+                    <span className="mono" style={{ color: "var(--rev-amber)", fontSize: "9px", display: "block", fontWeight: "bold" }}>ROOT CAUSE DIAGNOSIS</span>
                     <p style={{ margin: "4px 0 0", color: "var(--ink)", lineHeight: "1.4" }}>{selectedPair.taxVarianceReason}</p>
                   </div>
                 )}
@@ -618,7 +663,7 @@ export function RevenueReconciliationShowcase() {
               <p className="mono" style={{ color: "var(--accent)", fontSize: "9px", margin: "0 0 4px" }}>Automated Deliverable</p>
               <h3 style={{ margin: 0, fontSize: "18px", color: "var(--ink-heading)" }}>Executive Openpyxl Multi-Tab Excel Workbook</h3>
             </div>
-            <span className="mono" style={{ fontSize: "10px", color: "#10b981", padding: "4px 10px", border: "1px solid #10b981", background: "rgba(16,185,129,0.08)", borderRadius: "3px" }}>
+            <span className="mono" style={{ fontSize: "10px", color: "var(--rev-emerald)", padding: "4px 10px", border: "1px solid var(--rev-emerald)", background: "var(--rev-emerald-bg)", borderRadius: "3px" }}>
               ✓ Auto-Generated in &lt; 2 Minutes
             </span>
           </div>
@@ -630,17 +675,17 @@ export function RevenueReconciliationShowcase() {
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>High-level reconciliation cards, variance ratio %, and double-payment prevention chart.</p>
             </div>
             <div style={{ padding: "14px", border: "1px solid var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
-              <span className="mono" style={{ color: "#10b981", fontSize: "9px" }}>SHEET 02</span>
+              <span className="mono" style={{ color: "var(--rev-emerald)", fontSize: "9px" }}>SHEET 02</span>
               <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>Cleared Exact Matches</strong>
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>100% verified transactions with bi-directional voucher references for journal ledger entry.</p>
             </div>
             <div style={{ padding: "14px", border: "1px solid var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
-              <span className="mono" style={{ color: "#f59e0b", fontSize: "9px" }}>SHEET 03</span>
+              <span className="mono" style={{ color: "var(--rev-amber)", fontSize: "9px" }}>SHEET 03</span>
               <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>Tax &amp; Value Variances</strong>
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>Color-coded delta variances (PPN/PPh rounding) with targeted auditor adjustment columns.</p>
             </div>
             <div style={{ padding: "14px", border: "1px solid var(--line)", background: "var(--surface-secondary)", borderRadius: "4px" }}>
-              <span className="mono" style={{ color: "#ef4444", fontSize: "9px" }}>SHEET 04</span>
+              <span className="mono" style={{ color: "var(--rev-red)", fontSize: "9px" }}>SHEET 04</span>
               <strong style={{ display: "block", fontSize: "13px", color: "var(--ink-heading)", marginTop: "4px" }}>Critical Duplicate Entries</strong>
               <p style={{ fontSize: "11px", color: "var(--muted)", margin: "6px 0 0" }}>High-priority double-posted transaction alert list with immediate reversal batch codes.</p>
             </div>

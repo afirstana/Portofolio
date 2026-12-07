@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 
 // ============================================================================
-// MINIMALIST DATA ARCHITECT LEARNING LAB
+// INTERACTIVE DATA ARCHITECT ARCHITECTURE LAB
 // ============================================================================
 
 export function DataArchitectMasterclass() {
@@ -19,46 +19,55 @@ export function DataArchitectMasterclass() {
 
   const faqs = [
     {
-      q: "Apa bedanya Data Warehouse, Data Lake, dan Data Mesh?",
-      takeaway: "Warehouse & Lake adalah teknologi penyimpanan terpusat. Data Mesh adalah cara mengorganisir kepemilikan data secara terdesentralisasi.",
+      q: "What is the difference between a Data Warehouse, a Data Lakehouse, and a Data Mesh?",
+      takeaway:
+        "Warehouses and Lakehouses are centralized storage and compute stacks. Data Mesh is a decentralized socio-technical operating model.",
       detail:
-        "Data Warehouse dan Data Lake berfokus pada teknologi: mengumpulkan semua data perusahaan ke satu gudang terpusat yang dikelola oleh satu tim data. Sedangkan Data Mesh adalah model organisasi: data tetap berada dan dirawat oleh masing-masing divisi bisnis (Domain), dan dibagikan sebagai produk resmi siap pakai.",
+        "A Data Warehouse or Lakehouse optimizes storage and query compute—consolidating company data into one central repository operated by a single data engineering team. Data Mesh reorganizes ownership: operational business domains retain end-to-end accountability for their analytical pipelines and publish contract-enforced Data Products.",
     },
     {
-      q: "Kapan perusahaan benar-benar butuh beralih ke Data Mesh?",
-      takeaway: "Saat tim data pusat menjadi bottleneck utama dan ada lebih dari 4-5 divisi bisnis yang bergerak cepat.",
+      q: "When should an enterprise adopt Data Mesh—and when should it avoid it?",
+      takeaway:
+        "Adopt Data Mesh only when central data engineering becomes the primary delivery bottleneck across 4+ independent business domains.",
       detail:
-        "Jika perusahaan hanya memiliki 1-2 produk atau tim datanya masih sanggup melayani permintaan dalam hitungan hari, Data Warehouse terpusat sudah cukup. Data Mesh baru dibutuhkan saat perusahaan membesar, divisi bertambah banyak, dan setiap perubahan tabel membutuhkan waktu berminggu-minggu karena tim data pusat kewalahan.",
+        "Organizations with 1–2 products and a central data team delivering requests within days are better served by a modular centralized warehouse (e.g., dbt + BigQuery/Snowflake). Data Mesh is warranted once organizational scale drives multi-week central backlogs, frequent cross-team handoff friction, and uncoordinated schema breaks.",
     },
     {
-      q: "Apa itu Data Contract dan mengapa sangat krusial?",
-      takeaway: "Data Contract adalah perjanjian tertulis yang mengikat antara pembuat data (produsen) dan pengguna data (konsumen).",
+      q: "What is a Data Contract (ODCS) and why is Shift-Left enforcement essential?",
+      takeaway:
+        "A Data Contract is a machine-readable agreement binding data producers and consumers on schema, SLAs, and privacy.",
       detail:
-        "Sering kali tim software engineer mengubah nama kolom di database operasional tanpa memberi tahu tim data, sehingga dashboard eksekutif langsung rusak. Data Contract (biasanya file YAML) menetapkan nama kolom, tipe data, SLA kesegaran data, dan aturan privasi. Jika ada perubahan yang melanggar kontrak, sistem CI/CD akan otomatis menolak perubahan tersebut.",
+        "Without binding contracts, application engineers rename or re-type operational columns without notifying downstream analytics consumers, causing silent dashboard failures. Encoding schema rules, freshness SLOs, and PII policies in Open Data Contract Standard (ODCS) YAML allows CI/CD pipelines to reject breaking changes at Pull Request time.",
     },
     {
-      q: "Bagaimana cara menangani perubahan skema (Breaking Change)?",
-      takeaway: "Terapkan Semantic Versioning dan sediakan dual-port (v1 dan v2) selama masa transisi.",
+      q: "How do you manage breaking schema changes without disrupting downstream consumers?",
+      takeaway:
+        "Apply Semantic Versioning (SemVer) on output ports and operate dual ports (v1 and v2) during a deprecation window.",
       detail:
-        "Jangan langsung mengubah atau menghapus kolom di produksi. Jika ada perubahan besar, produsen data merilis versi baru (v2) sambil tetap mempertahankan versi lama (v1) selama 30–90 hari. Pengguna data diberi waktu untuk beralih secara bertahap tanpa ada sistem yang mendadak rusak.",
+        "Producers never drop or mutate contracted output columns in place. Breaking changes trigger a major version release (v2) deployed alongside v1 for 30–90 days. Downstream consumers migrate incrementally while platform observability verifies v1 query traffic drops to zero before decommissioning.",
     },
     {
-      q: "Bagaimana menggabungkan data lintas divisi tanpa bikin Monolith baru?",
-      takeaway: "Gunakan mesin kueri federasi in-memory (seperti Trino) yang membaca langsung ke sumber data masing-masing domain.",
+      q: "How do you join data across domains without recreating a centralized monolith?",
+      takeaway:
+        "Use an in-memory federated query engine (such as Trino) for ad-hoc joins and Consumer-Aligned Data Products for critical workloads.",
       detail:
-        "Alih-alih mengopi semua data ke satu database raksasa baru, mesin kueri federasi mendorong filter pencarian langsung ke database masing-masing tim (pushdown query) dan hanya menggabungkan hasilnya di memori RAM dalam hitungan milidetik.",
+        "Instead of copying raw domain tables into a new central warehouse, federated engines like Trino push predicates down to each domain's output port and join filtered result sets in memory. High-frequency workloads such as Risk 360 can then be materialized as governed Consumer-Aligned Data Products.",
     },
     {
-      q: "Bagaimana menegakkan privasi data (seperti UU PDP No. 27/2022)?",
-      takeaway: "Gunakan Dynamic Row-Level Security (RLS) di layer database agar data sensitif disamarkan otomatis.",
+      q: "How do you enforce regulatory PII compliance (UU PDP No. 27/2022 & OJK) across autonomous teams?",
+      takeaway:
+        "Embed computational governance in CI PII scanners, Dynamic Row-Level Security (RLS), and immutable audit logs.",
       detail:
-        "Data sensitif seperti NIK atau nomor HP tidak boleh dikirim polos ke pengguna biasa. Dengan Dynamic RLS, database otomatis menampilkan '3201****0002' untuk staf umum, dan hanya membuka data asli bagi auditor yang memiliki token izin resmi disertai pencatatan jejak audit (audit log).",
+        "Sensitive identifiers such as 16-digit National IDs (NIK) and phone numbers cannot rely on manual spreadsheet access reviews. CI gates scan output port SQL for unmasked PII patterns, PostgreSQL RLS masks identifiers by default ('3201****0002') for standard analysts, and compliance auditors unlock raw values under cryptographic OpenLineage audit trails.",
     },
   ];
 
   return (
     <div
+      className="fdml-studio"
       style={{
+        padding: 0,
+        gap: 0,
         border: "1px solid var(--line)",
         borderRadius: "6px",
         backgroundColor: "var(--panel)",
@@ -66,7 +75,7 @@ export function DataArchitectMasterclass() {
         marginBottom: "40px",
       }}
     >
-      {/* Header Minimalis */}
+      {/* Header */}
       <div
         style={{
           padding: "20px 24px",
@@ -78,44 +87,51 @@ export function DataArchitectMasterclass() {
           className="mono"
           style={{
             fontSize: "11px",
-            color: "var(--accent, #60a5fa)",
+            color: "var(--accent)",
             letterSpacing: "0.06em",
             textTransform: "uppercase",
             display: "block",
             marginBottom: "4px",
+            fontWeight: 600,
           }}
         >
-          PANDUAN BELAJAR INTERAKTIF
+          INTERACTIVE ARCHITECTURE LAB
         </span>
         <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "var(--ink-heading)" }}>
-          Belajar Arsitektur Data: Dari Monolith ke Data Mesh
+          Enterprise Data Architecture: Monolith to Data Mesh
         </h2>
         <p style={{ margin: "6px 0 0 0", fontSize: "13.5px", color: "var(--muted)", lineHeight: 1.5 }}>
-          Panduan ringkas dan simulator interaktif untuk memahami konsep dasar arsitektur data modern, cara kerja Data Mesh, dan persiapan interview teknis.
+          Interactive architectural comparison, trade-off simulator, and Principal Data Architect interview scenarios modeled on PT NusaFinance (5 bounded domains, ODCS contracts, and UU PDP compliance).
         </p>
       </div>
 
-      {/* Navigasi 3 Tab Sederhana */}
+      {/* 3-Tab Navigation */}
       <div
+        role="tablist"
+        aria-label="Data Mesh Lab Views"
         style={{
           display: "flex",
+          flexWrap: "wrap",
           borderBottom: "1px solid var(--line)",
           backgroundColor: "var(--surface-secondary)",
         }}
       >
         {[
-          { id: "concept", label: "1. Konsep Dasar" },
-          { id: "simulator", label: "2. Simulator Interaktif" },
-          { id: "interview", label: "3. Tanya-Jawab Interview (FAQ)" },
+          { id: "concept", label: "1. Architecture Foundations" },
+          { id: "simulator", label: "2. Interactive Simulator" },
+          { id: "interview", label: "3. Principal Q&A" },
         ].map((tab) => (
           <button
             key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
             style={{
-              flex: 1,
+              flex: "1 1 180px",
               padding: "13px 16px",
               border: "none",
-              borderBottom: activeTab === tab.id ? "2px solid var(--accent, #60a5fa)" : "2px solid transparent",
+              borderBottom: activeTab === tab.id ? "2px solid var(--accent)" : "2px solid transparent",
               backgroundColor: activeTab === tab.id ? "var(--panel)" : "transparent",
               color: activeTab === tab.id ? "var(--ink-heading)" : "var(--muted)",
               fontFamily: "var(--font-mono), monospace",
@@ -131,14 +147,14 @@ export function DataArchitectMasterclass() {
       </div>
 
       {/* ================================================================== */}
-      {/* TAB 1: KONSEP DASAR (RINGKAS & TO THE POINT)                        */}
+      {/* TAB 1: ARCHITECTURE FOUNDATIONS                                    */}
       {/* ================================================================== */}
       {activeTab === "concept" && (
         <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "24px" }}>
-          {/* Perbandingan Monolith vs Data Mesh */}
+          {/* Monolith vs Data Mesh Comparison */}
           <div>
             <h3 style={{ margin: "0 0 12px 0", fontSize: "16px", color: "var(--ink-heading)" }}>
-              Perbandingan: Monolith vs Data Mesh
+              Architecture Comparison: Centralized Monolith vs. Data Mesh
             </h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
               {/* Monolith Card */}
@@ -146,20 +162,23 @@ export function DataArchitectMasterclass() {
                 style={{
                   padding: "16px",
                   borderRadius: "6px",
-                  border: "1px solid var(--line)",
+                  border: "1px solid var(--fdml-danger-border)",
                   backgroundColor: "var(--surface)",
                 }}
               >
                 <div style={{ marginBottom: "8px" }}>
-                  <strong style={{ fontSize: "13px", color: "#f43f5e" }}>Monolith Terpusat (Lama)</strong>
+                  <strong style={{ fontSize: "13px", color: "var(--fdml-danger)" }}>
+                    Centralized Monolith (Legacy)
+                  </strong>
                 </div>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.6 }}>
-                  Semua tim (Leasing, IoT, Finance, Risk) mengirim data mentah ke <strong>1 Tim Data Pusat</strong>.
+                  All operational teams (Leasing, IoT, Finance, Risk) send raw table dumps to a{" "}
+                  <strong>Single Central Data Team</strong>.
                 </p>
                 <ul style={{ margin: "8px 0 0 0", paddingLeft: "18px", fontSize: "12px", color: "var(--muted)", lineHeight: 1.6 }}>
-                  <li>Tim data pusat jadi antrean macet (bottleneck).</li>
-                  <li>Permintaan laporan baru butuh waktu berminggu-minggu.</li>
-                  <li>Perubahan kolom database sering bikin dashboard rusak diam-diam.</li>
+                  <li>Central engineering becomes an operational queue bottleneck (3–6 week backlog).</li>
+                  <li>Cross-domain reporting stalls because central engineers lack domain semantics.</li>
+                  <li>Unannounced operational schema changes silently break downstream dashboards.</li>
                 </ul>
               </div>
 
@@ -168,51 +187,54 @@ export function DataArchitectMasterclass() {
                 style={{
                   padding: "16px",
                   borderRadius: "6px",
-                  border: "1px solid rgba(16, 185, 129, 0.3)",
-                  backgroundColor: "rgba(16, 185, 129, 0.04)",
+                  border: "1px solid var(--fdml-success-border)",
+                  backgroundColor: "var(--fdml-success-bg)",
                 }}
               >
                 <div style={{ marginBottom: "8px" }}>
-                  <strong style={{ fontSize: "13px", color: "#10b981" }}>Data Mesh Otonom (Modern)</strong>
+                  <strong style={{ fontSize: "13px", color: "var(--fdml-success)" }}>
+                    Autonomous Data Mesh (Modern)
+                  </strong>
                 </div>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.6 }}>
-                  Setiap tim divisi bisnis <strong>merawat datanya sendiri</strong> dan menyajikannya sebagai produk siap pakai.
+                  Each business domain <strong>owns its analytical pipelines</strong> and publishes contract-enforced
+                  Data Products.
                 </p>
                 <ul style={{ margin: "8px 0 0 0", paddingLeft: "18px", fontSize: "12px", color: "var(--ink)", lineHeight: 1.6 }}>
-                  <li>Data dirawat oleh tim yang paling paham konteks bisnisnya.</li>
-                  <li>Ada perjanjian kontrak data (Data Contract) agar sistem aman.</li>
-                  <li>Tim lain bisa langsung mengakses data tanpa antre di tim pusat.</li>
+                  <li>Data is curated by the engineering squad closest to its business domain.</li>
+                  <li>CI-enforced Data Contracts (ODCS) block breaking schema changes pre-merge.</li>
+                  <li>Consumers query standardized output ports self-serve with zero central ETL queues.</li>
                 </ul>
               </div>
             </div>
           </div>
 
-          {/* 4 Pilar Utama Data Mesh */}
+          {/* The Four Pillars of Data Mesh */}
           <div>
             <h3 style={{ margin: "0 0 12px 0", fontSize: "16px", color: "var(--ink-heading)" }}>
-              4 Pilar Utama Data Mesh
+              The Four Pillars of Data Mesh
             </h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
               {[
                 {
                   icon: "01",
                   title: "Domain Ownership",
-                  desc: "Yang membuat data adalah yang bertanggung jawab merawatnya, bukan dilempar ke tim IT lain.",
+                  desc: "Accountability stays with the producing domain team rather than handing raw dumps off to a disconnected central group.",
                 },
                 {
                   icon: "02",
                   title: "Data as a Product",
-                  desc: "Data diperlakukan sebagai produk resmi: ada dokumentasi, jaminan kualitas, dan format yang rapi.",
+                  desc: "Analytical datasets ship with explicit schemas, documentation, ownership, and freshness SLAs (DATSIS).",
                 },
                 {
                   icon: "03",
                   title: "Self-Serve Platform",
-                  desc: "Infrastruktur disediakan otomatis sehingga tim bisnis tidak perlu pusing mengurus server.",
+                  desc: "Shared CI/CD blueprints, storage provisioning, and federated query engines abstract infrastructure overhead from domain teams.",
                 },
                 {
                   icon: "04",
                   title: "Federated Governance",
-                  desc: "Aturan keamanan dan privasi (seperti UU PDP) dicek otomatis oleh sistem, bukan lewat rapat birokrasi.",
+                  desc: "Security rules, PII masking (UU PDP No. 27/2022), and schema compatibility checks execute automatically in CI build gates.",
                 },
               ].map((p, idx) => (
                 <div
@@ -224,7 +246,12 @@ export function DataArchitectMasterclass() {
                     borderRadius: "6px",
                   }}
                 >
-                  <span className="mono" style={{ fontSize: "11px", color: "var(--accent, #60a5fa)", display: "block", marginBottom: "4px" }}>{p.icon}</span>
+                  <span
+                    className="mono"
+                    style={{ fontSize: "11px", color: "var(--accent)", fontWeight: 700, display: "block", marginBottom: "4px" }}
+                  >
+                    {p.icon}
+                  </span>
                   <strong style={{ fontSize: "13px", color: "var(--ink-heading)", display: "block", marginBottom: "4px" }}>
                     {p.title}
                   </strong>
@@ -239,35 +266,44 @@ export function DataArchitectMasterclass() {
       )}
 
       {/* ================================================================== */}
-      {/* TAB 2: SIMULATOR INTERAKTIF (BERSIH & INTUITIF)                    */}
+      {/* TAB 2: INTERACTIVE ARCHITECTURE SIMULATOR                          */}
       {/* ================================================================== */}
       {activeTab === "simulator" && (
         <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "20px" }}>
-          {/* Pilih Skenario */}
+          {/* Scenario Selector */}
           <div>
             <span
               className="mono"
-              style={{ fontSize: "11px", color: "var(--accent, #60a5fa)", textTransform: "uppercase", display: "block", marginBottom: "6px" }}
+              style={{
+                fontSize: "11px",
+                color: "var(--accent)",
+                fontWeight: 600,
+                textTransform: "uppercase",
+                display: "block",
+                marginBottom: "6px",
+              }}
             >
-              PILIH SKENARIO UNTUK MENCOBA:
+              SELECT AN ARCHITECTURE SCENARIO:
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {[
-                { id: "schema", label: "1. Perubahan Kolom Database" },
-                { id: "federation", label: "2. Gabungkan Data Lintas Divisi" },
-                { id: "privacy", label: "3. Perlindungan Privasi NIK" },
+                { id: "schema", label: "1. Operational Schema Change" },
+                { id: "federation", label: "2. Cross-Domain Risk 360 Join" },
+                { id: "privacy", label: "3. PII & UU PDP Masking" },
               ].map((sc) => (
                 <button
                   key={sc.id}
+                  type="button"
                   onClick={() => setActiveScenario(sc.id as typeof activeScenario)}
                   style={{
                     padding: "8px 14px",
                     borderRadius: "4px",
-                    border: activeScenario === sc.id ? "1px solid var(--accent, #60a5fa)" : "1px solid var(--line)",
-                    backgroundColor: activeScenario === sc.id ? "rgba(96, 165, 250, 0.15)" : "var(--surface)",
-                    color: activeScenario === sc.id ? "var(--accent, #60a5fa)" : "var(--ink)",
+                    border: activeScenario === sc.id ? "1px solid var(--accent)" : "1px solid var(--line)",
+                    backgroundColor: activeScenario === sc.id ? "var(--accent-subtle)" : "var(--surface)",
+                    color: activeScenario === sc.id ? "var(--accent)" : "var(--ink)",
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "12px",
+                    fontWeight: activeScenario === sc.id ? 600 : 400,
                     cursor: "pointer",
                   }}
                 >
@@ -277,49 +313,53 @@ export function DataArchitectMasterclass() {
             </div>
           </div>
 
-          {/* Skenario 1: Schema Change */}
+          {/* Scenario 1: Schema Change */}
           {activeScenario === "schema" && (
             <div style={{ padding: "18px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "6px" }}>
               <div style={{ marginBottom: "14px" }}>
                 <strong style={{ fontSize: "14px", color: "var(--ink-heading)", display: "block", marginBottom: "4px" }}>
-                  Kasus: Tim Leasing Ingin Mengubah Kolom 'tenor_months' Menjadi 'tenor_duration'
+                  Case: Core Leasing Renames Column &apos;tenor_months&apos; to &apos;tenor_duration&apos;
                 </strong>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)", lineHeight: 1.5 }}>
-                  Bagaimana sistem merespons perubahan kolom ini? Pilih cara di bawah untuk membandingkan:
+                  Compare how each architecture handles an upstream breaking schema change submitted by an application team:
                 </p>
               </div>
 
               {/* Mode Toggle Buttons */}
-              <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
                 <button
+                  type="button"
                   onClick={() => setSimMode("monolith")}
                   style={{
                     padding: "8px 14px",
                     borderRadius: "4px",
-                    border: simMode === "monolith" ? "1px solid #f43f5e" : "1px solid var(--line)",
-                    backgroundColor: simMode === "monolith" ? "rgba(244, 63, 94, 0.15)" : "var(--panel)",
-                    color: simMode === "monolith" ? "#f43f5e" : "var(--muted)",
+                    border: simMode === "monolith" ? "1px solid var(--fdml-danger)" : "1px solid var(--line)",
+                    backgroundColor: simMode === "monolith" ? "var(--fdml-danger-bg)" : "var(--panel)",
+                    color: simMode === "monolith" ? "var(--fdml-danger)" : "var(--muted)",
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "12px",
+                    fontWeight: simMode === "monolith" ? 600 : 400,
                     cursor: "pointer",
                   }}
                 >
-                  Cara Monolith (Tanpa Kontrak)
+                  Monolith (No Data Contract)
                 </button>
                 <button
+                  type="button"
                   onClick={() => setSimMode("mesh")}
                   style={{
                     padding: "8px 14px",
                     borderRadius: "4px",
-                    border: simMode === "mesh" ? "1px solid #10b981" : "1px solid var(--line)",
-                    backgroundColor: simMode === "mesh" ? "rgba(16, 185, 129, 0.15)" : "var(--panel)",
-                    color: simMode === "mesh" ? "#10b981" : "var(--muted)",
+                    border: simMode === "mesh" ? "1px solid var(--fdml-success)" : "1px solid var(--line)",
+                    backgroundColor: simMode === "mesh" ? "var(--fdml-success-bg)" : "var(--panel)",
+                    color: simMode === "mesh" ? "var(--fdml-success)" : "var(--muted)",
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "12px",
+                    fontWeight: simMode === "mesh" ? 600 : 400,
                     cursor: "pointer",
                   }}
                 >
-                  ✓ Cara Data Mesh (Pakai Data Contract)
+                  ✓ Data Mesh (ODCS Contract Gate)
                 </button>
               </div>
 
@@ -328,28 +368,30 @@ export function DataArchitectMasterclass() {
                 style={{
                   padding: "14px 16px",
                   borderRadius: "4px",
-                  backgroundColor: simMode === "mesh" ? "rgba(16, 185, 129, 0.08)" : "rgba(244, 63, 94, 0.08)",
-                  border: simMode === "mesh" ? "1px solid rgba(16, 185, 129, 0.3)" : "1px solid rgba(244, 63, 94, 0.3)",
+                  backgroundColor: simMode === "mesh" ? "var(--fdml-success-bg)" : "var(--fdml-danger-bg)",
+                  border: simMode === "mesh" ? "1px solid var(--fdml-success-border)" : "1px solid var(--fdml-danger-border)",
                 }}
               >
                 {simMode === "monolith" ? (
                   <div>
-                    <strong style={{ color: "#f43f5e", fontSize: "13px", display: "block", marginBottom: "4px" }}>
-                      Hasil: 14 Dashboard Rusak Seketika!
+                    <strong style={{ color: "var(--fdml-danger)", fontSize: "13px", display: "block", marginBottom: "4px" }}>
+                      Outcome: 14 Downstream Dashboards Break Silently
                     </strong>
                     <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.5 }}>
-                      Karena tidak ada kontrak resmi, developer langsung mengubah nama kolom di database operasional.
-                      Script ETL malam hari gagal berjalan, dan pagi harinya laporan komite kredit crash karena kolom yang dicari sudah tidak ada.
+                      Without a binding schema contract, developers alter the operational column directly in production.
+                      Overnight ETL jobs fail, and credit committee reports crash the next morning because the expected
+                      column no longer exists.
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <strong style={{ color: "#10b981", fontSize: "13px", display: "block", marginBottom: "4px" }}>
-                      Hasil: Perubahan Dicegat Otomatis di CI/CD Git! ✓
+                    <strong style={{ color: "var(--fdml-success)", fontSize: "13px", display: "block", marginBottom: "4px" }}>
+                      Outcome: Breaking Change Intercepted in Git CI/CD ✓
                     </strong>
                     <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.5 }}>
-                      Saat developer mengajukan Pull Request, sistem Data Contract otomatis mendeteksi bahwa perubahan kolom ini akan merusak sistem hilir (breaking change).
-                      Sistem mewajibkan rilis versi baru (v2) sambil tetap menyediakan versi lama (v1) selama masa transisi. Nol dashboard yang rusak.
+                      When the Pull Request is opened, the ODCS contract validator detects a backward-incompatible SemVer
+                      break. CI blocks the merge and enforces dual-port versioning (v1 + v2) during a 90-day transition
+                      window—zero broken dashboards.
                     </p>
                   </div>
                 )}
@@ -357,49 +399,53 @@ export function DataArchitectMasterclass() {
             </div>
           )}
 
-          {/* Skenario 2: Cross-Domain Join */}
+          {/* Scenario 2: Cross-Domain Join */}
           {activeScenario === "federation" && (
             <div style={{ padding: "18px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "6px" }}>
               <div style={{ marginBottom: "14px" }}>
                 <strong style={{ fontSize: "14px", color: "var(--ink-heading)", display: "block", marginBottom: "4px" }}>
-                  Kasus: Tim Risk Butuh Menggabungkan Data Leasing, IoT Mesin, dan Pembayaran
+                  Case: Credit Risk Needs to Join Leasing, Equipment IoT, and Billing Data
                 </strong>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)", lineHeight: 1.5 }}>
-                  Bagaimana data dari 3 tim berbeda disatukan?
+                  Compare how a Risk 360 exposure view is assembled across three independent business domains:
                 </p>
               </div>
 
               {/* Mode Toggle Buttons */}
-              <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
                 <button
+                  type="button"
                   onClick={() => setSimMode("monolith")}
                   style={{
                     padding: "8px 14px",
                     borderRadius: "4px",
-                    border: simMode === "monolith" ? "1px solid #f43f5e" : "1px solid var(--line)",
-                    backgroundColor: simMode === "monolith" ? "rgba(244, 63, 94, 0.15)" : "var(--panel)",
-                    color: simMode === "monolith" ? "#f43f5e" : "var(--muted)",
+                    border: simMode === "monolith" ? "1px solid var(--fdml-danger)" : "1px solid var(--line)",
+                    backgroundColor: simMode === "monolith" ? "var(--fdml-danger-bg)" : "var(--panel)",
+                    color: simMode === "monolith" ? "var(--fdml-danger)" : "var(--muted)",
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "12px",
+                    fontWeight: simMode === "monolith" ? 600 : 400,
                     cursor: "pointer",
                   }}
                 >
-                  Cara Monolith (Tiket ke Tim Pusat)
+                  Monolith (Central ETL Ticket)
                 </button>
                 <button
+                  type="button"
                   onClick={() => setSimMode("mesh")}
                   style={{
                     padding: "8px 14px",
                     borderRadius: "4px",
-                    border: simMode === "mesh" ? "1px solid #10b981" : "1px solid var(--line)",
-                    backgroundColor: simMode === "mesh" ? "rgba(16, 185, 129, 0.15)" : "var(--panel)",
-                    color: simMode === "mesh" ? "#10b981" : "var(--muted)",
+                    border: simMode === "mesh" ? "1px solid var(--fdml-success)" : "1px solid var(--line)",
+                    backgroundColor: simMode === "mesh" ? "var(--fdml-success-bg)" : "var(--panel)",
+                    color: simMode === "mesh" ? "var(--fdml-success)" : "var(--muted)",
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "12px",
+                    fontWeight: simMode === "mesh" ? 600 : 400,
                     cursor: "pointer",
                   }}
                 >
-                  ✓ Cara Data Mesh (Self-Serve Query)
+                  ✓ Data Mesh (Self-Serve Federated Query)
                 </button>
               </div>
 
@@ -408,28 +454,29 @@ export function DataArchitectMasterclass() {
                 style={{
                   padding: "14px 16px",
                   borderRadius: "4px",
-                  backgroundColor: simMode === "mesh" ? "rgba(16, 185, 129, 0.08)" : "rgba(244, 63, 94, 0.08)",
-                  border: simMode === "mesh" ? "1px solid rgba(16, 185, 129, 0.3)" : "1px solid rgba(244, 63, 94, 0.3)",
+                  backgroundColor: simMode === "mesh" ? "var(--fdml-success-bg)" : "var(--fdml-danger-bg)",
+                  border: simMode === "mesh" ? "1px solid var(--fdml-success-border)" : "1px solid var(--fdml-danger-border)",
                 }}
               >
                 {simMode === "monolith" ? (
                   <div>
-                    <strong style={{ color: "#f43f5e", fontSize: "13px", display: "block", marginBottom: "4px" }}>
-                      Hasil: Antre Tiket 3–4 Minggu di Tim Data Pusat
+                    <strong style={{ color: "var(--fdml-danger)", fontSize: "13px", display: "block", marginBottom: "4px" }}>
+                      Outcome: 3–6 Week Backlog in Central Data Engineering
                     </strong>
                     <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.5 }}>
-                      Tim Risk harus membuat tiket permintaan kerja. Tim data pusat yang tidak paham seluk-beluk sensor mesin harus belajar tabel dari nol,
-                      membuat pipeline baru, dan laporan baru selesai sebulan kemudian. Keputusan bisnis terlambat.
+                      Credit Risk submits a central backlog ticket and waits weeks while central engineers reverse-engineer
+                      unfamiliar IoT telemetry and billing schemas to build a bespoke pipeline. Restructure decisions stall.
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <strong style={{ color: "#10b981", fontSize: "13px", display: "block", marginBottom: "4px" }}>
-                      Hasil: Selesai Mandiri dalam Hitungan Menit! ✓
+                    <strong style={{ color: "var(--fdml-success)", fontSize: "13px", display: "block", marginBottom: "4px" }}>
+                      Outcome: Self-Serve Risk 360 Query Completed in &lt; 15 Minutes ✓
                     </strong>
                     <p style={{ margin: 0, fontSize: "12.5px", color: "var(--ink)", lineHeight: 1.5 }}>
-                      Karena masing-masing tim (Leasing, IoT, Finance) sudah menyediakan port data resmi yang terstandar,
-                      tim Risk bisa langsung membaca port data tersebut secara mandiri (self-serve) menggunakan kueri SQL federasi tanpa perlu menunggu siapa pun.
+                      Because each domain publishes standardized ANSI SQL / Iceberg output ports (
+                      <code>leasing_dp</code>, <code>equipment_dp</code>, <code>finance_dp</code>), Credit Risk joins them
+                      directly in-memory via Trino federation with zero central team handoffs.
                     </p>
                   </div>
                 )}
@@ -437,49 +484,53 @@ export function DataArchitectMasterclass() {
             </div>
           )}
 
-          {/* Skenario 3: Privacy */}
+          {/* Scenario 3: Privacy */}
           {activeScenario === "privacy" && (
             <div style={{ padding: "18px", backgroundColor: "var(--surface)", border: "1px solid var(--line)", borderRadius: "6px" }}>
               <div style={{ marginBottom: "14px" }}>
                 <strong style={{ fontSize: "14px", color: "var(--ink-heading)", display: "block", marginBottom: "4px" }}>
-                  Kasus: Melindungi Data Pribadi Debitur (NIK KTP) Sesuai UU PDP No. 27/2022
+                  Case: Protecting Borrower National ID (NIK) Under Indonesia UU PDP No. 27/2022
                 </strong>
                 <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)", lineHeight: 1.5 }}>
-                  Bagaimana sistem membedakan hak akses data sensitif?
+                  Compare how Federated Computational Governance enforces role-based masking at the output port:
                 </p>
               </div>
 
               {/* Role Toggle Buttons */}
-              <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
                 <button
+                  type="button"
                   onClick={() => setPrivacyRole("staff")}
                   style={{
                     padding: "8px 14px",
                     borderRadius: "4px",
-                    border: privacyRole === "staff" ? "1px solid var(--accent, #60a5fa)" : "1px solid var(--line)",
-                    backgroundColor: privacyRole === "staff" ? "rgba(96, 165, 250, 0.15)" : "var(--panel)",
-                    color: privacyRole === "staff" ? "var(--accent, #60a5fa)" : "var(--muted)",
+                    border: privacyRole === "staff" ? "1px solid var(--accent)" : "1px solid var(--line)",
+                    backgroundColor: privacyRole === "staff" ? "var(--accent-subtle)" : "var(--panel)",
+                    color: privacyRole === "staff" ? "var(--accent)" : "var(--muted)",
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "12px",
+                    fontWeight: privacyRole === "staff" ? 600 : 400,
                     cursor: "pointer",
                   }}
                 >
-                  Role: Staf Analis Umum
+                  Role: General Risk Analyst
                 </button>
                 <button
+                  type="button"
                   onClick={() => setPrivacyRole("auditor")}
                   style={{
                     padding: "8px 14px",
                     borderRadius: "4px",
-                    border: privacyRole === "auditor" ? "1px solid #10b981" : "1px solid var(--line)",
-                    backgroundColor: privacyRole === "auditor" ? "rgba(16, 185, 129, 0.15)" : "var(--panel)",
-                    color: privacyRole === "auditor" ? "#10b981" : "var(--muted)",
+                    border: privacyRole === "auditor" ? "1px solid var(--fdml-success)" : "1px solid var(--line)",
+                    backgroundColor: privacyRole === "auditor" ? "var(--fdml-success-bg)" : "var(--panel)",
+                    color: privacyRole === "auditor" ? "var(--fdml-success)" : "var(--muted)",
                     fontFamily: "var(--font-mono), monospace",
                     fontSize: "12px",
+                    fontWeight: privacyRole === "auditor" ? 600 : 400,
                     cursor: "pointer",
                   }}
                 >
-                  Role: Auditor Kepatuhan Resmi
+                  Role: Authorized Compliance Auditor
                 </button>
               </div>
 
@@ -488,20 +539,28 @@ export function DataArchitectMasterclass() {
                 style={{
                   padding: "14px 16px",
                   borderRadius: "4px",
-                  backgroundColor: "rgba(96, 165, 250, 0.06)",
+                  backgroundColor: "var(--panel)",
                   border: "1px solid var(--line)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
-                  <span className="mono" style={{ fontSize: "11px", color: "var(--muted)" }}>TAMPILAN NIK DI HASIL KUERI:</span>
-                  <code style={{ fontSize: "14px", color: privacyRole === "staff" ? "#f59e0b" : "#10b981", fontWeight: 700 }}>
+                <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "10px", marginBottom: "6px" }}>
+                  <span className="mono" style={{ fontSize: "11px", color: "var(--muted)" }}>
+                    QUERY OUTPUT FOR NIK FIELD:
+                  </span>
+                  <code
+                    style={{
+                      fontSize: "14px",
+                      color: privacyRole === "staff" ? "var(--fdml-warning)" : "var(--fdml-success)",
+                      fontWeight: 700,
+                    }}
+                  >
                     {privacyRole === "staff" ? "3201****0002" : "3201042908880002"}
                   </code>
                 </div>
-                <p style={{ margin: 0, fontSize: "12px", color: "var(--muted)", lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: "12px", color: "var(--ink)", lineHeight: 1.5 }}>
                   {privacyRole === "staff"
-                    ? "Dynamic Row-Level Security otomatis menyamarkan angka tengah NIK di layer database. Data mentah tidak pernah bocor ke komputer analis, memenuhi kepatuhan UU PDP."
-                    : "Token auditor resmi memverifikasi hak akses. NIK asli ditampilkan dan sistem otomatis mencatat catatan audit kriptografis (siapa yang membaca, jam berapa, dan alasannya)."}
+                    ? "Dynamic Row-Level Security (RLS) masks middle digits at the database output port. Raw 16-digit NIKs never reach analyst workstations, enforcing UU PDP No. 27/2022 Article 20 compliance."
+                    : "An authorized compliance auditor role token unlocks the unmasked identifier while OpenLineage writes an immutable audit log (principal, timestamp, query, and justification) per UU PDP Article 39."}
                 </p>
               </div>
             </div>
@@ -510,16 +569,16 @@ export function DataArchitectMasterclass() {
       )}
 
       {/* ================================================================== */}
-      {/* TAB 3: TANYA-JAWAB INTERVIEW (FAQ RINGKAS & JELAS)                  */}
+      {/* TAB 3: PRINCIPAL ARCHITECTURE Q&A                                  */}
       {/* ================================================================== */}
       {activeTab === "interview" && (
         <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "14px" }}>
           <div>
             <h3 style={{ margin: "0 0 6px 0", fontSize: "16px", color: "var(--ink-heading)" }}>
-              6 Pertanyaan Kunci Wawancara Data Architect
+              6 Key Data Architect Interview Questions
             </h3>
             <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)" }}>
-              Pertanyaan yang paling sering muncul saat interview arsitektur data, disertai poin inti jawaban cepat.
+              Core architectural trade-offs and governance decisions tested in Senior &amp; Principal Data Architect interviews.
             </p>
           </div>
 
@@ -531,44 +590,58 @@ export function DataArchitectMasterclass() {
                   key={idx}
                   style={{
                     backgroundColor: "var(--surface)",
-                    border: isOpen ? "1px solid var(--accent, #60a5fa)" : "1px solid var(--line)",
+                    border: isOpen ? "1px solid var(--accent)" : "1px solid var(--line)",
                     borderRadius: "6px",
                     overflow: "hidden",
                     transition: "all 0.15s ease",
                   }}
                 >
-                  <div
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setExpandedFaq(isOpen ? null : idx)}
                     style={{
+                      width: "100%",
+                      border: "none",
+                      textAlign: "left",
                       padding: "14px 18px",
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
+                      gap: "12px",
                       cursor: "pointer",
-                      backgroundColor: isOpen ? "rgba(96, 165, 250, 0.04)" : "transparent",
+                      backgroundColor: isOpen ? "var(--accent-subtle)" : "transparent",
                     }}
                   >
-                    <strong style={{ fontSize: "13.5px", color: isOpen ? "var(--accent, #60a5fa)" : "var(--ink-heading)" }}>
+                    <strong style={{ fontSize: "13.5px", color: isOpen ? "var(--accent)" : "var(--ink-heading)" }}>
                       #{idx + 1}. {faq.q}
                     </strong>
-                    <span style={{ fontSize: "12px", color: "var(--muted)", fontFamily: "var(--font-mono), monospace" }}>
-                      {isOpen ? "▲ Tutup" : "▼ Buka"}
+                    <span
+                      style={{
+                        fontSize: "12px",
+                        color: "var(--muted)",
+                        fontFamily: "var(--font-mono), monospace",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {isOpen ? "▲ Collapse" : "▼ Expand"}
                     </span>
-                  </div>
+                  </button>
 
                   {isOpen && (
-                    <div style={{ padding: "0 18px 16px 18px", borderTop: "1px solid var(--line)", paddingTop: "12px" }}>
+                    <div style={{ padding: "12px 18px 16px 18px", borderTop: "1px solid var(--line)" }}>
                       <div
                         style={{
-                          padding: "8px 12px",
+                          padding: "10px 12px",
                           borderRadius: "4px",
-                          backgroundColor: "rgba(16, 185, 129, 0.08)",
-                          borderLeft: "3px solid #10b981",
+                          backgroundColor: "var(--fdml-success-bg)",
+                          border: "1px solid var(--fdml-success-border)",
+                          borderLeft: "3px solid var(--fdml-success)",
                           marginBottom: "10px",
                           fontSize: "12px",
                         }}
                       >
-                        <strong style={{ color: "#10b981" }}>Inti Jawaban: </strong>
+                        <strong style={{ color: "var(--fdml-success)" }}>Key Takeaway: </strong>
                         <span style={{ color: "var(--ink)" }}>{faq.takeaway}</span>
                       </div>
                       <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)", lineHeight: 1.6 }}>

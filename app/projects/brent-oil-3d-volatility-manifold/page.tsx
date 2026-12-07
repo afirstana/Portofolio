@@ -83,7 +83,7 @@ export default function BrentOil3DProjectPage() {
               gap: 6,
               fontSize: 11.5,
               fontWeight: 700,
-              color: "var(--accent)",
+              color: "var(--accent-hover)",
               textDecoration: "none",
               letterSpacing: "0.04em",
             }}
@@ -139,7 +139,7 @@ export default function BrentOil3DProjectPage() {
             </h2>
             <p className="fdml-studio-lede">
               Topographical manifold surface{" "}
-              <code className="mono" style={{ color: "var(--accent)", padding: "2px 7px", backgroundColor: "var(--accent-subtle)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 12 }}>
+              <code className="mono" style={{ color: "var(--accent-hover)", padding: "2px 7px", backgroundColor: "var(--accent-subtle)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 12 }}>
                 ℳ(t, r) ⟶ z
               </code>{" "}
               projecting 35.5 years of empirical price shock distributions across 36 annual epochs. Rotate freely in 3D orbit, zoom into specific regimes, and inspect the 7 historical geopolitical crisis beacons.

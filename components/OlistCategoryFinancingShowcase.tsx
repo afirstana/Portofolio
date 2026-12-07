@@ -39,8 +39,8 @@ const CATEGORIES_DATA: CategoryData[] = [
   { category: "Books (Technical)", creditOrders: 187, avgInstallments: 2.48, avgOrderValue: 93.01, classification: "Educational media", cohort: "consumable", type: "consumable", financingAction: "Student discount voucher pairing instead of extended installments." },
   { category: "Food & Drink", creditOrders: 158, avgInstallments: 2.43, avgOrderValue: 95.93, classification: "Gourmet & perishables", cohort: "consumable", type: "consumable", financingAction: "Avoid extended installment financing fees on perishable inventory." },
   { category: "Food", creditOrders: 318, avgInstallments: 2.33, avgOrderValue: 86.17, classification: "Consumable groceries", cohort: "consumable", type: "consumable", financingAction: "Cash/Boleto and instant debit preferred to maintain grocer margins." },
-  { category: "Home Appliances (Basic)", creditOrders: 597, avgInstallments: 2.22, avgOrderValue: 125.00, classification: "Entry-level home items", cohort: "consumable", type: "consumable", financingAction: "Low ticket size ($< R$ 130); encourage 1x–2x settlement." },
-  { category: "Electronics (Small)", creditOrders: 1823, avgInstallments: 2.04, avgOrderValue: 87.68, classification: "Low-cost peripheral devices", cohort: "consumable", type: "consumable", financingAction: "Impulse purchase price point ($< R$ 90); 1x settlement standard." },
+  { category: "Home Appliances (Basic)", creditOrders: 597, avgInstallments: 2.22, avgOrderValue: 125.00, classification: "Entry-level home items", cohort: "consumable", type: "consumable", financingAction: "Low ticket size (< R$ 130); encourage 1x–2x settlement." },
+  { category: "Electronics (Small)", creditOrders: 1823, avgInstallments: 2.04, avgOrderValue: 87.68, classification: "Low-cost peripheral devices", cohort: "consumable", type: "consumable", financingAction: "Impulse purchase price point (< R$ 90); 1x settlement standard." },
   { category: "Drinks", creditOrders: 230, avgInstallments: 1.95, avgOrderValue: 91.15, classification: "Fast-moving consumable beverage", cohort: "consumable", type: "consumable", financingAction: "Zero installment subsidy needed. Direct payment settles immediately." },
 ];
 
@@ -227,7 +227,7 @@ export function OlistCategoryFinancingShowcase() {
                   : item.avgInstallments >= 4.0
                   ? "#f59e0b"
                   : item.avgInstallments >= 2.5
-                  ? "#38bdf8"
+                  ? "#0ea5e9"
                   : "#10b981";
 
                 return (
@@ -272,6 +272,7 @@ export function OlistCategoryFinancingShowcase() {
                       <div
                         style={{
                           width: `${barWidthPct}%`,
+                          minWidth: 42,
                           height: "100%",
                           backgroundColor: barColor,
                           borderRadius: 2,
@@ -279,10 +280,21 @@ export function OlistCategoryFinancingShowcase() {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "flex-end",
-                          paddingRight: 6,
+                          paddingRight: 3,
                         }}
                       >
-                        <span style={{ fontSize: 9, fontFamily: "monospace", color: "#ffffff", fontWeight: 700 }}>
+                        <span
+                          style={{
+                            fontSize: 9,
+                            fontFamily: "monospace",
+                            color: "#ffffff",
+                            backgroundColor: "rgba(2, 6, 23, 0.85)",
+                            padding: "1px 5px",
+                            borderRadius: 2,
+                            fontWeight: 700,
+                            lineHeight: 1.2,
+                          }}
+                        >
                           {item.avgInstallments.toFixed(2)}x
                         </span>
                       </div>
@@ -338,7 +350,7 @@ export function OlistCategoryFinancingShowcase() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 14 }}>
               <div style={{ backgroundColor: "var(--panel)", padding: "8px 10px", borderRadius: 3, border: "1px solid var(--line)" }}>
                 <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)", display: "block" }}>AVG INSTALLMENTS</span>
-                <strong style={{ fontSize: 18, color: activeCat.avgInstallments >= 4.0 ? "var(--accent)" : "#38bdf8", fontFamily: "monospace" }}>
+                <strong style={{ fontSize: 18, color: activeCat.avgInstallments >= 4.0 ? "var(--accent)" : "#0284c7", fontFamily: "monospace" }}>
                   {activeCat.avgInstallments.toFixed(2)}x
                 </strong>
                 <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)", display: "block" }}>tenor duration</span>
@@ -346,7 +358,7 @@ export function OlistCategoryFinancingShowcase() {
 
               <div style={{ backgroundColor: "var(--panel)", padding: "8px 10px", borderRadius: 3, border: "1px solid var(--line)" }}>
                 <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)", display: "block" }}>AVERAGE ORDER VALUE</span>
-                <strong style={{ fontSize: 18, color: "#38bdf8", fontFamily: "monospace" }}>
+                <strong style={{ fontSize: 18, color: "#0284c7", fontFamily: "monospace" }}>
                   R$ {activeCat.avgOrderValue.toFixed(2)}
                 </strong>
                 <span className="mono" style={{ fontSize: 8.5, color: "var(--dim)", display: "block" }}>mean basket size</span>
@@ -513,11 +525,11 @@ export function OlistCategoryFinancingShowcase() {
                           style={{
                             fontFamily: "monospace",
                             fontWeight: 700,
-                            color: isDurable ? "var(--accent)" : "#38bdf8",
-                            backgroundColor: isDurable ? "var(--accent-subtle)" : "rgba(56, 189, 248, 0.08)",
+                            color: isDurable ? "var(--accent)" : "#0284c7",
+                            backgroundColor: isDurable ? "var(--accent-subtle)" : "rgba(2, 132, 199, 0.1)",
                             padding: "2px 6px",
                             borderRadius: 2,
-                            border: `1px solid ${isDurable ? "var(--accent)" : "rgba(56, 189, 248, 0.3)"}`,
+                            border: `1px solid ${isDurable ? "var(--accent)" : "rgba(2, 132, 199, 0.35)"}`,
                           }}
                         >
                           {row.avgInstallments.toFixed(2)}x

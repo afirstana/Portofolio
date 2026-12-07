@@ -13,7 +13,7 @@ export function ForensicAuditDashboard() {
       <div className="fraud-dashboard-header">
         <div className="fraud-header-top mono">
           <div className="hud-badge">
-            <strong>05. FORENSIC TRANSACTION AUDIT &amp; DRILL-DOWN CONSOLE</strong>
+            <strong>06. FORENSIC TRANSACTION AUDIT &amp; DRILL-DOWN CONSOLE</strong>
           </div>
           <div className="hud-right-tags">
             <span className="hud-local-tag">100% LOCAL-FIRST</span>

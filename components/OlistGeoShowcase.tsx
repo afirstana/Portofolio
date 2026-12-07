@@ -49,12 +49,12 @@ const STATES_METRICS: Record<string, StateRecord> = {
 };
 
 const DISTANCE_SPECTRUM = [
-  { tier: "< 50 km", lead_time: 5.7, label: "Metro / Local", orders: "11.7k orders", speed: "5.7 Days", color: "#10b981" },
-  { tier: "50 – 200 km", lead_time: 7.6, label: "Intra-State Road", orders: "12.9k orders", speed: "7.6 Days", color: "#34d399" },
-  { tier: "200 – 500 km", lead_time: 11.7, label: "Regional Neighbor", orders: "30.3k orders", speed: "11.7 Days", color: "#facc15" },
-  { tier: "500 – 1,000 km", lead_time: 13.8, label: "Inter-State Trunk", orders: "25.7k orders", speed: "13.8 Days", color: "#fb923c" },
+  { tier: "< 50 km", lead_time: 5.7, label: "Metro / Local", orders: "11.7k orders", speed: "5.7 Days", color: "#047857" },
+  { tier: "50 – 200 km", lead_time: 7.6, label: "Intra-State Road", orders: "12.9k orders", speed: "7.6 Days", color: "#0d9488" },
+  { tier: "200 – 500 km", lead_time: 11.7, label: "Regional Neighbor", orders: "30.3k orders", speed: "11.7 Days", color: "#b45309" },
+  { tier: "500 – 1,000 km", lead_time: 13.8, label: "Inter-State Trunk", orders: "25.7k orders", speed: "13.8 Days", color: "#c2410c" },
   { tier: "1,000 – 2,000 km", lead_time: 17.5, label: "Long-Haul Corridor", orders: "9.7k orders", speed: "17.5 Days", color: "var(--accent)" },
-  { tier: "> 2,000 km", lead_time: 20.7, label: "Continental Remote", orders: "5.6k orders", speed: "20.7 Days", color: "#ef4444" }
+  { tier: "> 2,000 km", lead_time: 20.7, label: "Continental Remote", orders: "5.6k orders", speed: "20.7 Days", color: "#dc2626" }
 ];
 
 export function OlistGeoShowcase() {
@@ -69,7 +69,7 @@ export function OlistGeoShowcase() {
     if (metric.revenue_pct >= 10) return "rgba(var(--accent-rgb), 0.75)";
     if (metric.revenue_pct >= 3) return "rgba(var(--accent-rgb), 0.45)";
     if (metric.revenue_pct >= 1) return "rgba(var(--accent-rgb), 0.25)";
-    return "var(--line)";
+    return "var(--panel)";
   };
 
   return (
@@ -93,7 +93,7 @@ export function OlistGeoShowcase() {
       </div>
 
       {/* Map & State Metrics Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 18, alignItems: "start", marginBottom: 18 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 18, alignItems: "start", marginBottom: 18 }}>
         {/* Real Brazil Vector Map */}
         <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px", position: "relative" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
@@ -132,8 +132,8 @@ export function OlistGeoShowcase() {
                     <path
                       d={pathD}
                       fill={getStateColor(uf, isHovered)}
-                      stroke={isHovered ? "var(--ink-heading)" : "var(--line)"}
-                      strokeWidth={isHovered ? 2 : 0.8}
+                      stroke={isHovered ? "var(--ink-heading)" : "var(--line-strong)"}
+                      strokeWidth={isHovered ? 2 : 1}
                       filter={isHovered ? "url(#geoEmberGlow)" : "none"}
                     />
 
@@ -143,8 +143,20 @@ export function OlistGeoShowcase() {
                         y={centroid.y}
                         textAnchor="middle"
                         dominantBaseline="central"
-                        fill={isHovered ? "#ffffff" : (uf === "SP" || uf === "RJ" || uf === "MG" ? "#ffffff" : "var(--dim)")}
-                        fontSize={isHovered ? 12 : (uf === "SP" || uf === "RJ" || uf === "MG" || uf === "BA" || uf === "RS" ? 10 : 8)}
+                        fill={isHovered || uf === "SP" || uf === "RJ" || uf === "MG" ? "#ffffff" : "var(--ink-heading)"}
+                        fontSize={
+                          isHovered
+                            ? uf === "DF"
+                              ? 9
+                              : 12
+                            : uf === "DF"
+                              ? 6.5
+                              : uf === "SE"
+                                ? 7
+                                : uf === "SP" || uf === "RJ" || uf === "MG" || uf === "BA" || uf === "RS"
+                                  ? 10
+                                  : 8
+                        }
                         fontFamily="var(--font-mono)"
                         fontWeight={isHovered || uf === "SP" ? "bold" : "normal"}
                         style={{ pointerEvents: "none" }}
@@ -157,10 +169,10 @@ export function OlistGeoShowcase() {
               })}
             </svg>
 
-            <div style={{ position: "absolute", bottom: 6, left: 8, fontSize: 8, fontFamily: "monospace", color: "var(--dim)", backgroundColor: "var(--bg-translucent)", border: "1px solid var(--line)", padding: "3px 6px", borderRadius: 2 }}>
-              <span style={{ color: "var(--accent)", marginRight: 5 }}>■ Southeast Core (62.5%)</span>
-              <span style={{ color: "rgba(var(--accent-rgb), 0.6)", marginRight: 5 }}>■ South (14.6%)</span>
-              <span>□ Other</span>
+            <div style={{ position: "absolute", bottom: 6, left: 8, fontSize: 8.5, fontFamily: "monospace", color: "var(--ink)", backgroundColor: "var(--bg-translucent)", border: "1px solid var(--line)", padding: "3px 6px", borderRadius: 2, pointerEvents: "none" }}>
+              <span style={{ marginRight: 6 }}><span style={{ color: "var(--accent)" }}>■</span> Southeast Core (62.5%)</span>
+              <span style={{ marginRight: 6 }}><span style={{ color: "rgba(var(--accent-rgb), 0.7)" }}>■</span> South (14.6%)</span>
+              <span><span style={{ color: "var(--dim)" }}>□</span> Other</span>
             </div>
           </div>
         </div>
@@ -204,7 +216,7 @@ export function OlistGeoShowcase() {
 
             <div style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", padding: "8px 10px", borderRadius: 2 }}>
               <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>AVG LEAD TIME</span>
-              <strong style={{ fontSize: 13, color: activeState.avg_lead_time > 18 ? "#ef4444" : activeState.avg_lead_time > 12 ? "#facc15" : "#10b981", fontFamily: "monospace" }}>
+              <strong style={{ fontSize: 13, color: activeState.avg_lead_time > 18 ? "#dc2626" : activeState.avg_lead_time > 12 ? "#b45309" : "#047857", fontFamily: "monospace" }}>
                 {activeState.avg_lead_time} Days
               </strong>
             </div>
@@ -245,7 +257,7 @@ export function OlistGeoShowcase() {
 
       {/* 2.0x Disparity Comparison Spectrum */}
       <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "16px 18px", borderRadius: 3 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
           <span className="mono" style={{ color: "var(--dim)", fontSize: 9 }}>
             DISTANCE VS TRANSIT DURATION SPECTRUM (6 HAVERSINE DISTANCE TIERS):
           </span>
@@ -254,7 +266,7 @@ export function OlistGeoShowcase() {
           </span>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 8 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: 8 }}>
           {DISTANCE_SPECTRUM.map((tier) => (
             <div key={tier.tier} style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", padding: "10px 8px", borderRadius: 2, textAlign: "center" }}>
               <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>{tier.tier}</span>

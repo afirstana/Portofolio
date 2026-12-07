@@ -83,7 +83,7 @@ $$\mathcal{M}: (t, r) \in \mathcal{T} \times \mathcal{R} \longmapsto z \in \math
 Rather than forcing stakeholders to interpret complex mathematical equations, the 3D manifold visualizes risk as a natural physical landscape:
 
 | Axis Dimension | Mathematical Variable | Physical Terrain Meaning | Real-World Range |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | **Horizontal (X-Axis)** | Time Epochs: $t \in \mathcal{T}$ | **Historical Timeline** (Decades of global macroeconomic history) | 36 Annual Epochs (**1987 – 2024**) |
 | **Depth (Y-Axis)** | Return Shock: $r \in \mathcal{R}$ | **Daily Price Shock Magnitude** (Downside collapse vs Upside squeeze) | 19 Shock Bins (**-14.0% to +14.0%**) |
 | **Elevation (Z-Axis)** | Probability Density: $z \in \mathbb{R}^+$ | **Volatility Elevation** (Height of probability concentration & tail risk) | Density Peaks (0.0 to 160.0 normalized) |
@@ -97,7 +97,7 @@ $$z(t, r) = \max \left( \exp\left(-\frac{r^2}{2\sigma_t^2}\right), \; \sum_{k=1}
 Rather than treating this as an abstract equation, each mathematical term directly sculpts the physical geometry of the 3D terrain:
 
 | Landscape Component | Mathematical Engine | Physical Geometry on 3D Surface | Real-World Economic Meaning |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | **Peacetime Calm Spine** `0.0% Central Ridge` | $\exp(-r^2 / 2\sigma_t^2)$ | **Razor-Sharp Center Spine** centered along 0% return axis | In calm macroeconomic periods (e.g. 1992–1996), spot prices remain tightly range-bound; daily returns cluster around 0% with low baseline volatility ($\sigma_t \approx 1.8\%$). |
 | **Supply Shock Peaks** `+8% to +12% Spires ▲` | $+\gamma_k \cdot \exp(-(r - r_k)^2 / 2\delta_k^2)$ | **Towering High-Elevation Spires** rising along positive return axis | Abrupt geopolitical supply threats (1990 Gulf War, 2008 Commodity Peak, 2022 Ukraine War) trigger panic buying and violent upside squeezes. |
 | **Demand Shock Chasms** `-7% to -14% Chasms ▼` | $-\gamma_k \cdot \exp(-(r - r_k)^2 / 2\delta_k^2)$ | **Deep Topographical Chasms & Abysses** plunging along negative axis | Global liquidity crises and demand halts (1998 Asian Contagion, 2020 COVID lockdown) saturate physical storage and trigger liquidation waterfalls. |
@@ -114,7 +114,7 @@ Lane: 3D Volatility Manifold Projection Pipeline | Zero-Dependency Native Matrix
 The structural topography of the 3D manifold visually contrasts calm historical periods against severe geopolitical crises:
 
 | Historical Era & 3D Beacon | Timeline | Spot Price | Daily Shock | Topographical Manifold Geometry | Governing Macro Driver & Market Mechanism |
-|---|---|---|---|---|---|
+| :--- | :---: | ---: | :---: | :--- | :--- |
 | **1990 Gulf War Shock** | 1990 – 1991 | \$22.25 | `+8.5% ▲` | **Jagged Positive Ridge** | Iraqi invasion of Kuwait and Middle Eastern supply panic (+59.7% price surge in 30 days). |
 | **Mid-90s Macro Stability** | 1992 – 1996 | \$18.50 | `0.0%` | **Razor-Sharp Calm Spine** | Steady Western economic expansion and disciplined OPEC quota enforcement without disruptions. |
 | **1998 Asian Glut & Contagion** | 1997 – 1999 | \$9.55 | `-6.8% ▼` | **Downward Canyon Plunge** | Asian Tiger economic collapse decimated demand while delayed OPEC cuts flooded global storage. |
@@ -137,10 +137,10 @@ To achieve **60 FPS real-time rendering** on all devices with **zero external li
 
 ### Camera Transformation Pipeline: 3-Stage Mathematical Matrix
 
-To achieve **60 FPS zero-dependency rendering** (<10 kB payload vs 500 kB+ for Three.js), each vertex coordinate $P = (x, y, z)$ on the 3D surface is projected into 2D canvas screen pixels through 3 sequential coordinate operations:
+Each vertex coordinate $P = (x, y, z)$ on the 3D surface is projected into 2D canvas screen pixels through three sequential coordinate operations:
 
 | Step | Transformation Stage | Mathematical Engine | Physical Camera & Screen Effect |
-|---|---|---|---|
+| :---: | :--- | :--- | :--- |
 | **01** | **Horizontal Yaw Orbit** (Azimuth $\theta$) | $x_1 = x \cos\theta - y \sin\theta$<br/>$y_1 = x \sin\theta + y \cos\theta$ | Orbits the camera 360° horizontally around the center of the historical terrain manifold. |
 | **02** | **Vertical Pitch & Centering** (Elevation $\phi$) | $X_{\text{cam}} = x_1$<br/>$Y_{\text{cam}} = z_{\text{centered}} \cos\phi + y_1 \sin\phi$<br/>$Z_{\text{cam}} = d_{\text{cam}} + y_1 \cos\phi - z_{\text{centered}} \sin\phi$ | Tilts camera downward by angle $\phi$ while centering elevation ($z_{\text{centered}} = z - 45$), keeping peaks upright into the sky. |
 | **03** | **Perspective Canvas Mapping** (Focal $f = 680$) | $X_s = X_{\text{center}} + X_{\text{cam}} \cdot (f / Z_{\text{cam}})$<br/>$Y_s = Y_{\text{center}} - Y_{\text{cam}} \cdot (f / Z_{\text{cam}})$ | Projects 3D camera coordinates to 2D screen pixels $(X_s, Y_s)$, scaling perspective inversely with depth distance $Z_{\text{cam}}$. |
@@ -164,7 +164,7 @@ The manifold grid is composed of **630 quadrilateral facets**. Before rasterizat
 Standard financial risk models (e.g., Black-Scholes, traditional VaR) rely on the convenient assumption of a Gaussian Normal distribution. On the Brent Oil 3D manifold, empirical reality thoroughly dismantles this hypothesis:
 
 | Risk Metric | Standard Gaussian Model | Brent Oil Empirical Reality | Practical Risk Implication |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | **Excess Kurtosis** | 3.00 (Mesokurtic) | **45.43 (Extreme Leptokurtic)** | Tail events occur with **15.1x greater density** than standard models predict. |
 | **99% Daily Value-at-Risk (VaR)** | -2.33% | **-7.12%** | Downside loss potential is **3.1x more severe** during market dislocations. |
 | **5-Sigma (±5σ) Probability** | 1 in 13,900 years | **7 crises in 35.5 years** | Black Swan shocks are structural market realities, not statistical impossibilities. |

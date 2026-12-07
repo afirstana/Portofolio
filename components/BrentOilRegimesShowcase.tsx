@@ -33,7 +33,7 @@ const REGIME_ERAS: RegimeEra[] = [
     max: 41.45,
     std: 4.00,
     volatility_pct: 2.29,
-    color: "#10b981",
+    color: "var(--fdml-success)",
     startYear: 1987,
     endYear: 1999,
     catalysts: [
@@ -75,7 +75,7 @@ const REGIME_ERAS: RegimeEra[] = [
     max: 128.14,
     std: 26.09,
     volatility_pct: 1.91,
-    color: "#38bdf8",
+    color: "var(--brent-info)",
     startYear: 2010,
     endYear: 2019,
     catalysts: [
@@ -96,7 +96,7 @@ const REGIME_ERAS: RegimeEra[] = [
     max: 133.18,
     std: 27.04,
     volatility_pct: 3.78,
-    color: "#f59e0b",
+    color: "var(--fdml-warning)",
     startYear: 2020,
     endYear: 2022,
     catalysts: [
@@ -118,8 +118,8 @@ export function BrentOilRegimesShowcase() {
 
   // SVG Chart Setup
   const svgWidth = 720;
-  const svgHeight = 220;
-  const padding = { top: 25, right: 30, bottom: 35, left: 45 };
+  const svgHeight = 224;
+  const padding = { top: 28, right: 30, bottom: 35, left: 45 };
   const innerWidth = svgWidth - padding.left - padding.right;
   const innerHeight = svgHeight - padding.top - padding.bottom;
 
@@ -135,9 +135,24 @@ export function BrentOilRegimesShowcase() {
     return padding.top + innerHeight - (price / maxPrice) * innerHeight;
   };
 
+  const corridorMidX = (getXByYear(selectedEra.startYear) + getXByYear(selectedEra.endYear)) / 2;
+  const eraLabelAnchor: "start" | "middle" | "end" =
+    corridorMidX > svgWidth - padding.right - 115
+      ? "end"
+      : corridorMidX < padding.left + 115
+      ? "start"
+      : "middle";
+  const eraLabelX =
+    eraLabelAnchor === "end"
+      ? svgWidth - padding.right
+      : eraLabelAnchor === "start"
+      ? padding.left
+      : corridorMidX;
+
   return (
     <section
       id="market-regimes-matrix"
+      className="fdml-studio brent-regimes-studio"
       style={{
         margin: "32px 0",
         backgroundColor: "var(--panel)",
@@ -147,6 +162,25 @@ export function BrentOilRegimesShowcase() {
       }}
       aria-label="Four Decades of Market Regimes Interactive Console"
     >
+      <style>{`
+        .brent-regimes-studio {
+          --brent-info: #38bdf8;
+        }
+        [data-theme="light"] .brent-regimes-studio {
+          --brent-info: #0369a1;
+        }
+        .brent-regimes-grid {
+          display: grid;
+          grid-template-columns: 1.3fr 1fr;
+          gap: 16px;
+          align-items: stretch;
+        }
+        @media (max-width: 900px) {
+          .brent-regimes-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
       {/* Section Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, borderBottom: "1px solid var(--line)", paddingBottom: 16, marginBottom: 20 }}>
         <div>
@@ -241,7 +275,7 @@ export function BrentOilRegimesShowcase() {
       </div>
 
       {/* Main Interactive SVG Regime Canvas & Regime Profile */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 16, alignItems: "stretch" }}>
+      <div className="brent-regimes-grid">
         
         {/* Left: Interactive 35-Year SVG Trajectory with Highlighted Regime Corridor */}
         <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
@@ -307,13 +341,13 @@ export function BrentOilRegimesShowcase() {
 
                 {/* Era Label on Top of Highlight Box */}
                 <text
-                  x={(getXByYear(selectedEra.startYear) + getXByYear(selectedEra.endYear)) / 2}
-                  y={padding.top + 14}
+                  x={eraLabelX}
+                  y={padding.top - 10}
                   fill={selectedEra.color}
                   fontSize="8.5"
                   fontFamily="monospace"
                   fontWeight="bold"
-                  textAnchor="middle"
+                  textAnchor={eraLabelAnchor}
                 >
                   {selectedEra.title} ({selectedEra.period})
                 </text>
@@ -380,15 +414,19 @@ export function BrentOilRegimesShowcase() {
                 )}
 
                 {/* Milestone Circles */}
-                <circle cx={getXByYear(2008.5)} cy={getYByPrice(143.95)} r={3.5} fill="var(--accent)" />
-                <text x={getXByYear(2008.5)} y={getYByPrice(143.95) - 6} fill="var(--accent)" fontSize="7.5" fontFamily="monospace" textAnchor="middle">
-                  $143.95 (2008)
-                </text>
+                {chartMode === "price" && (
+                  <>
+                    <circle cx={getXByYear(2008.5)} cy={getYByPrice(143.95)} r={3.5} fill="var(--accent)" />
+                    <text x={getXByYear(2008.5)} y={getYByPrice(143.95) - 7} fill="var(--accent)" fontSize="7.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
+                      $143.95 (2008)
+                    </text>
 
-                <circle cx={getXByYear(2020.3)} cy={getYByPrice(9.10)} r={3.5} fill="#38bdf8" />
-                <text x={getXByYear(2020.3)} y={getYByPrice(9.10) + 12} fill="#38bdf8" fontSize="7.5" fontFamily="monospace" textAnchor="middle">
-                  $9.10 (2020)
-                </text>
+                    <circle cx={getXByYear(2020.3)} cy={getYByPrice(9.10)} r={3.5} fill="var(--brent-info)" />
+                    <text x={getXByYear(2020.3) - 6} y={getYByPrice(9.10) - 8} fill="var(--brent-info)" fontSize="7.5" fontFamily="monospace" fontWeight="bold" textAnchor="end">
+                      $9.10 (2020)
+                    </text>
+                  </>
+                )}
 
                 {/* X Axis Years */}
                 {[1987, 1992, 1997, 2002, 2007, 2012, 2017, 2022].map((yr) => (
@@ -408,7 +446,7 @@ export function BrentOilRegimesShowcase() {
             </div>
           </div>
 
-          {/* Trajectory Corridor Summary HUD */}
+          {/* Trajectory Corridor Summary Panel */}
           <div style={{ marginTop: 12, backgroundColor: "var(--panel)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 12px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
             <div>
               <span className="mono" style={{ fontSize: 8.5, color: selectedEra.color, fontWeight: 700 }}>
@@ -425,7 +463,7 @@ export function BrentOilRegimesShowcase() {
               </div>
               <div>
                 <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>ERA MIN CRASH</span>
-                <strong className="mono" style={{ fontSize: 12, color: "#38bdf8" }}>${selectedEra.min.toFixed(2)}</strong>
+                <strong className="mono" style={{ fontSize: 12, color: "var(--brent-info)" }}>${selectedEra.min.toFixed(2)}</strong>
               </div>
             </div>
           </div>
@@ -471,7 +509,7 @@ export function BrentOilRegimesShowcase() {
 
               <div style={{ backgroundColor: "var(--panel)", padding: "8px 10px", borderRadius: 2, border: "1px solid var(--line)" }}>
                 <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>RETURN VOLATILITY</span>
-                <strong style={{ fontSize: 16, color: selectedEra.volatility_pct > 3.0 ? "var(--accent)" : "#38bdf8", fontFamily: "monospace" }}>
+                <strong style={{ fontSize: 16, color: selectedEra.volatility_pct > 3.0 ? "var(--accent)" : "var(--brent-info)", fontFamily: "monospace" }}>
                   {selectedEra.volatility_pct.toFixed(2)}%
                 </strong>
                 <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>Daily σ rate</span>

@@ -91,10 +91,10 @@ describe("local Markdown content", () => {
     expect(project?.tools).toContain("Open Data Contract Standard (ODCS)");
     expect(project?.preview.metrics).toHaveLength(3);
     expect(project?.body.length).toBeGreaterThan(1000);
-    expect(project?.body).toContain("01. Titik Temu Arsitektur: Monolith vs Data Mesh (Analogi & Fondasi)");
-    expect(project?.body).toContain("02. 4 Pilar Utama Data Mesh (Zhamak Dehghani)");
+    expect(project?.body).toContain("01. Architectural Crossroads: Monolith vs. Data Mesh");
+    expect(project?.body).toContain("02. The Four Pillars of Data Mesh (Zhamak Dehghani)");
     expect(project?.body).toContain("06. Data Contracts (ODCS) & Shift-Left CI/CD Governance");
-    expect(project?.body).toContain("12. Panduan Wawancara Data Architect: 10 Soal & Jawaban Tingkat Prinsipal");
+    expect(project?.body).toContain("12. Principal Data Architect Interview Q&A (10 Deep-Dive Scenarios)");
   });
 
   it("finds a project by slug with adjacent navigation", () => {

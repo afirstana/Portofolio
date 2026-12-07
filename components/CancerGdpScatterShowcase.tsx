@@ -29,10 +29,10 @@ export function CancerGdpScatterShowcase() {
     return list;
   }, [searchQuery, incomeFilter]);
 
-  const minGdp = 800;
-  const maxGdp = 120000;
-  const minRate = 60;
-  const maxRate = 220;
+  const minGdp = 650;
+  const maxGdp = 130000;
+  const minRate = 50;
+  const maxRate = 300;
 
   const activePoint = hoveredScatter || (scatterPoints.length > 0 ? scatterPoints[0] : null);
 
@@ -115,12 +115,12 @@ export function CancerGdpScatterShowcase() {
         <div style={{ width: "100%", overflowX: "auto", position: "relative" }}>
           <svg viewBox="0 0 780 260" style={{ width: "100%", height: "auto", display: "block" }}>
             {/* Horizontal ASDR Gridlines */}
-            {[80, 120, 160, 200].map((r) => {
+            {[80, 140, 200, 260].map((r) => {
               const y = 220 - ((r - minRate) / (maxRate - minRate)) * 190;
               return (
                 <g key={r}>
-                  <line x1="55" y1={y} x2="745" y2={y} stroke="var(--line)" strokeDasharray="2 2" strokeWidth="0.7" />
-                  <text x="48" y={y + 3} fill="var(--dim)" fontSize="8.5" textAnchor="end" fontFamily="monospace">
+                  <line x1="74" y1={y} x2="745" y2={y} stroke="var(--line)" strokeDasharray="2 2" strokeWidth="0.7" />
+                  <text x="68" y={y + 3} fill="var(--muted)" fontSize="8.5" textAnchor="end" fontFamily="monospace">
                     {r}/100k
                   </text>
                 </g>
@@ -131,11 +131,11 @@ export function CancerGdpScatterShowcase() {
             {[1000, 5000, 10000, 30000, 60000, 100000].map((gdp) => {
               const logMin = Math.log10(minGdp);
               const logMax = Math.log10(maxGdp);
-              const x = 55 + ((Math.log10(gdp) - logMin) / (logMax - logMin)) * 690;
+              const x = 74 + ((Math.log10(gdp) - logMin) / (logMax - logMin)) * 671;
               return (
                 <g key={gdp}>
                   <line x1={x} y1="20" x2={x} y2="220" stroke="var(--line)" strokeDasharray="2 2" strokeWidth="0.7" />
-                  <text x={x} y="238" fill="var(--dim)" fontSize="8.5" textAnchor="middle" fontFamily="monospace">
+                  <text x={x} y="238" fill="var(--muted)" fontSize="8.5" textAnchor="middle" fontFamily="monospace">
                     ${gdp >= 1000 ? `${gdp / 1000}k` : gdp}
                   </text>
                 </g>
@@ -143,10 +143,10 @@ export function CancerGdpScatterShowcase() {
             })}
 
             {/* Axis Titles */}
-            <text x="400" y="254" fill="var(--dim)" fontSize="9" textAnchor="middle" fontFamily="monospace">
+            <text x="410" y="254" fill="var(--muted)" fontSize="9" textAnchor="middle" fontFamily="monospace">
               GDP per Capita (PPP in constant 2017 international $) — Logarithmic Scale
             </text>
-            <text x="18" y="120" fill="var(--dim)" fontSize="9" textAnchor="middle" fontFamily="monospace" transform="rotate(-90 18 120)">
+            <text x="14" y="120" fill="var(--muted)" fontSize="9" textAnchor="middle" fontFamily="monospace" transform="rotate(-90 14 120)">
               Age-Standardized Cancer Death Rate (/100k)
             </text>
 
@@ -154,21 +154,21 @@ export function CancerGdpScatterShowcase() {
             {scatterPoints.map((pt) => {
               const logMin = Math.log10(minGdp);
               const logMax = Math.log10(maxGdp);
-              const x = 55 + ((Math.log10(pt.gdp_per_capita) - logMin) / (logMax - logMin)) * 690;
+              const x = 74 + ((Math.log10(pt.gdp_per_capita) - logMin) / (logMax - logMin)) * 671;
               const y = 220 - ((pt.cancer_death_rate - minRate) / (maxRate - minRate)) * 190;
               const isHovered = hoveredScatter?.code === pt.code;
               const isHighIncome = pt.gdp_per_capita >= 40000;
               const isHighMortality = pt.cancer_death_rate >= 160;
 
-              const dotColor = isHighIncome ? "#38bdf8" : isHighMortality ? "#f43f5e" : "var(--accent)";
+              const dotColor = isHighIncome ? "var(--c-info, #38bdf8)" : isHighMortality ? "var(--c-danger, #fb7185)" : "var(--accent)";
 
               return (
                 <g key={pt.code}>
                   {isHovered && (
                     <>
                       <circle cx={x} cy={y} r="9" fill="none" stroke={dotColor} strokeWidth="1.5" opacity="0.6" />
-                      <line x1={x} y1="20" x2={x} y2="220" stroke="rgba(255,255,255,0.2)" strokeDasharray="2 2" strokeWidth="0.8" />
-                      <line x1="55" y1={y} x2="745" y2={y} stroke="rgba(255,255,255,0.2)" strokeDasharray="2 2" strokeWidth="0.8" />
+                      <line x1={x} y1="20" x2={x} y2="220" stroke="var(--line-strong)" strokeDasharray="2 2" strokeWidth="0.8" />
+                      <line x1="74" y1={y} x2="745" y2={y} stroke="var(--line-strong)" strokeDasharray="2 2" strokeWidth="0.8" />
                     </>
                   )}
                   <circle
@@ -177,7 +177,7 @@ export function CancerGdpScatterShowcase() {
                     r={isHovered ? 6.5 : 3.8}
                     fill={dotColor}
                     opacity={isHovered ? 1 : 0.78}
-                    stroke={isHovered ? "#fff" : "rgba(0,0,0,0.5)"}
+                    stroke={isHovered ? "var(--ink-heading)" : "var(--panel)"}
                     strokeWidth={isHovered ? 2 : 0.6}
                     style={{ cursor: "pointer", transition: "all 0.15s ease" }}
                     onMouseEnter={() => setHoveredScatter(pt)}
@@ -190,12 +190,15 @@ export function CancerGdpScatterShowcase() {
             {hoveredScatter && (() => {
               const logMin = Math.log10(minGdp);
               const logMax = Math.log10(maxGdp);
-              const hx = 55 + ((Math.log10(hoveredScatter.gdp_per_capita) - logMin) / (logMax - logMin)) * 690;
+              const hx = 74 + ((Math.log10(hoveredScatter.gdp_per_capita) - logMin) / (logMax - logMin)) * 671;
               const hy = 220 - ((hoveredScatter.cancer_death_rate - minRate) / (maxRate - minRate)) * 190;
 
-              const tooltipW = 168;
+              const titleText = `${hoveredScatter.country} (${hoveredScatter.code})`;
+              const gdpText = `GDP: $${hoveredScatter.gdp_per_capita.toLocaleString()} PPP`;
+              const subText = `ASDR: ${hoveredScatter.cancer_death_rate}/100k • ${hoveredScatter.continent || "Other"}`;
+              const tooltipW = Math.max(176, Math.ceil(titleText.length * 6.0 + 22), Math.ceil(subText.length * 5.3 + 22));
               const tooltipH = 54;
-              const tooltipX = hx > 580 ? hx - tooltipW - 12 : hx + 12;
+              const tooltipX = hx + 12 + tooltipW > 770 ? Math.max(74, hx - tooltipW - 12) : hx + 12;
               const tooltipY = Math.max(15, Math.min(165, hy - 25));
 
               return (
@@ -211,13 +214,13 @@ export function CancerGdpScatterShowcase() {
                     strokeWidth="1"
                   />
                   <text x={tooltipX + 10} y={tooltipY + 16} fill="var(--ink-heading)" fontSize="9.5" fontFamily="monospace" fontWeight="bold">
-                    {hoveredScatter.country} ({hoveredScatter.code})
+                    {titleText}
                   </text>
                   <text x={tooltipX + 10} y={tooltipY + 31} fill="var(--accent)" fontSize="9" fontFamily="monospace">
-                    GDP: ${hoveredScatter.gdp_per_capita.toLocaleString()} PPP
+                    {gdpText}
                   </text>
-                  <text x={tooltipX + 10} y={tooltipY + 44} fill="var(--dim)" fontSize="8.5" fontFamily="monospace">
-                    ASDR: {hoveredScatter.cancer_death_rate}/100k • {hoveredScatter.continent || "Other"}
+                  <text x={tooltipX + 10} y={tooltipY + 44} fill="var(--muted)" fontSize="8.5" fontFamily="monospace">
+                    {subText}
                   </text>
                 </g>
               );
@@ -234,7 +237,7 @@ export function CancerGdpScatterShowcase() {
                   MACROECONOMIC PROFILE • {activePoint.country} ({activePoint.code})
                 </span>
                 <p style={{ margin: "2px 0 0", fontSize: "12px", color: "var(--ink)", fontFamily: "monospace" }}>
-                  <strong>GDP: ${activePoint.gdp_per_capita.toLocaleString()} PPP</strong> • Cancer Mortality: <strong style={{ color: activePoint.cancer_death_rate >= 160 ? "#f43f5e" : activePoint.gdp_per_capita >= 40000 ? "#38bdf8" : "var(--accent)" }}>{activePoint.cancer_death_rate} deaths / 100k</strong>
+                  <strong>GDP: ${activePoint.gdp_per_capita.toLocaleString()} PPP</strong> • Cancer Mortality: <strong style={{ color: activePoint.cancer_death_rate >= 160 ? "var(--c-danger, #fb7185)" : activePoint.gdp_per_capita >= 40000 ? "var(--c-info, #38bdf8)" : "var(--accent)" }}>{activePoint.cancer_death_rate} deaths / 100k</strong>
                 </p>
               </div>
               <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
@@ -246,17 +249,18 @@ export function CancerGdpScatterShowcase() {
                     fontSize: "9px",
                     padding: "4px 9px",
                     borderRadius: "2px",
+                    fontWeight: 600,
                     background:
                       activePoint.gdp_per_capita >= 40000
-                        ? "rgba(56, 189, 248, 0.18)"
+                        ? "var(--c-info-bg, rgba(56, 189, 248, 0.14))"
                         : activePoint.cancer_death_rate >= 160
-                        ? "rgba(244, 63, 94, 0.18)"
-                        : "rgba(255, 77, 28, 0.18)",
+                        ? "var(--c-danger-bg, rgba(244, 63, 94, 0.14))"
+                        : "var(--accent-subtle)",
                     color:
                       activePoint.gdp_per_capita >= 40000
-                        ? "#38bdf8"
+                        ? "var(--c-info, #38bdf8)"
                         : activePoint.cancer_death_rate >= 160
-                        ? "#f43f5e"
+                        ? "var(--c-danger, #fb7185)"
                         : "var(--accent)",
                     fontFamily: "monospace",
                   }}
@@ -278,19 +282,19 @@ export function CancerGdpScatterShowcase() {
 
         {/* 3 Macro Insights Cards */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px", marginTop: "14px" }}>
-          <div style={{ padding: "10px 14px", background: "rgba(56, 189, 248, 0.05)", border: "1px solid rgba(56, 189, 248, 0.2)", borderRadius: "3px" }}>
-            <span className="mono" style={{ fontSize: "8.5px", color: "#38bdf8", fontWeight: "bold" }}>01. HIGH-INCOME PLATEAU ($40k+)</span>
+          <div style={{ padding: "10px 14px", background: "var(--c-info-bg, rgba(56, 189, 248, 0.14))", border: "1px solid var(--c-info-border, rgba(56, 189, 248, 0.34))", borderRadius: "3px" }}>
+            <span className="mono" style={{ fontSize: "8.5px", color: "var(--c-info, #38bdf8)", fontWeight: "bold" }}>01. HIGH-INCOME PLATEAU ($40k+)</span>
             <p style={{ margin: "4px 0 0", fontSize: "11px", color: "var(--muted)", lineHeight: 1.4 }}>
               High-income nations plateau at 110–130/100k due to early clinical intervention and broad registry coverage.
             </p>
           </div>
-          <div style={{ padding: "10px 14px", background: "rgba(244, 63, 94, 0.05)", border: "1px solid rgba(244, 63, 94, 0.2)", borderRadius: "3px" }}>
-            <span className="mono" style={{ fontSize: "8.5px", color: "#f43f5e", fontWeight: "bold" }}>02. TRANSITION PEAK ($10k–$40k)</span>
+          <div style={{ padding: "10px 14px", background: "var(--c-danger-bg, rgba(244, 63, 94, 0.14))", border: "1px solid var(--c-danger-border, rgba(244, 63, 94, 0.34))", borderRadius: "3px" }}>
+            <span className="mono" style={{ fontSize: "8.5px", color: "var(--c-danger, #fb7185)", fontWeight: "bold" }}>02. TRANSITION PEAK ($10k–$40k)</span>
             <p style={{ margin: "4px 0 0", fontSize: "11px", color: "var(--muted)", lineHeight: 1.4 }}>
               Middle-income nations experience high cancer mortality (140–208/100k) due to tobacco uptake and late diagnosis.
             </p>
           </div>
-          <div style={{ padding: "10px 14px", background: "rgba(255, 77, 28, 0.05)", border: "1px solid rgba(255, 77, 28, 0.2)", borderRadius: "3px" }}>
+          <div style={{ padding: "10px 14px", background: "var(--accent-subtle)", border: "1px solid rgba(var(--accent-rgb), 0.28)", borderRadius: "3px" }}>
             <span className="mono" style={{ fontSize: "8.5px", color: "var(--accent)", fontWeight: "bold" }}>03. LOW-INCOME REPORTING GAP (&lt;$10k)</span>
             <p style={{ margin: "4px 0 0", fontSize: "11px", color: "var(--muted)", lineHeight: 1.4 }}>
               Deceptively low reported rates (&lt;90/100k) reflect pathology shortages and registry latency rather than lower incidence.

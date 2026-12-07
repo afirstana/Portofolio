@@ -147,7 +147,7 @@ export function BrentOilRiskShowcase() {
   const maxFreq = 42; // Max percentage on Y axis
 
   const getX = (index: number) => {
-    return padding.left + (index / (DISTRIBUTION_BINS.length - 1)) * innerWidth;
+    return padding.left + ((index + 0.5) / DISTRIBUTION_BINS.length) * innerWidth;
   };
 
   const getY = (freq: number) => {
@@ -160,6 +160,7 @@ export function BrentOilRiskShowcase() {
   return (
     <section
       id="fat-tail-risk-matrix"
+      className="fdml-studio brent-risk-studio"
       style={{
         margin: "32px 0",
         backgroundColor: "var(--panel)",
@@ -169,6 +170,25 @@ export function BrentOilRiskShowcase() {
       }}
       aria-label="Fat-Tail Risk & VaR Econometric Terminal"
     >
+      <style>{`
+        .brent-risk-studio {
+          --brent-info: #38bdf8;
+        }
+        [data-theme="light"] .brent-risk-studio {
+          --brent-info: #0369a1;
+        }
+        .brent-risk-grid {
+          display: grid;
+          grid-template-columns: 1.15fr 1fr;
+          gap: 16px;
+          align-items: stretch;
+        }
+        @media (max-width: 900px) {
+          .brent-risk-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
       {/* Section Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, borderBottom: "1px solid var(--line)", paddingBottom: 16, marginBottom: 20 }}>
         <div>
@@ -188,20 +208,20 @@ export function BrentOilRiskShowcase() {
           </div>
           <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "4px 10px", borderRadius: 3, textAlign: "right" }}>
             <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>VaR 95% (1-DAY)</span>
-            <strong className="mono" style={{ fontSize: 13, color: "#f59e0b" }}>-3.57%</strong>
+            <strong className="mono" style={{ fontSize: 13, color: "var(--fdml-warning)" }}>-3.57%</strong>
           </div>
           <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "4px 10px", borderRadius: 3, textAlign: "right" }}>
             <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>VaR 99% (TAIL CRASH)</span>
-            <strong className="mono" style={{ fontSize: 13, color: "#ef4444" }}>-6.13%</strong>
+            <strong className="mono" style={{ fontSize: 13, color: "var(--fdml-danger)" }}>-6.13%</strong>
           </div>
           <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "4px 10px", borderRadius: 3, textAlign: "right" }}>
             <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>ANOMALY SESSIONS</span>
-            <strong className="mono" style={{ fontSize: 13, color: "#38bdf8" }}>105 Days (|Z|&gt;3)</strong>
+            <strong className="mono" style={{ fontSize: 13, color: "var(--brent-info)" }}>105 Days (|Z|&gt;3)</strong>
           </div>
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: 16, alignItems: "stretch" }}>
+      <div className="brent-risk-grid">
         
         <div style={{ backgroundColor: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <div>
@@ -269,12 +289,12 @@ export function BrentOilRiskShowcase() {
                     <stop offset="100%" stopColor="var(--accent)" stopOpacity={0.25} />
                   </linearGradient>
                   <linearGradient id="barGradVaR95" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#f59e0b" stopOpacity={0.9} />
-                    <stop offset="100%" stopColor="#f59e0b" stopOpacity={0.3} />
+                    <stop offset="0%" stopColor="var(--fdml-warning)" stopOpacity={0.9} />
+                    <stop offset="100%" stopColor="var(--fdml-warning)" stopOpacity={0.3} />
                   </linearGradient>
                   <linearGradient id="barGradVaR99" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ef4444" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#ef4444" stopOpacity={0.4} />
+                    <stop offset="0%" stopColor="var(--fdml-danger)" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="var(--fdml-danger)" stopOpacity={0.4} />
                   </linearGradient>
                 </defs>
 
@@ -304,9 +324,9 @@ export function BrentOilRiskShowcase() {
                 <rect
                   x={padding.left}
                   y={padding.top}
-                  width={getX(2) - padding.left}
+                  width={(3 / DISTRIBUTION_BINS.length) * innerWidth}
                   height={innerHeight}
-                  fill="rgba(239, 68, 68, 0.08)"
+                  fill="var(--fdml-danger-bg)"
                   stroke="none"
                 />
                 <line
@@ -314,11 +334,11 @@ export function BrentOilRiskShowcase() {
                   y1={padding.top}
                   x2={getX(1)}
                   y2={padding.top + innerHeight}
-                  stroke="#ef4444"
+                  stroke="var(--fdml-danger)"
                   strokeWidth={1.5}
                   strokeDasharray="3 2"
                 />
-                <text x={getX(1) + 4} y={padding.top + 14} fill="#ef4444" fontSize="8" fontFamily="monospace" fontWeight="bold">
+                <text x={getX(1) - 4} y={padding.top + 14} fill="var(--fdml-danger)" fontSize="8" fontFamily="monospace" fontWeight="bold" textAnchor="end">
                   VaR 99% (-6.13%)
                 </text>
 
@@ -327,17 +347,17 @@ export function BrentOilRiskShowcase() {
                   y1={padding.top}
                   x2={getX(2)}
                   y2={padding.top + innerHeight}
-                  stroke="#f59e0b"
+                  stroke="var(--fdml-warning)"
                   strokeWidth={1.5}
                   strokeDasharray="3 2"
                 />
-                <text x={getX(2) + 4} y={padding.top + 28} fill="#f59e0b" fontSize="8" fontFamily="monospace" fontWeight="bold">
+                <text x={getX(2) + 4} y={padding.top + 28} fill="var(--fdml-warning)" fontSize="8" fontFamily="monospace" fontWeight="bold">
                   VaR 95% (-3.57%)
                 </text>
 
                 {(activeDistributionLayer === "both" || activeDistributionLayer === "empirical") &&
                   DISTRIBUTION_BINS.map((bin, idx) => {
-                    const barWidth = 46;
+                    const barWidth = 44;
                     const bx = getX(idx) - barWidth / 2;
                     const by = getY(bin.empiricalFreq);
                     const bHeight = padding.top + innerHeight - by;
@@ -347,10 +367,10 @@ export function BrentOilRiskShowcase() {
                     let strokeCol = "var(--accent)";
                     if (bin.isVaR99) {
                       fillGrad = "url(#barGradVaR99)";
-                      strokeCol = "#ef4444";
+                      strokeCol = "var(--fdml-danger)";
                     } else if (bin.isVaR95) {
                       fillGrad = "url(#barGradVaR95)";
-                      strokeCol = "#f59e0b";
+                      strokeCol = "var(--fdml-warning)";
                     }
 
                     return (
@@ -366,7 +386,7 @@ export function BrentOilRiskShowcase() {
                           width={barWidth}
                           height={bHeight}
                           fill={fillGrad}
-                          stroke={isHovered ? "#fff" : strokeCol}
+                          stroke={isHovered ? "var(--ink-heading)" : strokeCol}
                           strokeWidth={isHovered ? 1.5 : 0.8}
                           rx={2}
                           opacity={isHovered ? 1 : 0.9}
@@ -385,10 +405,11 @@ export function BrentOilRiskShowcase() {
                         <text
                           x={getX(idx)}
                           y={padding.top + innerHeight + 14}
-                          fill={bin.isVaR99 ? "#ef4444" : bin.isVaR95 ? "#f59e0b" : "var(--dim)"}
+                          fill={bin.isVaR99 ? "var(--fdml-danger)" : bin.isVaR95 ? "var(--fdml-warning)" : "var(--dim)"}
                           fontSize="7.5"
                           textAnchor="middle"
                           fontFamily="monospace"
+                          fontWeight={bin.isVaR99 || bin.isVaR95 ? "bold" : "normal"}
                         >
                           {bin.range}
                         </text>
@@ -398,14 +419,14 @@ export function BrentOilRiskShowcase() {
 
                 {(activeDistributionLayer === "both" || activeDistributionLayer === "gaussian") && (
                   <>
-                    <path d={gaussianLinePath} fill="none" stroke="#38bdf8" strokeWidth={1.8} strokeDasharray="4 3" />
+                    <path d={gaussianLinePath} fill="none" stroke="var(--brent-info)" strokeWidth={1.8} strokeDasharray="4 3" />
                     {DISTRIBUTION_BINS.map((b, i) => (
-                      <circle key={i} cx={getX(i)} cy={getY(b.gaussianFreq)} r={2.5} fill="#38bdf8" />
+                      <circle key={i} cx={getX(i)} cy={getY(b.gaussianFreq)} r={2.5} fill="var(--brent-info)" />
                     ))}
                     <text
-                      x={getX(5) + 10}
+                      x={getX(5) + 12}
                       y={getY(38.62) - 8}
-                      fill="#38bdf8"
+                      fill="var(--brent-info)"
                       fontSize="8.5"
                       fontFamily="monospace"
                       fontWeight="bold"
@@ -444,7 +465,7 @@ export function BrentOilRiskShowcase() {
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <span className="mono" style={{ fontSize: 8, color: "var(--dim)", display: "block" }}>EXCESS TAIL PROBABILITY</span>
-                  <strong className="mono" style={{ fontSize: 12, color: hoveredBin.empiricalFreq > hoveredBin.gaussianFreq ? "var(--accent)" : "#38bdf8" }}>
+                  <strong className="mono" style={{ fontSize: 12, color: hoveredBin.empiricalFreq > hoveredBin.gaussianFreq ? "var(--accent)" : "var(--brent-info)" }}>
                     {hoveredBin.empiricalFreq > hoveredBin.gaussianFreq ? "+" : ""}
                     {(hoveredBin.empiricalFreq - hoveredBin.gaussianFreq).toFixed(2)}% pts
                   </strong>
@@ -474,9 +495,9 @@ export function BrentOilRiskShowcase() {
                     padding: "2px 6px",
                     borderRadius: 2,
                     cursor: "pointer",
-                    backgroundColor: tableFilter === "all" ? "var(--accent)" : "transparent",
-                    border: "1px solid var(--line)",
-                    color: tableFilter === "all" ? "#ffffff" : "var(--dim)",
+                    backgroundColor: tableFilter === "all" ? "var(--accent-subtle)" : "transparent",
+                    border: tableFilter === "all" ? "1px solid var(--accent)" : "1px solid var(--line)",
+                    color: tableFilter === "all" ? "var(--accent)" : "var(--dim)",
                     fontWeight: 700,
                   }}
                 >
@@ -491,9 +512,9 @@ export function BrentOilRiskShowcase() {
                     padding: "2px 6px",
                     borderRadius: 2,
                     cursor: "pointer",
-                    backgroundColor: tableFilter === "tail" ? "var(--accent)" : "transparent",
-                    border: "1px solid var(--line)",
-                    color: tableFilter === "tail" ? "#ffffff" : "var(--dim)",
+                    backgroundColor: tableFilter === "tail" ? "var(--accent-subtle)" : "transparent",
+                    border: tableFilter === "tail" ? "1px solid var(--accent)" : "1px solid var(--line)",
+                    color: tableFilter === "tail" ? "var(--accent)" : "var(--dim)",
                     fontWeight: 700,
                   }}
                 >
@@ -508,9 +529,9 @@ export function BrentOilRiskShowcase() {
                     padding: "2px 6px",
                     borderRadius: 2,
                     cursor: "pointer",
-                    backgroundColor: tableFilter === "extreme" ? "var(--accent)" : "transparent",
-                    border: "1px solid var(--line)",
-                    color: tableFilter === "extreme" ? "#ffffff" : "var(--dim)",
+                    backgroundColor: tableFilter === "extreme" ? "var(--accent-subtle)" : "transparent",
+                    border: tableFilter === "extreme" ? "1px solid var(--accent)" : "1px solid var(--line)",
+                    color: tableFilter === "extreme" ? "var(--accent)" : "var(--dim)",
                     fontWeight: 700,
                   }}
                 >
@@ -534,8 +555,8 @@ export function BrentOilRiskShowcase() {
                   {filteredTableData.map((row) => {
                     const isSelected = selectedMetric.id === row.id;
                     let deltaColor = "var(--dim)";
-                    if (row.status === "danger") deltaColor = "#ef4444";
-                    if (row.status === "warning") deltaColor = "#f59e0b";
+                    if (row.status === "danger") deltaColor = "var(--fdml-danger)";
+                    if (row.status === "warning") deltaColor = "var(--fdml-warning)";
                     if (row.status === "info") deltaColor = "var(--muted)";
 
                     return (

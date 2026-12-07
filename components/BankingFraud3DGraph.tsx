@@ -469,6 +469,7 @@ export function BankingFraud3DGraph() {
           {(["all", "alpha", "beta", "gamma"] as const).map(synId => (
             <button
               key={synId}
+              type="button"
               onClick={() => handleSyndicateSelect(synId)}
               className="mono"
               style={{
@@ -478,9 +479,9 @@ export function BankingFraud3DGraph() {
                 borderRadius: 3,
                 cursor: "pointer",
                 transition: "all 0.15s ease",
-                backgroundColor: selectedSyndicateId === synId ? "rgba(0, 240, 255, 0.15)" : "rgba(255, 255, 255, 0.03)",
-                color: selectedSyndicateId === synId ? "#00f0ff" : "var(--dim)",
-                border: `1px solid ${selectedSyndicateId === synId ? "#00f0ff" : "var(--line)"}`
+                backgroundColor: selectedSyndicateId === synId ? "var(--accent-subtle)" : "var(--surface-secondary)",
+                color: selectedSyndicateId === synId ? "var(--ink-heading)" : "var(--muted)",
+                border: `1px solid ${selectedSyndicateId === synId ? "var(--accent)" : "var(--line)"}`
               }}
             >
               {synId === "all" ? "ALL ENTITIES" : synId === "alpha" ? "RING ALPHA" : synId === "beta" ? "RING BETA" : "RING GAMMA"}
@@ -490,8 +491,9 @@ export function BankingFraud3DGraph() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span className="mono" style={{ fontSize: 9.5, color: "var(--dim)" }}>SUBGRAPH HOP:</span>
+            <span className="mono" style={{ fontSize: 9.5, color: "var(--muted)" }}>SUBGRAPH HOP:</span>
             <button
+              type="button"
               onClick={() => setSubgraphHopMode(1)}
               className="mono"
               style={{
@@ -499,15 +501,16 @@ export function BankingFraud3DGraph() {
                 padding: "3px 7px",
                 borderRadius: 2,
                 cursor: "pointer",
-                backgroundColor: subgraphHopMode === 1 ? "var(--accent)" : "rgba(255, 255, 255, 0.04)",
-                color: subgraphHopMode === 1 ? "#000000" : "var(--dim)",
-                border: "1px solid var(--line)",
+                backgroundColor: subgraphHopMode === 1 ? "var(--accent)" : "var(--surface-secondary)",
+                color: subgraphHopMode === 1 ? "#000000" : "var(--muted)",
+                border: `1px solid ${subgraphHopMode === 1 ? "var(--accent)" : "var(--line)"}`,
                 fontWeight: 700
               }}
             >
               1-HOP
             </button>
             <button
+              type="button"
               onClick={() => setSubgraphHopMode(2)}
               className="mono"
               style={{
@@ -515,9 +518,9 @@ export function BankingFraud3DGraph() {
                 padding: "3px 7px",
                 borderRadius: 2,
                 cursor: "pointer",
-                backgroundColor: subgraphHopMode === 2 ? "var(--accent)" : "rgba(255, 255, 255, 0.04)",
-                color: subgraphHopMode === 2 ? "#000000" : "var(--dim)",
-                border: "1px solid var(--line)",
+                backgroundColor: subgraphHopMode === 2 ? "var(--accent)" : "var(--surface-secondary)",
+                color: subgraphHopMode === 2 ? "#000000" : "var(--muted)",
+                border: `1px solid ${subgraphHopMode === 2 ? "var(--accent)" : "var(--line)"}`,
                 fontWeight: 700
               }}
             >
@@ -530,7 +533,7 @@ export function BankingFraud3DGraph() {
               type="checkbox"
               checked={showLaserParticles}
               onChange={e => setShowLaserParticles(e.target.checked)}
-              style={{ accentColor: "#00f0ff" }}
+              style={{ accentColor: "var(--accent)" }}
             />
             <span className="mono">LASER FUND FLOW</span>
           </label>
@@ -618,6 +621,7 @@ export function BankingFraud3DGraph() {
             }}
           >
             <button
+              type="button"
               onClick={handleZoomIn}
               className="mono"
               title="Zoom In (+)"
@@ -658,6 +662,7 @@ export function BankingFraud3DGraph() {
             </span>
 
             <button
+              type="button"
               onClick={handleZoomOut}
               className="mono"
               title="Zoom Out (−)"
@@ -685,6 +690,7 @@ export function BankingFraud3DGraph() {
           </div>
 
           <button
+            type="button"
             onClick={() => setCamera({ yaw: -0.45, pitch: 0.25, dist: 580, targetX: 0, targetY: 0, targetZ: 0 })}
             className="mono"
             style={{
@@ -701,6 +707,7 @@ export function BankingFraud3DGraph() {
             RESET ORBIT
           </button>
           <button
+            type="button"
             onClick={() => setCamera(prev => ({ ...prev, pitch: 1.45, dist: 560 }))}
             className="mono"
             style={{
@@ -738,6 +745,7 @@ export function BankingFraud3DGraph() {
           }}
         >
           <button
+            type="button"
             onClick={handleZoomIn}
             className="mono"
             title="Zoom In (+)"
@@ -769,6 +777,7 @@ export function BankingFraud3DGraph() {
             +
           </button>
           <button
+            type="button"
             onClick={handleZoomOut}
             className="mono"
             title="Zoom Out (−)"

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
-import rawData from "@/content/data/brent_oil_analysis.json";
 
 export interface CrisisPin {
   id: string;
@@ -129,13 +128,16 @@ export function BrentOil3DManifold() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [yaw, setYaw] = useState<number>(-0.75);
-  const [pitch, setPitch] = useState<number>(0.52);
-  const [zoom, setZoom] = useState<number>(1.05);
+  const [zoomPct, setZoomPct] = useState<number>(105);
+  const [isDraggingUI, setIsDraggingUI] = useState<boolean>(false);
+  const [activePreset, setActivePreset] = useState<"isometric" | "topdown" | "fattail" | null>("isometric");
   const [isAutoRotate, setIsAutoRotate] = useState<boolean>(true);
   const [renderMode, setRenderMode] = useState<"wireframe" | "shaded" | "hybrid">("hybrid");
   const [selectedCrisis, setSelectedCrisis] = useState<CrisisPin | null>(HISTORICAL_CRISIS_PINS[5]);
 
+  const yawRef = useRef<number>(-0.75);
+  const pitchRef = useRef<number>(0.52);
+  const zoomRef = useRef<number>(1.05);
   const isDragging = useRef<boolean>(false);
   const lastMousePos = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const animFrameId = useRef<number>(0);
@@ -194,6 +196,7 @@ export function BrentOil3DManifold() {
 
   const setPreset = useCallback((preset: "isometric" | "topdown" | "fattail") => {
     setIsAutoRotate(false);
+    setActivePreset(preset);
     if (preset === "isometric") {
       targetCam.current = { yaw: -0.75, pitch: 0.52, zoom: 1.05 };
     } else if (preset === "topdown") {
@@ -207,6 +210,7 @@ export function BrentOil3DManifold() {
     (pin: CrisisPin) => {
       setSelectedCrisis(pin);
       setIsAutoRotate(false);
+      setActivePreset(null);
       const xi = yearIndexMap.get(pin.year) ?? 15;
       const normalizedX = xi / (years.length - 1) - 0.5;
       targetCam.current = {
@@ -224,32 +228,45 @@ export function BrentOil3DManifold() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let localYaw = yaw;
-    let localPitch = pitch;
-    let localZoom = zoom;
+    const handleNativeWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      setIsAutoRotate(false);
+      setActivePreset(null);
+      targetCam.current = null;
+      const nextZoom = Math.max(0.6, Math.min(2.5, zoomRef.current - e.deltaY * 0.001));
+      zoomRef.current = nextZoom;
+      setZoomPct(Math.round(nextZoom * 100));
+    };
+
+    canvas.addEventListener("wheel", handleNativeWheel, { passive: false });
 
     const render = () => {
       if (isAutoRotate && !isDragging.current) {
-        localYaw += 0.003;
-        setYaw(localYaw);
+        yawRef.current += 0.003;
       }
 
       if (targetCam.current) {
-        localYaw += (targetCam.current.yaw - localYaw) * 0.1;
-        localPitch += (targetCam.current.pitch - localPitch) * 0.1;
-        localZoom += (targetCam.current.zoom - localZoom) * 0.1;
+        yawRef.current += (targetCam.current.yaw - yawRef.current) * 0.1;
+        pitchRef.current += (targetCam.current.pitch - pitchRef.current) * 0.1;
+        zoomRef.current += (targetCam.current.zoom - zoomRef.current) * 0.1;
 
         if (
-          Math.abs(targetCam.current.yaw - localYaw) < 0.001 &&
-          Math.abs(targetCam.current.pitch - localPitch) < 0.001 &&
-          Math.abs(targetCam.current.zoom - localZoom) < 0.001
+          Math.abs(targetCam.current.yaw - yawRef.current) < 0.001 &&
+          Math.abs(targetCam.current.pitch - pitchRef.current) < 0.001 &&
+          Math.abs(targetCam.current.zoom - zoomRef.current) < 0.001
         ) {
+          yawRef.current = targetCam.current.yaw;
+          pitchRef.current = targetCam.current.pitch;
+          zoomRef.current = targetCam.current.zoom;
           targetCam.current = null;
         }
-        setYaw(localYaw);
-        setPitch(localPitch);
-        setZoom(localZoom);
+        const nextPct = Math.round(zoomRef.current * 100);
+        setZoomPct((prev) => (prev === nextPct ? prev : nextPct));
       }
+
+      const localYaw = yawRef.current;
+      const localPitch = pitchRef.current;
+      const localZoom = zoomRef.current;
 
       const dpr = window.devicePixelRatio || 1;
       const width = canvas.clientWidth;
@@ -471,12 +488,18 @@ export function BrentOil3DManifold() {
     };
 
     animFrameId.current = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(animFrameId.current);
-  }, [yaw, pitch, zoom, isAutoRotate, renderMode, selectedCrisis, gridPoints, shocks, yearIndexMap, years]);
+    return () => {
+      cancelAnimationFrame(animFrameId.current);
+      canvas.removeEventListener("wheel", handleNativeWheel);
+    };
+  }, [isAutoRotate, renderMode, selectedCrisis, gridPoints, shocks, yearIndexMap, years]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     setIsAutoRotate(false);
+    setActivePreset(null);
+    targetCam.current = null;
     isDragging.current = true;
+    setIsDraggingUI(true);
     lastMousePos.current = { x: e.clientX, y: e.clientY };
   };
 
@@ -486,34 +509,40 @@ export function BrentOil3DManifold() {
     const dy = e.clientY - lastMousePos.current.y;
     lastMousePos.current = { x: e.clientX, y: e.clientY };
 
-    setYaw((prev) => prev + dx * 0.008);
-    setPitch((prev) => Math.max(0.05, Math.min(1.55, prev + dy * 0.008)));
+    yawRef.current += dx * 0.008;
+    pitchRef.current = Math.max(0.05, Math.min(1.55, pitchRef.current + dy * 0.008));
   };
 
   const handleMouseUp = () => {
     isDragging.current = false;
-  };
-
-  const handleWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    setIsAutoRotate(false);
-    setZoom((prev) => Math.max(0.6, Math.min(2.5, prev - e.deltaY * 0.001)));
+    setIsDraggingUI(false);
   };
 
   const handleZoomIn = () => {
     setIsAutoRotate(false);
-    setZoom((prev) => Math.min(2.5, Math.round((prev + 0.15) * 100) / 100));
+    setActivePreset(null);
+    targetCam.current = null;
+    const nextZoom = Math.min(2.5, Math.round((zoomRef.current + 0.15) * 100) / 100);
+    zoomRef.current = nextZoom;
+    setZoomPct(Math.round(nextZoom * 100));
   };
 
   const handleZoomOut = () => {
     setIsAutoRotate(false);
-    setZoom((prev) => Math.max(0.6, Math.round((prev - 0.15) * 100) / 100));
+    setActivePreset(null);
+    targetCam.current = null;
+    const nextZoom = Math.max(0.6, Math.round((zoomRef.current - 0.15) * 100) / 100);
+    zoomRef.current = nextZoom;
+    setZoomPct(Math.round(nextZoom * 100));
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
     if (e.touches.length === 1) {
       setIsAutoRotate(false);
+      setActivePreset(null);
+      targetCam.current = null;
       isDragging.current = true;
+      setIsDraggingUI(true);
       lastMousePos.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }
   };
@@ -524,12 +553,13 @@ export function BrentOil3DManifold() {
     const dy = e.touches[0].clientY - lastMousePos.current.y;
     lastMousePos.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
 
-    setYaw((prev) => prev + dx * 0.008);
-    setPitch((prev) => Math.max(0.05, Math.min(1.55, prev + dy * 0.008)));
+    yawRef.current += dx * 0.008;
+    pitchRef.current = Math.max(0.05, Math.min(1.55, pitchRef.current + dy * 0.008));
   };
 
   const handleTouchEnd = () => {
     isDragging.current = false;
+    setIsDraggingUI(false);
   };
 
   return (
@@ -580,13 +610,14 @@ export function BrentOil3DManifold() {
           <button
             type="button"
             className="mono"
+            aria-pressed={activePreset === "isometric"}
             onClick={() => setPreset("isometric")}
             style={{
               padding: "4px 10px",
               fontSize: 10,
-              backgroundColor: "rgba(255, 255, 255, 0.05)",
-              color: "#f1f5f9",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
+              backgroundColor: activePreset === "isometric" ? "rgba(0, 240, 255, 0.15)" : "rgba(255, 255, 255, 0.06)",
+              color: activePreset === "isometric" ? "#00f0ff" : "#f1f5f9",
+              border: activePreset === "isometric" ? "1px solid #00f0ff" : "1px solid rgba(255, 255, 255, 0.18)",
               borderRadius: 2,
               cursor: "pointer",
             }}
@@ -596,13 +627,14 @@ export function BrentOil3DManifold() {
           <button
             type="button"
             className="mono"
+            aria-pressed={activePreset === "topdown"}
             onClick={() => setPreset("topdown")}
             style={{
               padding: "4px 10px",
               fontSize: 10,
-              backgroundColor: "rgba(255, 255, 255, 0.05)",
-              color: "#f1f5f9",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
+              backgroundColor: activePreset === "topdown" ? "rgba(0, 240, 255, 0.15)" : "rgba(255, 255, 255, 0.06)",
+              color: activePreset === "topdown" ? "#00f0ff" : "#f1f5f9",
+              border: activePreset === "topdown" ? "1px solid #00f0ff" : "1px solid rgba(255, 255, 255, 0.18)",
               borderRadius: 2,
               cursor: "pointer",
             }}
@@ -612,13 +644,14 @@ export function BrentOil3DManifold() {
           <button
             type="button"
             className="mono"
+            aria-pressed={activePreset === "fattail"}
             onClick={() => setPreset("fattail")}
             style={{
               padding: "4px 10px",
               fontSize: 10,
-              backgroundColor: "rgba(255, 255, 255, 0.05)",
-              color: "#f1f5f9",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
+              backgroundColor: activePreset === "fattail" ? "rgba(0, 240, 255, 0.15)" : "rgba(255, 255, 255, 0.06)",
+              color: activePreset === "fattail" ? "#00f0ff" : "#f1f5f9",
+              border: activePreset === "fattail" ? "1px solid #00f0ff" : "1px solid rgba(255, 255, 255, 0.18)",
               borderRadius: 2,
               cursor: "pointer",
             }}
@@ -628,13 +661,14 @@ export function BrentOil3DManifold() {
           <button
             type="button"
             className="mono"
+            aria-pressed={isAutoRotate}
             onClick={() => setIsAutoRotate((v) => !v)}
             style={{
               padding: "4px 10px",
               fontSize: 10,
-              backgroundColor: isAutoRotate ? "rgba(0, 240, 255, 0.15)" : "rgba(255, 255, 255, 0.05)",
-              color: isAutoRotate ? "#00f0ff" : "#94a3b8",
-              border: isAutoRotate ? "1px solid #00f0ff" : "1px solid rgba(255, 255, 255, 0.15)",
+              backgroundColor: isAutoRotate ? "rgba(0, 240, 255, 0.15)" : "rgba(255, 255, 255, 0.06)",
+              color: isAutoRotate ? "#00f0ff" : "#cbd5e1",
+              border: isAutoRotate ? "1px solid #00f0ff" : "1px solid rgba(255, 255, 255, 0.18)",
               borderRadius: 2,
               cursor: "pointer",
             }}
@@ -648,9 +682,9 @@ export function BrentOil3DManifold() {
             style={{
               padding: "4px 10px",
               fontSize: 10,
-              backgroundColor: "rgba(255, 255, 255, 0.05)",
+              backgroundColor: "rgba(255, 255, 255, 0.06)",
               color: "#f1f5f9",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
+              border: "1px solid rgba(255, 255, 255, 0.18)",
               borderRadius: 2,
               cursor: "pointer",
               textTransform: "uppercase",
@@ -697,12 +731,12 @@ export function BrentOil3DManifold() {
               style={{
                 fontSize: 9.5,
                 fontWeight: 700,
-                color: "#94a3b8",
+                color: "#cbd5e1",
                 padding: "0 6px",
                 userSelect: "none",
               }}
             >
-              {Math.round(zoom * 100)}%
+              {zoomPct}%
             </span>
             <button
               type="button"
@@ -730,14 +764,13 @@ export function BrentOil3DManifold() {
         </div>
       </div>
 
-      <div style={{ position: "relative", height: 520, width: "100%", cursor: isDragging.current ? "grabbing" : "grab" }}>
+      <div style={{ position: "relative", height: 520, width: "100%", cursor: isDraggingUI ? "grabbing" : "grab" }}>
         <canvas
           ref={canvasRef}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
-          onWheel={handleWheel}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -820,7 +853,12 @@ export function BrentOil3DManifold() {
             left: 18,
             pointerEvents: "none",
             fontSize: 10,
-            color: "rgba(255, 255, 255, 0.4)",
+            color: "#cbd5e1",
+            backgroundColor: "rgba(5, 8, 14, 0.78)",
+            backdropFilter: "blur(6px)",
+            padding: "8px 10px",
+            borderRadius: 4,
+            border: "1px solid rgba(255, 255, 255, 0.08)",
             display: "flex",
             flexDirection: "column",
             gap: 4,
@@ -829,7 +867,7 @@ export function BrentOil3DManifold() {
           <span>X: Time (1987 – 2024 Epochs)</span>
           <span>Y: Daily Return Shock (-14% to +14%)</span>
           <span>Z: Empirical Kurtosis Elevation (45.43)</span>
-          <span style={{ marginTop: 4, color: "var(--accent)" }}>Tip: Drag mouse/touch to orbit 360° • Scroll to zoom</span>
+          <span style={{ marginTop: 4, color: "#00f0ff" }}>Tip: Drag mouse/touch to orbit 360° • Scroll to zoom</span>
         </div>
 
         <div
@@ -839,6 +877,11 @@ export function BrentOil3DManifold() {
             bottom: 16,
             right: 18,
             pointerEvents: "none",
+            backgroundColor: "rgba(5, 8, 14, 0.78)",
+            backdropFilter: "blur(6px)",
+            padding: "8px 10px",
+            borderRadius: 4,
+            border: "1px solid rgba(255, 255, 255, 0.08)",
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-end",
@@ -944,7 +987,7 @@ export function BrentOil3DManifold() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(100px, 1fr))",
               gap: 12,
               backgroundColor: "rgba(0, 0, 0, 0.35)",
               padding: "14px 18px",

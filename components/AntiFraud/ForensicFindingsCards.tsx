@@ -61,7 +61,7 @@ export function ForensicFindingsCards() {
     <div className="forensic-findings-section mono" aria-label="Key Forensic Findings & Governance Recommendations">
       <div className="findings-top-bar">
         <div className="findings-title-group">
-          <strong>04. KEY FORENSIC FINDINGS &amp; GOVERNANCE RECOMMENDATIONS</strong>
+          <strong>11. KEY FORENSIC FINDINGS &amp; GOVERNANCE RECOMMENDATIONS</strong>
         </div>
         <span className="findings-scope-tag">3 STRATEGIC TAKEAWAYS • AUDIT-READY</span>
       </div>

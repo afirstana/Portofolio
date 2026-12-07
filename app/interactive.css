@@ -1204,16 +1204,17 @@ button, input { font: inherit; }
 .opinion-subtitle { font-size: 19px; color: var(--muted); line-height: 1.5; margin: 0 0 20px; }
 
 .opinion-hero-cover {
-  margin: 30px 0 40px;
+  margin: 30px 0 32px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--surface-secondary);
 }
 .opinion-hero-cover img {
   width: 100%;
+  aspect-ratio: 16 / 9;
   height: auto;
-  max-height: 440px;
+  max-height: 480px;
   object-fit: cover;
   display: block;
 }
@@ -1230,6 +1231,20 @@ button, input { font: inherit; }
 .thesis-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .thesis-content { font-size: 16px; color: var(--ink-heading); font-style: italic; line-height: 1.6; margin: 0; }
 .opinion-body-container { font-size: 16px; line-height: 1.8; color: var(--ink); }
+.opinion-body-container .md-h2 { scroll-margin-top: 112px; }
+.inline-citation-link {
+  color: var(--accent);
+  font-size: 0.84em;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 1px 4px;
+  border-radius: 3px;
+  transition: background-color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.inline-citation-link:hover {
+  background: var(--accent-subtle);
+  text-decoration: underline;
+}
 .opinion-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 70px; border-top: 1px solid var(--line); padding-top: 28px; }
 .opinion-pager-link { padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.2s ease; }
 .opinion-pager-link:hover { border-color: var(--accent); }
@@ -1297,6 +1312,7 @@ button, input { font: inherit; }
   font-size: 22px;
   color: var(--ink-heading);
   letter-spacing: -0.03em;
+  scroll-margin-top: 112px;
 }
 .opinion-ref-subtitle {
   margin: 0;
@@ -1318,6 +1334,7 @@ button, input { font: inherit; }
   align-items: start;
   padding: 18px 20px;
   background: var(--panel);
+  scroll-margin-top: 112px;
   border: 1px solid var(--line);
   border-radius: 4px;
 }

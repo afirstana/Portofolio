@@ -182,4 +182,31 @@ describe("Opinions PubMed Grounding, Zero-Slop & Math Invariants", () => {
     expect(totalEquations).toBeGreaterThan(0);
     expect(failures).toEqual([]);
   });
+
+  it("ensures every essay cover image exists under public/ and Paradox UX invariants are locked", () => {
+    const opinions = getOpinions();
+    for (const article of opinions) {
+      expect(article.coverImage).toBeTruthy();
+      const diskPath = path.join(ROOT, "public", article.coverImage!.replace(/^\//, ""));
+      expect(fs.existsSync(diskPath)).toBe(true);
+      expect(fs.statSync(diskPath).size).toBeGreaterThan(10_000);
+    }
+
+    const paradoxSrc = fs.readFileSync(
+      path.join(ROOT, "components", "OpinionParadoxInteractive.tsx"),
+      "utf8"
+    );
+    expect(paradoxSrc).toContain("onMouseEnter");
+    expect(paradoxSrc).toContain("CONCORD-3");
+    expect(paradoxSrc).toContain("2.1×");
+    expect(paradoxSrc).not.toContain("2.5x");
+
+    const opinionPageSrc = fs.readFileSync(
+      path.join(ROOT, "app", "opinion", "[slug]", "page.tsx"),
+      "utf8"
+    );
+    expect(opinionPageSrc).toContain("OpinionToc");
+    expect(opinionPageSrc).toContain("linkNumericCitations");
+    expect(opinionPageSrc).toContain("id={`ref-${idx + 1}`}");
+  });
 });

@@ -31,7 +31,7 @@ references:
     relevance: "Documents cross-national 5-year net survival gaps across 37.5 million patients in 71 countries, including 2010–2014 breast cancer survival of 90.2% in the USA versus 66.1% in India and childhood acute lymphoblastic leukaemia survival from 95.2% in Finland to 49.8% in Ecuador."
 ---
 
-## The Headline Panic: When Raw Counts Mislead
+## 01. The Headline Panic: When Raw Counts Mislead {#headline-panic}
 
 Every few years, global health reports produce alarming headlines: *"Cancer deaths reach record high of 9.67 million"*, or *"Global cancer mortality has jumped 75% over the past three decades"*.
 
@@ -42,7 +42,7 @@ To the casual observer and policy planner, these statistics suggest an escalatin
 When we examine longitudinal data across 281,440 panel records from the *Institute for Health Metrics and Evaluation (IHME)*, *Our World in Data*, and the *CONCORD-3 Global Surveillance Programme* spanning **1990 to 2019**, raw counts and age-adjusted risk diverge sharply:
 
 | Global Health Metric (1990–2019) | 1990 Baseline | 2019 Baseline | 30-Year Delta | Clinical & Demographic Reality |
-| :--- | :--- | :--- | :--- | :--- |
+| :--- | ---: | ---: | ---: | :--- |
 | **Global Absolute Cancer Deaths** | 5.52 Million | 9.67 Million | `+75.3%` | Driven by demographic longevity expansion |
 | **Global Population (Billions)** | 5.32 Billion | 7.71 Billion | `+44.9%` | General global population growth |
 | **Population Aged ≥65 Years** | 328 Million | 703 Million | `+114.3%` | Senior cohort more than doubled worldwide |
@@ -54,7 +54,7 @@ How can annual cancer deaths rise by millions while individual age-specific canc
 
 ---
 
-## The Confounding Force: Demographic Longevity
+## 02. The Confounding Force: Demographic Longevity {#demographic-longevity}
 
 The answer lies in **demographic aging**—the primary confounding variable in global health analytics.
 
@@ -75,7 +75,7 @@ If we evaluate cancer burden purely through raw, unadjusted counts, we fall into
 
 ---
 
-## Decomposing the True Engine of Progress: ASDR
+## 03. Decomposing the True Engine of Progress: ASDR {#asdr-decomposition}
 
 To evaluate whether medicine is genuinely progressing, epidemiologists rely on the **Age-Standardized Death Rate (ASDR)**, calculated by weighting observed age-specific mortality rates against a synthetic standard world population structure:
 
@@ -94,14 +94,14 @@ When this mathematical normalization is applied to longitudinal panel data:
 
 ---
 
-## The Real Crisis: Geographic and Socio-Economic Disparity
+## 04. The Real Crisis: Geographic and Socio-Economic Disparity {#regional-disparity}
 
 If the global biological risk is declining, where does the real crisis reside?
 
 The real failure is not therapeutic stagnation—it is **structural diagnostic and economic inequality**. When we analyze cross-national data across 204 sovereign nations in 2019, the global mean ASDR (125.4 per 100k) fragments into extreme regional clusters:
 
 | Country / Region Cluster | ASDR (Deaths / 100k) | Primary Etiological & System Driver | Clinical Status |
-| :--- | :--- | :--- | :--- |
+| :--- | ---: | :--- | :--- |
 | **Hungary** *(Global Highest #1)* | `208.5` | Heavy historical tobacco & alcohol co-exposure | High mortality belt |
 | **Serbia** *(Rank #2)* | `198.9` | High smoking prevalence & late-stage clinical diagnosis | Urgent screening need |
 | **Slovakia** *(Rank #3)* | `191.5` | High colorectal, gastric & lung neoplasm burden | Elevated risk |
@@ -120,7 +120,7 @@ Our econometric scatter analysis of **GDP per Capita (PPP) vs Cancer Mortality a
 
 ---
 
-## 5 Principles for Pragmatic Health Analytics
+## 05. Five Principles for Pragmatic Health Analytics {#five-principles}
 
 To prevent data distortions from misleading health resource allocations, analytics leaders and policymakers must adopt 5 guardrails:
 
@@ -141,7 +141,7 @@ Every longitudinal dataset reflects a distinct historical era. The 1990–2019 b
 
 ---
 
-## Conclusion: Separating Demography from Clinical Progress
+## 06. Conclusion: Separating Demography from Clinical Progress {#conclusion}
 
 Cancer remains a severe biological and clinical challenge, yet age-standardized epidemiological evidence yields a clear verdict: **biomedical science and prevention are steadily lowering individual cancer mortality risk**.
 

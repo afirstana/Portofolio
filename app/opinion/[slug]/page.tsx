@@ -5,7 +5,14 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { OpinionParadoxInteractive } from "@/components/OpinionParadoxInteractive";
-import { getAdjacentOpinions, getOpinionBySlug, getOpinions } from "@/lib/opinions";
+import { OpinionToc } from "@/components/OpinionToc";
+import {
+  extractOpinionHeadings,
+  getAdjacentOpinions,
+  getOpinionBySlug,
+  getOpinions,
+  type OpinionTocItem,
+} from "@/lib/opinions";
 import { siteConfig } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -51,6 +58,16 @@ export default async function OpinionArticlePage({ params }: RouteProps) {
 
   const { previous, next } = getAdjacentOpinions(article);
 
+  const tocItems: OpinionTocItem[] = [
+    ...(article.slug === "the-epidemiological-paradox-cancer-aging-vs-survival"
+      ? [{ id: "interactive-lab", label: "Interactive Lab" }]
+      : []),
+    ...extractOpinionHeadings(article.body),
+    ...(article.references && article.references.length > 0
+      ? [{ id: "references-heading", label: "PubMed Refs" }]
+      : []),
+  ];
+
   return (
     <main className="site-shell">
       <SiteHeader />
@@ -83,13 +100,16 @@ export default async function OpinionArticlePage({ params }: RouteProps) {
           <figure className="opinion-hero-cover">
             <img
               src={article.coverImage}
-              alt={`Editorial technical visualization for ${article.title}`}
+              alt={`Editorial illustration representing ${article.title}`}
             />
             <figcaption className="mono">
-              Fig. 01 / Visual Summary • {article.title}
+              Fig. 01 / Editorial Illustration • {article.title}
             </figcaption>
           </figure>
         )}
+
+        {/* Sticky Reading Outline */}
+        <OpinionToc items={tocItems} />
 
         {/* Core Argument Callout */}
         <div className="opinion-thesis-box" role="region" aria-label="Core Argument">
@@ -101,12 +121,14 @@ export default async function OpinionArticlePage({ params }: RouteProps) {
 
         {/* Standalone Interactive Simulation Widget (Epidemiological Paradox) */}
         {article.slug === "the-epidemiological-paradox-cancer-aging-vs-survival" && (
-          <OpinionParadoxInteractive />
+          <div id="interactive-lab" style={{ scrollMarginTop: "112px" }}>
+            <OpinionParadoxInteractive />
+          </div>
         )}
 
         {/* Deep Markdown Narrative */}
         <div className="opinion-body-container">
-          <MarkdownBody source={article.body} />
+          <MarkdownBody source={article.body} linkNumericCitations />
         </div>
 
         {/* Peer-Reviewed References (PubMed) */}
@@ -121,7 +143,7 @@ export default async function OpinionArticlePage({ params }: RouteProps) {
 
             <ol className="opinion-ref-list">
               {article.references.map((ref, idx) => (
-                <li key={ref.pmid} className="opinion-ref-card">
+                <li key={ref.pmid} id={`ref-${idx + 1}`} className="opinion-ref-card">
                   <span className="opinion-ref-index mono">[{idx + 1}]</span>
                   <div className="opinion-ref-content">
                     <h3 className="opinion-ref-title">{ref.title}</h3>

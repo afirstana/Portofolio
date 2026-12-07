@@ -29,6 +29,60 @@ export type OpinionArticle = {
   body: string;
 };
 
+export type OpinionTocItem = {
+  id: string;
+  label: string;
+};
+
+export function extractOpinionHeadings(body: string): OpinionTocItem[] {
+  const items: OpinionTocItem[] = [];
+  let inFence = false;
+
+  for (const rawLine of body.split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    if (trimmed.startsWith("```")) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence || !rawLine.startsWith("## ")) continue;
+
+    let heading = rawLine.replace("## ", "").trim();
+    let sectionId = "";
+
+    const customIdMatch = heading.match(/\{#([a-zA-Z0-9_-]+)\}/);
+    if (customIdMatch) {
+      sectionId = customIdMatch[1];
+      heading = heading.replace(/\{#[a-zA-Z0-9_-]+\}/, "").trim();
+    } else if (heading.toLowerCase().includes("formulation")) {
+      sectionId = "formulation";
+    } else if (heading.toLowerCase().includes("topography")) {
+      sectionId = "topography";
+    } else if (heading.toLowerCase().includes("projection")) {
+      sectionId = "projection";
+    } else if (heading.toLowerCase().includes("diagnostics") || heading.toLowerCase().includes("verification")) {
+      sectionId = "diagnostics";
+    } else {
+      sectionId = heading
+        .toLowerCase()
+        .replace(/^[0-9]+\.\s*/, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    const stripped = heading.replace(/^[0-9]+\.\s*/, "");
+    const beforeColon = stripped.split(":")[0].trim();
+    const compact = beforeColon.replace(/^The\s+/i, "");
+    const words = compact.split(/\s+/);
+    const label = words.length > 3 ? words.slice(0, 3).join(" ") : compact;
+
+    if (sectionId && label) {
+      items.push({ id: sectionId, label });
+    }
+  }
+
+  return items;
+}
+
 export function getOpinions(): OpinionArticle[] {
   if (!fs.existsSync(contentRoot)) {
     return [];

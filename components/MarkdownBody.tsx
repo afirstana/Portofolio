@@ -500,13 +500,15 @@ export function parseMathToCleanUnicode(raw: string): string {
     .trim();
 }
 
-function formatInline(text: string): React.ReactNode[] {
+function formatInlineTokens(text: string, linkNumericCitations = false): React.ReactNode[] {
   // Pre-process escaped currency symbols so they don't trigger math parsing
   const preprocessed = text.replace(/\\\\\$/g, "§BACKSLASH_DOLLAR§").replace(/\\\$/g, "§DOLLAR§");
 
-  // Split by inline code, bold, italic, links, math
+  // Split by inline code, bold, italic, links, optional numeric citations [1], math
   const parts: React.ReactNode[] = [];
-  const regex = /(\*\*.*?\*\*|\*(?!\s)[^*]+?(?<!\s)\*|`.*?`|\$[^\$]+?\$|\[.*?\]\(.*?\)|\<br\s*\/?>)/g;
+  const regex = linkNumericCitations
+    ? /(\*\*.*?\*\*|\*(?!\s)[^*]+?(?<!\s)\*|`.*?`|\$[^\$]+?\$|\[.*?\]\(.*?\)|\[\d+\](?!\()|\<br\s*\/?>)/g
+    : /(\*\*.*?\*\*|\*(?!\s)[^*]+?(?<!\s)\*|`.*?`|\$[^\$]+?\$|\[.*?\]\(.*?\)|\<br\s*\/?>)/g;
   let lastIdx = 0;
   let match: RegExpExecArray | null;
 
@@ -524,14 +526,14 @@ function formatInline(text: string): React.ReactNode[] {
       const boldInner = token.slice(2, -2);
       parts.push(
         <strong key={match.index} style={{ color: "var(--ink-heading)", fontWeight: 700 }}>
-          {formatInline(boldInner)}
+          {formatInlineTokens(boldInner, linkNumericCitations)}
         </strong>
       );
     } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
       const emInner = token.slice(1, -1);
       parts.push(
         <em key={match.index} style={{ fontStyle: "italic", color: "inherit" }}>
-          {formatInline(emInner)}
+          {formatInlineTokens(emInner, linkNumericCitations)}
         </em>
       );
     } else if (token.startsWith("`") && token.endsWith("`")) {
@@ -604,6 +606,18 @@ function formatInline(text: string): React.ReactNode[] {
       } else {
         parts.push(token.replace(/§DOLLAR§/g, "$"));
       }
+    } else if (linkNumericCitations && /^\[\d+\]$/.test(token)) {
+      const num = token.slice(1, -1);
+      parts.push(
+        <a
+          key={match.index}
+          href={`#ref-${num}`}
+          className="inline-citation-link mono"
+          aria-label={`Jump to PubMed reference ${num}`}
+        >
+          {token}
+        </a>
+      );
     } else if (token.startsWith("<br") || token === "<br/>" || token === "<br>") {
       parts.push(<br key={match.index} />);
     } else {
@@ -1514,8 +1528,16 @@ function ArchitecturePipelineVisualChart() {
   );
 }
 
-export function MarkdownBody({ source }: { source: string }) {
+export function MarkdownBody({
+  source,
+  linkNumericCitations = false,
+}: {
+  source: string;
+  linkNumericCitations?: boolean;
+}) {
   if (!source || !source.trim()) return null;
+
+  const formatInline = (text: string) => formatInlineTokens(text, linkNumericCitations);
 
   const lines = source.split("\n");
   const nodes: React.ReactNode[] = [];

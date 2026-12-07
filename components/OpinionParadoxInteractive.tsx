@@ -70,11 +70,11 @@ export function OpinionParadoxInteractive() {
 
   // Generous Dual-Axis SVG Chart Geometry
   const chartW = 720;
-  const chartH = 200;
+  const chartH = 224;
   const padLeft = 62;
   const padRight = 62;
-  const padTop = 34;
-  const padBottom = 26;
+  const padTop = 38;
+  const padBottom = 28;
   const plotW = chartW - padLeft - padRight;
   const plotH = chartH - padTop - padBottom;
 
@@ -99,20 +99,31 @@ export function OpinionParadoxInteractive() {
     <div
       className="opinion-paradox-shell"
       style={{
-        margin: "32px 0 36px",
+        margin: "48px 0 60px",
         background: "var(--panel)",
         border: "1px solid var(--line)",
         borderRadius: "6px",
-        padding: "22px",
+        padding: "30px 32px",
       }}
     >
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "16px", flexWrap: "wrap", gap: "10px" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          paddingBottom: "20px",
+          marginBottom: "24px",
+          borderBottom: "1px solid var(--line)",
+          flexWrap: "wrap",
+          gap: "16px",
+        }}
+      >
         <div>
           <span className="mono" style={{ fontSize: "9px", color: "var(--accent)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
             Interactive Empirical Simulation • 1990–2019 Evidence &amp; PubMed Literature
           </span>
-          <h4 style={{ margin: "4px 0 0", color: "var(--ink-heading)", fontSize: "17px" }}>
+          <h4 style={{ margin: "6px 0 0", color: "var(--ink-heading)", fontSize: "17px" }}>
             {activeView === "divergence"
               ? `The Epidemiological Divergence Model (${selectedYear})`
               : activeView === "clusters"
@@ -122,7 +133,7 @@ export function OpinionParadoxInteractive() {
         </div>
 
         {/* 3-Tab View Switcher Pills */}
-        <div role="tablist" aria-label="Empirical simulation views" style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+        <div role="tablist" aria-label="Empirical simulation views" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           <button
             type="button"
             role="tab"
@@ -132,7 +143,7 @@ export function OpinionParadoxInteractive() {
               background: activeView === "divergence" ? "var(--accent)" : "var(--surface-secondary)",
               color: activeView === "divergence" ? "#ffffff" : "var(--muted)",
               border: `1px solid ${activeView === "divergence" ? "var(--accent)" : "var(--line)"}`,
-              padding: "5px 10px",
+              padding: "7px 13px",
               fontSize: "10.5px",
               fontFamily: "monospace",
               borderRadius: "3px",
@@ -151,7 +162,7 @@ export function OpinionParadoxInteractive() {
               background: activeView === "clusters" ? "var(--accent)" : "var(--surface-secondary)",
               color: activeView === "clusters" ? "#ffffff" : "var(--muted)",
               border: `1px solid ${activeView === "clusters" ? "var(--accent)" : "var(--line)"}`,
-              padding: "5px 10px",
+              padding: "7px 13px",
               fontSize: "10.5px",
               fontFamily: "monospace",
               borderRadius: "3px",
@@ -170,7 +181,7 @@ export function OpinionParadoxInteractive() {
               background: activeView === "pubmed" ? "var(--accent)" : "var(--surface-secondary)",
               color: activeView === "pubmed" ? "#ffffff" : "var(--muted)",
               border: `1px solid ${activeView === "pubmed" ? "var(--accent)" : "var(--line)"}`,
-              padding: "5px 10px",
+              padding: "7px 13px",
               fontSize: "10.5px",
               fontFamily: "monospace",
               borderRadius: "3px",
@@ -186,7 +197,7 @@ export function OpinionParadoxInteractive() {
       {activeView === "divergence" ? (
         <>
           {/* Year Milestone Selector */}
-          <div style={{ display: "flex", gap: "6px", overflowX: "auto", paddingBottom: "6px", marginBottom: "16px" }}>
+          <div style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "4px", marginBottom: "22px" }}>
             {milestones.map((m) => (
               <button
                 type="button"
@@ -196,7 +207,7 @@ export function OpinionParadoxInteractive() {
                   background: selectedYear === m.year ? "var(--accent)" : "var(--surface-secondary)",
                   color: selectedYear === m.year ? "#ffffff" : "var(--muted)",
                   border: `1px solid ${selectedYear === m.year ? "var(--accent)" : "var(--line)"}`,
-                  padding: "5px 11px",
+                  padding: "6px 13px",
                   fontSize: "10.5px",
                   fontFamily: "monospace",
                   borderRadius: "3px",
@@ -211,11 +222,11 @@ export function OpinionParadoxInteractive() {
           </div>
 
           {/* 3 Metric Cards Grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "12px", marginBottom: "16px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "16px", marginBottom: "24px" }}>
             {/* Metric 1: Absolute Deaths */}
-            <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px 14px", borderRadius: "4px" }}>
+            <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "18px 20px", borderRadius: "4px" }}>
               <span className="mono" style={{ fontSize: "8.5px", color: "var(--dim)" }}>GLOBAL CANCER FATALITIES</span>
-              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-rose)", fontFamily: "monospace", margin: "3px 0" }}>
+              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-rose)", fontFamily: "monospace", margin: "6px 0" }}>
                 {current.deaths} Million
               </strong>
               <span className="mono" style={{ fontSize: "9.5px", color: "var(--paradox-rose)" }}>
@@ -224,9 +235,9 @@ export function OpinionParadoxInteractive() {
             </div>
 
             {/* Metric 2: Elderly Population (≥65) */}
-            <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "12px 14px", borderRadius: "4px" }}>
+            <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", padding: "18px 20px", borderRadius: "4px" }}>
               <span className="mono" style={{ fontSize: "8.5px", color: "var(--dim)" }}>SENIOR POPULATION (≥65)</span>
-              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-amber)", fontFamily: "monospace", margin: "3px 0" }}>
+              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-amber)", fontFamily: "monospace", margin: "6px 0" }}>
                 {current.elderlyPop} Million
               </strong>
               <span className="mono" style={{ fontSize: "9.5px", color: "var(--paradox-amber)" }}>
@@ -235,9 +246,9 @@ export function OpinionParadoxInteractive() {
             </div>
 
             {/* Metric 3: Age-Standardized Death Rate */}
-            <div style={{ background: "var(--paradox-emerald-bg)", border: "1px solid var(--paradox-emerald-border)", padding: "12px 14px", borderRadius: "4px" }}>
+            <div style={{ background: "var(--paradox-emerald-bg)", border: "1px solid var(--paradox-emerald-border)", padding: "18px 20px", borderRadius: "4px" }}>
               <span className="mono" style={{ fontSize: "8.5px", color: "var(--paradox-emerald)" }}>AGE-STANDARDIZED RATE (ASDR)</span>
-              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-emerald)", fontFamily: "monospace", margin: "3px 0" }}>
+              <strong style={{ display: "block", fontSize: "20px", color: "var(--paradox-emerald)", fontFamily: "monospace", margin: "6px 0" }}>
                 {current.asdr} / 100k
               </strong>
               <span className="mono" style={{ fontSize: "9.5px", color: "var(--paradox-emerald)", fontWeight: "bold" }}>
@@ -247,8 +258,8 @@ export function OpinionParadoxInteractive() {
           </div>
 
           {/* Interactive Dual-Trajectory SVG Chart */}
-          <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px", padding: "14px 16px", marginBottom: "14px", position: "relative" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", marginBottom: "8px" }}>
+          <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px", padding: "20px 22px", marginBottom: "20px", position: "relative" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
               <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap" }}>
                 <span style={{ fontSize: "9.5px", fontFamily: "monospace", color: "var(--paradox-emerald)", display: "flex", alignItems: "center", gap: "5px" }}>
                   <span style={{ width: "8px", height: "8px", background: "var(--paradox-emerald)", borderRadius: "50%", display: "inline-block" }} />
@@ -351,15 +362,15 @@ export function OpinionParadoxInteractive() {
           </div>
 
           {/* Key Analytical Takeaway */}
-          <div style={{ padding: "10px 14px", background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "3px" }}>
-            <p className="mono" style={{ margin: 0, fontSize: "10.5px", color: "var(--muted)", lineHeight: 1.5 }}>
+          <div style={{ padding: "16px 20px", background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px" }}>
+            <p className="mono" style={{ margin: 0, fontSize: "11px", color: "var(--muted)", lineHeight: 1.68 }}>
               <strong>The Simpson's Paradox Diagnosis</strong>: While total cancer deaths climbed from <strong>5.52M to 9.67M</strong> due to global life expectancy gains doubling the senior population (328M → 703M), individual age-standardized mortality risk declined by <strong>-15.22%</strong> (147.9 → 125.4 per 100k).
             </p>
           </div>
         </>
       ) : activeView === "clusters" ? (
         /* Cross-National Disparity Breakdown View */
-        <div style={{ display: "grid", gap: "8px" }}>
+        <div style={{ display: "grid", gap: "10px" }}>
           <div className="opinion-paradox-cluster-header">
             <span className="mono" style={{ fontSize: "9.5px", color: "var(--dim)" }}>
               COUNTRY / REGIONAL CLUSTER
@@ -393,18 +404,18 @@ export function OpinionParadoxInteractive() {
             </div>
           ))}
 
-          <div style={{ marginTop: "10px", padding: "8px 12px", background: "var(--paradox-rose-bg)", border: "1px solid var(--paradox-rose-border)", borderRadius: "3px" }}>
-            <span className="mono" style={{ fontSize: "10px", color: "var(--paradox-rose)" }}>
+          <div style={{ marginTop: "14px", padding: "14px 18px", background: "var(--paradox-rose-bg)", border: "1px solid var(--paradox-rose-border)", borderRadius: "4px" }}>
+            <span className="mono" style={{ fontSize: "10.5px", color: "var(--paradox-rose)", lineHeight: 1.65, display: "block" }}>
               Hungary (208.5/100k) records 2.1× the mortality rate of East Asia (98.6/100k), while the Eastern European mean (182.4/100k) is 1.85× higher—reflecting tobacco exposure and screening gaps rather than genetic divergence.
             </span>
           </div>
         </div>
       ) : (
         /* PubMed Evidence: GBD 2017 & CONCORD-3 2018 Decomposition */
-        <div style={{ display: "grid", gap: "16px" }}>
+        <div style={{ display: "grid", gap: "20px" }}>
           {/* Panel A: GBD Decomposition */}
-          <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px", padding: "14px 16px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "8px", marginBottom: "10px" }}>
+          <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px", padding: "20px 22px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "8px", marginBottom: "14px" }}>
               <div>
                 <span className="mono" style={{ fontSize: "9px", color: "var(--accent)", letterSpacing: "0.06em" }}>
                   GBD CANCER COLLABORATION (JAMA ONCOL 2017 · PMID: 27918777)
@@ -443,8 +454,8 @@ export function OpinionParadoxInteractive() {
           </div>
 
           {/* Panel B: CONCORD-3 Survival Disparities */}
-          <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px", padding: "14px 16px" }}>
-            <div style={{ marginBottom: "12px" }}>
+          <div style={{ background: "var(--surface-secondary)", border: "1px solid var(--line)", borderRadius: "4px", padding: "20px 22px" }}>
+            <div style={{ marginBottom: "14px" }}>
               <span className="mono" style={{ fontSize: "9px", color: "var(--accent)", letterSpacing: "0.06em" }}>
                 CONCORD-3 GLOBAL SURVEILLANCE (THE LANCET 2018 · PMID: 29395269)
               </span>
@@ -453,9 +464,9 @@ export function OpinionParadoxInteractive() {
               </h5>
             </div>
 
-            <div style={{ display: "grid", gap: "12px" }}>
+            <div style={{ display: "grid", gap: "16px" }}>
               {concordGaps.map((row) => (
-                <div key={row.cancer} style={{ display: "grid", gap: "5px" }}>
+                <div key={row.cancer} style={{ display: "grid", gap: "7px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "6px", fontSize: "11.5px" }}>
                     <strong style={{ color: "var(--ink-heading)" }}>{row.cancer}</strong>
                     <span className="mono" style={{ fontSize: "10px", color: "var(--muted)" }}>
